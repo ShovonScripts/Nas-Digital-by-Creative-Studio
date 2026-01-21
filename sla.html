@@ -1,0 +1,780 @@
+<!doctype html>
+<!--
+  sla.html
+  Nas Digital by Creative Studio
+
+  Notes:
+  - Same system: marquee + fixed navbar + theme toggle + animations + footer
+  - Navbar matches other pages (NO Contact link)
+  - No floating WhatsApp button (removed)
+
+  Images required:
+  fav.png
+  logo.png
+-->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Service Level Agreement | Nas Digital by Creative Studio</title>
+  <meta name="description" content="Service Level Agreement (SLA) for Nas Digital by Creative Studio. Delivery standards, response times, revisions, and support terms." />
+  <meta name="theme-color" content="#0b1220" />
+
+  <link rel="icon" type="image/png" href="fav.png" />
+  <link rel="apple-touch-icon" href="fav.png" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary-50:#eff6ff; --primary-100:#dbeafe; --primary-200:#bfdbfe; --primary-300:#93c5fd; --primary-400:#60a5fa;
+      --primary-500:#3b82f6; --primary-600:#2563eb; --primary-700:#1d4ed8; --primary-800:#1e40af; --primary-900:#1e3a8a;
+
+      --neutral-50:#f8fafc; --neutral-100:#f1f5f9; --neutral-200:#e2e8f0; --neutral-300:#cbd5e1; --neutral-400:#94a3b8;
+      --neutral-500:#64748b; --neutral-600:#475569; --neutral-700:#334155; --neutral-800:#1e293b; --neutral-900:#0f172a; --neutral-950:#020617;
+
+      --bg-primary:var(--neutral-50);
+      --bg-secondary:var(--neutral-100);
+      --bg-surface:#ffffff;
+      --bg-card:#ffffff;
+      --bg-overlay:rgba(255,255,255,0.9);
+
+      --text-primary:var(--neutral-900);
+      --text-secondary:var(--neutral-700);
+      --text-tertiary:var(--neutral-500);
+
+      --border-color:var(--neutral-200);
+
+      --shadow-sm:0 1px 2px 0 rgba(0,0,0,0.05);
+      --shadow-md:0 4px 6px -1px rgba(0,0,0,0.08),0 2px 4px -1px rgba(0,0,0,0.04);
+      --shadow-lg:0 10px 15px -3px rgba(0,0,0,0.08),0 4px 6px -2px rgba(0,0,0,0.02);
+      --shadow-xl:0 20px 25px -5px rgba(0,0,0,0.1),0 10px 10px -5px rgba(0,0,0,0.04);
+
+      --radius-md:10px;
+      --radius-lg:16px;
+      --radius-xl:24px;
+
+      --transition-fast:200ms cubic-bezier(0.4,0,0.2,1);
+      --transition-base:300ms cubic-bezier(0.4,0,0.2,1);
+
+      --marquee-height:40px;
+      --navbar-height:92px;
+    }
+
+    [data-theme="dark"]{
+      --bg-primary:var(--neutral-950);
+      --bg-secondary:var(--neutral-900);
+      --bg-surface:var(--neutral-800);
+      --bg-card:var(--neutral-800);
+      --bg-overlay:rgba(15,23,42,0.9);
+
+      --text-primary:var(--neutral-50);
+      --text-secondary:var(--neutral-200);
+      --text-tertiary:var(--neutral-300);
+
+      --border-color:var(--neutral-700);
+
+      --shadow-sm:0 1px 2px 0 rgba(0,0,0,0.3);
+      --shadow-md:0 4px 6px -1px rgba(0,0,0,0.25),0 2px 4px -1px rgba(0,0,0,0.15);
+      --shadow-lg:0 10px 15px -3px rgba(0,0,0,0.25),0 4px 6px -2px rgba(0,0,0,0.15);
+      --shadow-xl:0 20px 25px -5px rgba(0,0,0,0.25),0 10px 10px -5px rgba(0,0,0,0.15);
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;overflow-x:hidden;font-size:16px;}
+    body{
+      font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+      background-color:var(--bg-primary);
+      color:var(--text-primary);
+      line-height:1.7;
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    h1,h2,h3,h4,h5{font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;line-height:1.2;letter-spacing:-0.02em;}
+    .display-1{font-size:3.2rem;line-height:1.1;font-weight:900;letter-spacing:-0.03em;}
+    @media(max-width:768px){
+      .display-1{font-size:2.5rem;}
+      :root{--navbar-height:78px;}
+    }
+    .text-gradient{
+      background:linear-gradient(135deg,var(--primary-600),var(--primary-400));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .section-title{position:relative;display:inline-block;margin-bottom:1.5rem;}
+    .section-title::after{
+      content:'';
+      position:absolute;
+      bottom:-12px;left:0;
+      width:60px;height:4px;
+      background:linear-gradient(90deg,var(--primary-600),var(--primary-400));
+      border-radius:2px;
+    }
+    [id]{scroll-margin-top:calc(var(--marquee-height) + var(--navbar-height) + 20px);}
+
+    /* Top Marquee */
+    .top-marquee{
+      position:fixed;top:0;left:0;width:100%;height:var(--marquee-height);
+      z-index:1200;
+      background:linear-gradient(135deg,var(--primary-700),var(--primary-500));
+      border-bottom:1px solid rgba(255,255,255,0.15);
+      display:flex;align-items:center;overflow:hidden;
+    }
+    .top-marquee a{
+      color:#fff;text-decoration:none;font-weight:800;letter-spacing:0.01em;
+      white-space:nowrap;display:inline-flex;align-items:center;width:100%;
+    }
+    .marquee-track{
+      display:inline-flex;align-items:center;gap:30px;white-space:nowrap;
+      will-change:transform;animation:marqueeMove 28s linear infinite;
+    }
+    .marquee-item{display:inline-flex;align-items:center;gap:12px;padding:0 10px;font-size:0.95rem;opacity:0.98;}
+    .marquee-dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,0.75);}
+    @keyframes marqueeMove{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+    @keyframes btn-shine{0%{opacity:1;}100%{opacity:0;}}
+    .top-marquee:hover .marquee-track{animation-play-state:paused;}
+
+    /* Button Styling */
+    .btn{padding:0.875rem 2rem;border-radius:var(--radius-md);font-weight:700;font-size:1rem;transition:var(--transition-base);border:none;cursor:pointer;display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;position:relative;overflow:hidden;isolation:isolate;}
+    .btn-primary{background:linear-gradient(135deg,var(--primary-600),var(--primary-400));color:#fff;box-shadow:0 14px 30px rgba(37,99,235,0.30);}
+    .btn-primary::after{content:"";position:absolute;inset:0;background:radial-gradient(240px 120px at center,rgba(255,255,255,0.3),transparent 70%);opacity:0;animation:btn-shine 0.6s ease-out;}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 46px rgba(37,99,235,0.40);color:#fff;}
+    .btn-primary:focus-visible{outline:2px solid var(--ring,var(--primary-500));outline-offset:2px;}
+    .btn-secondary{background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border-color);box-shadow:var(--shadow-sm);}
+    .btn-secondary:hover{background:var(--bg-secondary);transform:translateY(-2px);box-shadow:var(--shadow-md);color:var(--text-primary);}
+    .btn-secondary:focus-visible{outline:2px solid var(--ring,var(--primary-500));outline-offset:2px;}
+
+    /* Navbar */
+    .navbar{
+      background-color:var(--bg-overlay);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--border-color);
+      padding:1.25rem 0;
+      transition:var(--transition-base);
+      position:fixed;top:var(--marquee-height);width:100%;z-index:1100;
+    }
+    .navbar.scrolled{padding:0.75rem 0;box-shadow:var(--shadow-lg);}
+    .navbar-brand{display:flex;align-items:center;text-decoration:none;}
+    .brand-logo-img{width:150px;max-height:44px;object-fit:contain;display:block;}
+    @media(max-width:768px){.brand-logo-img{width:130px;max-height:40px;}}
+
+    .nav-link{
+      font-weight:600;color:var(--text-secondary) !important;
+      padding:0.5rem 1rem !important;border-radius:var(--radius-md);
+      transition:var(--transition-fast);text-decoration:none;
+    }
+    .nav-link:hover,.nav-link.active{color:var(--primary-600) !important;background-color:rgba(37,99,235,0.08);}
+    .nav-highlight{
+      background:linear-gradient(135deg,var(--primary-600),var(--primary-400));
+      color:#fff !important;padding:0.5rem 1.5rem !important;border-radius:var(--radius-md);
+      font-weight:700;transition:var(--transition-base);
+      box-shadow:0 10px 22px rgba(37,99,235,0.25);
+    }
+    .nav-highlight:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(37,99,235,0.35);}
+
+    .theme-toggle{
+      width:44px;height:44px;border-radius:var(--radius-md);
+      background:var(--bg-surface);border:1px solid var(--border-color);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--text-secondary);transition:var(--transition-fast);cursor:pointer;flex-shrink:0;
+    }
+    .theme-toggle:hover{background-color:rgba(37,99,235,0.08);color:var(--primary-600);}
+    .theme-toggle:focus-visible{outline:2px solid var(--ring,var(--primary-500));outline-offset:2px;}
+    .theme-toggle-mobile{margin-right:8px;}
+    .mobile-controls{display:flex;align-items:center;}
+    .navbar-toggler{
+      border:none;background:transparent;color:var(--text-secondary);
+      font-size:1.25rem;padding:8px 12px;border-radius:var(--radius-md);
+      transition:var(--transition-fast);
+    }
+    .navbar-toggler:hover{background-color:rgba(37,99,235,0.08);color:var(--primary-600);}
+    .navbar-toggler:focus-visible{outline:2px solid var(--ring,var(--primary-500));outline-offset:2px;}
+    @media(max-width:768px){
+      .navbar-collapse{
+        background:var(--bg-surface);
+        border:1px solid var(--border-color);
+        border-radius:var(--radius-lg);
+        padding:1rem;margin-top:1rem;box-shadow:var(--shadow-xl);
+      }
+      .theme-toggle{width:40px;height:40px;}
+      .navbar-toggler{padding:6px 10px;}
+    }
+
+    /* Page hero */
+    .page-hero{
+      padding-top:calc(var(--marquee-height) + var(--navbar-height) + 3rem);
+      padding-bottom:3.5rem;
+      background:radial-gradient(1200px 600px at 15% 10%,rgba(37,99,235,0.12),transparent 55%),radial-gradient(900px 450px at 85% 25%,rgba(96,165,250,0.10),transparent 60%),linear-gradient(135deg,var(--bg-primary) 0%,var(--bg-secondary) 100%);
+      position:relative;overflow:hidden;border-bottom:1px solid var(--border-color);
+    }
+    .page-hero::before{
+      content:"";position:absolute;inset:0;opacity:0.035;
+      background-image:
+        radial-gradient(circle at 20% 80%, var(--primary-500) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, var(--primary-500) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, var(--primary-500) 0%, transparent 50%);
+    }
+
+    .page-hero::after{content:"";position:absolute;left:50%;bottom:-1px;width:min(1200px,92vw);height:1px;background:linear-gradient(90deg,transparent,var(--primary-500),transparent);opacity:0.5;transform:translateX(-50%);pointer-events:none;}
+    .page-hero .container{position:relative;z-index:2;}
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:0.5rem;
+      background:rgba(37,99,235,0.1);
+      color:var(--primary-600);
+      padding:0.5rem 1rem;border-radius:100px;
+      font-weight:800;font-size:0.875rem;margin-bottom:1.25rem;
+      border:1px solid rgba(37,99,235,0.2);
+    }
+    .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--primary-500);box-shadow:0 0 0 6px rgba(37,99,235,0.12);animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{opacity:0.55}50%{opacity:0.3}}
+
+    .card-soft{
+      background:var(--bg-card);
+      border:1px solid var(--border-color);
+      border-radius:var(--radius-xl);
+      box-shadow:var(--shadow-lg);
+      overflow:hidden;
+    }
+
+    .page-section{padding:5.5rem 0;}
+    .sla-wrap{padding:2rem;}
+    @media(max-width:768px){.sla-wrap{padding:1.5rem;}}
+
+    .sla-meta{
+      display:flex;flex-wrap:wrap;gap:.5rem .75rem;margin-top:1rem;
+      color:var(--text-tertiary);font-size:.95rem;
+    }
+    .meta-pill{
+      display:inline-flex;align-items:center;gap:.5rem;
+      padding:.4rem .75rem;border-radius:999px;
+      background:rgba(37,99,235,0.08);
+      border:1px solid rgba(37,99,235,0.16);
+      color:var(--primary-700);
+      font-weight:700;font-size:.85rem;white-space:nowrap;
+    }
+    [data-theme="dark"] .meta-pill{
+      background:rgba(37,99,235,0.18);
+      border-color:rgba(96,165,250,0.25);
+      color:var(--primary-200);
+    }
+
+    .sla-content h2{
+      font-size:1.6rem;margin-top:2.1rem;margin-bottom:1rem;
+      font-weight:900;letter-spacing:-0.01em;
+    }
+    .sla-content h3{
+      font-size:1.2rem;margin-top:1.4rem;margin-bottom:.75rem;font-weight:900;
+    }
+    .sla-content p{color:var(--text-secondary);margin-bottom:1rem;}
+    .sla-content ul{color:var(--text-secondary);padding-left:1.2rem;margin-bottom:1rem;}
+    .sla-content li{margin-bottom:.5rem;}
+    .sla-content a{color:var(--primary-600);text-decoration:none;font-weight:800;}
+    .sla-content a:hover{text-decoration:underline;}
+
+    .callout{
+      border:1px solid var(--border-color);
+      background:linear-gradient(135deg, rgba(37,99,235,0.08), rgba(96,165,250,0.05));
+      border-radius:var(--radius-xl);
+      padding:1.1rem 1.25rem;
+      margin:1.25rem 0 0.75rem;
+    }
+    [data-theme="dark"] .callout{
+      background:linear-gradient(135deg, rgba(37,99,235,0.18), rgba(96,165,250,0.08));
+    }
+    .callout .title{font-weight:900;margin:0 0 .25rem;}
+    .callout .desc{margin:0;color:var(--text-secondary);}
+
+    .table-soft{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:var(--radius-xl);
+      border:1px solid var(--border-color);
+      background:var(--bg-surface);
+      box-shadow:var(--shadow-md);
+      margin:1rem 0;
+    }
+    .table-soft th, .table-soft td{
+      padding:14px 16px;
+      border-bottom:1px solid var(--border-color);
+      vertical-align:top;
+    }
+    .table-soft tr:last-child th, .table-soft tr:last-child td{border-bottom:0;}
+    .table-soft th{
+      font-weight:900;
+      color:var(--text-primary);
+      background:rgba(37,99,235,0.06);
+      width:26%;
+    }
+    [data-theme="dark"] .table-soft th{background:rgba(37,99,235,0.14);}
+
+    /* Footer */
+    footer{
+      background:var(--bg-surface);
+      padding-top:6rem;padding-bottom:3rem;
+      border-top:1px solid var(--border-color);
+    }
+    .footer-description{color:var(--text-secondary);margin-bottom:2rem;line-height:1.7;}
+    .footer-heading{font-size:1.125rem;margin-bottom:1.5rem;color:var(--text-primary);font-weight:900;}
+    .footer-link{color:var(--text-secondary);margin-bottom:0.75rem;display:block;transition:var(--transition-fast);text-decoration:none;}
+    .footer-link:hover{color:var(--primary-600);transform:translateX(4px);}
+    .social-links{display:flex;gap:0.75rem;margin-top:1.5rem;}
+    .social-link{
+      width:40px;height:40px;border-radius:var(--radius-md);
+      background:var(--bg-secondary);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--text-secondary);
+      transition:var(--transition-fast);
+      text-decoration:none;
+    }
+    .social-link:hover{background:linear-gradient(135deg,var(--primary-600),var(--primary-400));color:#fff;transform:translateY(-2px);}
+    .footer-bottom{
+      margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border-color);
+      display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center;
+      color:var(--text-tertiary);font-size:0.875rem;
+    }
+    .footer-legal{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;}
+    .footer-legal a{color:var(--text-tertiary);transition:var(--transition-fast);text-decoration:none;}
+    .footer-legal a:hover{color:var(--primary-600);}
+
+    /* Animations */
+    .animate-on-scroll{
+      opacity:0;transform:translateY(26px);
+      transition:opacity 0.85s var(--transition-base), transform 0.85s var(--transition-base);
+    }
+    .animate-on-scroll.visible{opacity:1;transform:translateY(0);}
+
+    @media (prefers-reduced-motion:reduce){
+      .animate-on-scroll{transition:none;opacity:1;transform:translateY(0);}
+    }
+
+    /* Back-to-top */
+    .back-top{
+      position:fixed;right:18px;bottom:18px;
+      width:46px;height:46px;border-radius:14px;
+      background:linear-gradient(135deg,var(--primary-600),var(--primary-400));
+      color:#fff;display:flex;align-items:center;justify-content:center;
+      box-shadow:var(--shadow-xl);
+      border:0;cursor:pointer;
+      opacity:0;transform:translateY(10px);
+      transition:var(--transition-base);
+      z-index:1500;
+    }
+    .back-top.show{opacity:1;transform:translateY(0);}
+  </style>
+</head>
+
+<body>
+  <!-- Top Running Marquee -->
+  <div class="top-marquee" aria-label="Nas Digital announcement">
+    <div class="container-fluid px-0">
+      <a href="contact.html" title="Get Started">
+        <div class="marquee-track">
+          <div class="marquee-item">
+            <span class="marquee-dot"></span>
+            Clear timelines, fast communication, premium delivery standards.
+          </div>
+          <div class="marquee-item">
+            <span class="marquee-dot"></span>
+            Send your brief and we will reply with next steps.
+          </div>
+
+          <div class="marquee-item" aria-hidden="true">
+            <span class="marquee-dot"></span>
+            Clear timelines, fast communication, premium delivery standards.
+          </div>
+          <div class="marquee-item" aria-hidden="true">
+            <span class="marquee-dot"></span>
+            Send your brief and we will reply with next steps.
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Navigation (same as other pages, no Contact link) -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html" aria-label="Nas Digital Home">
+        <img src="logo.png" alt="Nas Digital Logo" class="brand-logo-img" />
+      </a>
+
+      <div class="mobile-controls d-lg-none">
+        <button class="theme-toggle theme-toggle-mobile" id="themeToggleMobile" type="button" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Open menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="process.html">Process</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="testimonials.html">Testimonials</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2 d-none d-lg-flex">
+          <button class="theme-toggle" id="themeToggleDesktop" type="button" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+          </button>
+          <a href="contact.html" class="nav-link nav-highlight">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <header class="page-hero" id="top">
+    <div class="container">
+      <div class="hero-badge animate-on-scroll">
+        <span class="dot"></span>
+        <span>Legal</span>
+      </div>
+
+      <h1 class="display-1 mb-3 animate-on-scroll" style="animation-delay:0.05s;">
+        Service Level <span class="text-gradient">Agreement</span>
+      </h1>
+
+      <p class="text-secondary animate-on-scroll" style="max-width: 920px; animation-delay:0.1s; color: var(--text-secondary);">
+        This SLA explains how we deliver projects, our communication standards, revision rules, and support commitments.
+        It applies to work provided by Nas Digital by Creative Studio unless a custom agreement replaces it.
+      </p>
+
+      <div class="sla-meta animate-on-scroll" style="animation-delay:0.15s;">
+        <span class="meta-pill"><i class="fa-solid fa-calendar-days"></i> Effective: <span id="effectiveDate"></span></span>
+        <span class="meta-pill"><i class="fa-solid fa-rotate"></i> Updated: <span id="updatedDate"></span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- SLA Content -->
+  <section class="page-section">
+    <div class="container">
+      <div class="card-soft animate-on-scroll">
+        <div class="sla-wrap sla-content">
+          <h2 class="section-title">1. Scope</h2>
+          <p>
+            This SLA covers service delivery standards for creative and digital work, including (but not limited to)
+            web design and development, branding, video editing, graphics, and marketing assets.
+            Specific timelines, deliverables, and pricing are defined in your quote or project document.
+          </p>
+
+          <div class="callout">
+            <p class="title">Important</p>
+            <p class="desc">
+              If your quote, invoice, or project proposal includes different terms, those terms take priority over this SLA.
+            </p>
+          </div>
+
+          <h2 class="section-title">2. Working Hours and Communication</h2>
+          <p>
+            We communicate primarily via email and WhatsApp (or your chosen channel). Working hours may vary by project
+            and timezone, but we aim for consistent and clear updates.
+          </p>
+
+          <table class="table-soft" aria-label="Response time standards">
+            <tr>
+              <th>Message type</th>
+              <td><strong>Standard response</strong> within 24 hours (business days) for most project messages.</td>
+            </tr>
+            <tr>
+              <th>Urgent issues</th>
+              <td><strong>Priority response</strong> within 6 to 12 hours (business days) when tagged as urgent and within scope.</td>
+            </tr>
+            <tr>
+              <th>Weekends/holidays</th>
+              <td>We may respond, but response times can be longer unless you have an agreed support plan.</td>
+            </tr>
+          </table>
+
+          <h2 class="section-title">3. Delivery Standards</h2>
+          <ul>
+            <li><strong>Quality:</strong> Deliverables match the agreed brief, references, and brand direction.</li>
+            <li><strong>Consistency:</strong> We maintain the same style system across pages (layout, spacing, fonts, theme support).</li>
+            <li><strong>Performance mindset:</strong> We aim for clean code, optimized assets, and responsive layouts.</li>
+            <li><strong>Client readiness:</strong> We provide export-ready files (where applicable) and clear handover notes.</li>
+          </ul>
+
+          <h2 class="section-title">4. Project Timeline and Milestones</h2>
+          <p>
+            Timelines depend on scope and client responsiveness. Typical flow:
+          </p>
+          <ul>
+            <li><strong>Discovery:</strong> brief, goals, references, and required assets.</li>
+            <li><strong>Execution:</strong> production of draft versions and components.</li>
+            <li><strong>Review:</strong> revision rounds based on the package.</li>
+            <li><strong>Delivery:</strong> final export and handover.</li>
+          </ul>
+
+          <h2 class="section-title">5. Revisions Policy</h2>
+          <p>
+            Revision rules depend on your package or quote. If not specified, the default is:
+          </p>
+          <ul>
+            <li>Up to <strong>2 reasonable revision rounds</strong> per deliverable, based on the original brief.</li>
+            <li>Additional revisions or new requests may be billed separately.</li>
+            <li>Major scope changes reset timeline and can require a new quote.</li>
+          </ul>
+
+          <h2 class="section-title">6. Client Responsibilities</h2>
+          <p>To keep delivery on schedule, the client must:</p>
+          <ul>
+            <li>Provide required assets (logo, brand guidelines, text, images, access) in time.</li>
+            <li>Give feedback in a single consolidated message per round where possible.</li>
+            <li>Confirm approvals promptly to avoid timeline delays.</li>
+            <li>Ensure they have rights to all provided materials.</li>
+          </ul>
+
+          <h2 class="section-title">7. Support and Maintenance</h2>
+          <p>
+            Support terms depend on what you purchased. Unless a maintenance plan is included, the default support is:
+          </p>
+
+          <table class="table-soft" aria-label="Support coverage">
+            <tr>
+              <th>Bug fixes</th>
+              <td>Free fixes for issues caused by our delivery for <strong>7 days</strong> after final handover.</td>
+            </tr>
+            <tr>
+              <th>Content changes</th>
+              <td>Text/image updates after delivery are considered new work unless included in your plan.</td>
+            </tr>
+            <tr>
+              <th>Hosting issues</th>
+              <td>We can assist, but third-party hosting/platform issues are not guaranteed and may require vendor support.</td>
+            </tr>
+          </table>
+
+          <h2 class="section-title">8. Uptime and Availability</h2>
+          <p>
+            If we manage your hosting, uptime targets can be defined in a separate hosting agreement.
+            If you host elsewhere, uptime depends on your hosting provider.
+          </p>
+
+          <h2 class="section-title">9. Incident Categories</h2>
+          <ul>
+            <li><strong>Critical:</strong> live site down, major payment form failure, severe security concern.</li>
+            <li><strong>High:</strong> core functionality broken, major layout issues across devices.</li>
+            <li><strong>Medium:</strong> minor layout issues, non-critical UI bugs.</li>
+            <li><strong>Low:</strong> cosmetic changes, content adjustments, enhancements.</li>
+          </ul>
+
+          <h2 class="section-title">10. Exclusions</h2>
+          <p>This SLA does not cover:</p>
+          <ul>
+            <li>Issues caused by third-party plugins, updates, or platform policy changes.</li>
+            <li>Client-made changes to code/files after handover that introduce bugs.</li>
+            <li>Requests outside the agreed project scope.</li>
+            <li>Delays caused by missing assets or delayed feedback.</li>
+          </ul>
+
+          <h2 class="section-title">11. Service Credits</h2>
+          <p>
+            Unless a custom plan specifies service credits, we do not provide automatic credits.
+            For managed plans, credits (if any) are defined in the plan’s terms.
+          </p>
+
+          <h2 class="section-title">12. Contact</h2>
+          <p>
+            SLA questions: <a href="mailto:support@nasdigital.uk">support@nasdigital.uk</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <!-- 
+    Site footer with multiple columns: company info, links, services, contact.
+    Includes social media links and legal information.
+  -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <!-- Company info column -->
+        <div class="col-lg-4 mb-5 mb-lg-0 animate-on-scroll">
+          <div class="footer-logo">
+            <img src="logo.png" alt="Nas Digital Logo" class="brand-logo-img" />
+          </div>
+          <p class="footer-description">
+            We partner with forward-thinking businesses to build premium digital
+            experiences, structured workflows, and scalable solutions that deliver
+            measurable results and lasting impact.
+          </p>
+
+          <!-- Social media links -->
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@Nasdigitalgrowth" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Company links column -->
+        <div class="col-lg-2 col-md-4 mb-5 mb-md-0 animate-on-scroll" style="animation-delay: 0.1s;">
+          <h5 class="footer-heading">Company</h5>
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="services.html" class="footer-link">Services</a>
+          <a href="portfolio.html" class="footer-link">Portfolio</a>
+          <a href="process.html" class="footer-link">Our Process</a>
+          <a href="about.html" class="footer-link">About Us</a>
+          <a href="testimonials.html" class="footer-link">Testimonials</a>
+        </div>
+
+        <!-- Services links column -->
+        <div class="col-lg-3 col-md-4 mb-5 mb-md-0 animate-on-scroll" style="animation-delay: 0.2s;">
+          <h5 class="footer-heading">Services</h5>
+          <a href="services.html#video-editing" class="footer-link">Video Editing & Production</a>
+          <a href="services.html#photo-editing" class="footer-link">Photo Editing & Retouching</a>
+          <a href="services.html#web-design" class="footer-link">Web Design & Development</a>
+          <a href="services.html#digital-marketing" class="footer-link">Digital Marketing</a>
+          <a href="services.html#mobile-apps" class="footer-link">Mobile App Development</a>
+        </div>
+
+        <!-- Contact info column -->
+        <div class="col-lg-3 col-md-4 animate-on-scroll" style="animation-delay: 0.3s;">
+          <h5 class="footer-heading">Contact Information</h5>
+          <div class="mb-4">
+            <!-- Email -->
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-envelope mt-1 me-3" style="color: var(--primary-600);"></i>
+              <div>
+                <div class="fw-bold small">Email</div>
+                <a href="mailto:support@nasdigital.uk" class="footer-link">support@nasdigital.uk</a>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-phone mt-1 me-3" style="color: var(--primary-600);"></i>
+              <div>
+                <div class="fw-bold small">Phone</div>
+                <a href="tel:+447449728800" class="footer-link">+44 7449 728800</a>
+              </div>
+            </div>
+
+            <!-- Business hours -->
+            <div class="d-flex align-items-start">
+              <i class="fas fa-clock mt-1 me-3" style="color: var(--primary-600);"></i>
+              <div>
+                <div class="fw-bold small">Business Hours</div>
+                <div class="text-tertiary small">Monday - Saturday: 9:00 AM - 8:00 PM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer bottom: copyright and legal links -->
+      <div class="footer-bottom animate-on-scroll" style="animation-delay: 0.4s;">
+        <p>© <span id="currentYear"></span> Nas Digital by Creative Studio. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="cookies.html">Cookie Policy</a>
+          <a href="sla.html">Service Level Agreement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Dates (auto)
+    const now = new Date();
+    const fmt = (d) => d.toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' });
+    document.getElementById('effectiveDate').textContent = fmt(now);
+    document.getElementById('updatedDate').textContent = fmt(now);
+
+    // Theme Toggle (saved)
+    const themeToggleMobile = document.getElementById('themeToggleMobile');
+    const themeToggleDesktop = document.getElementById('themeToggleDesktop');
+    const html = document.documentElement;
+
+    const setToggleIcon = (theme) => {
+      const icon = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+      const m = themeToggleMobile ? themeToggleMobile.querySelector('i') : null;
+      const d = themeToggleDesktop ? themeToggleDesktop.querySelector('i') : null;
+      if (m) m.className = icon;
+      if (d) d.className = icon;
+    };
+
+    const applyTheme = (theme) => {
+      html.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      setToggleIcon(theme);
+    };
+
+    applyTheme(localStorage.getItem('theme') || 'light');
+
+    const handleThemeToggle = () => {
+      const current = html.getAttribute('data-theme') || 'light';
+      applyTheme(current === 'light' ? 'dark' : 'light');
+    };
+
+    if (themeToggleMobile) themeToggleMobile.addEventListener('click', handleThemeToggle);
+    if (themeToggleDesktop) themeToggleDesktop.addEventListener('click', handleThemeToggle);
+
+    // Scroll animations
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, observerOptions);
+
+    const animateEls = document.querySelectorAll('.animate-on-scroll');
+    animateEls.forEach(el => observer.observe(el));
+
+    window.addEventListener('load', () => {
+      animateEls.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight - 20) el.classList.add('visible');
+      });
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      if (!navbar) return;
+      if (window.scrollY > 50) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+
+    // Current year
+    const yearEl = document.getElementById('currentYear');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    // Back to top
+    const backTop = document.getElementById('backTop');
+    const onScroll = () => {
+      if (!backTop) return;
+      if (window.scrollY > 600) backTop.classList.add('show');
+      else backTop.classList.remove('show');
+    };
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+
+    if (backTop) {
+      backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+  </script>
+</body>
+</html>

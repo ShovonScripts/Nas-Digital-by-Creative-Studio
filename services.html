@@ -1,0 +1,2061 @@
+<!doctype html>
+<!--
+  services.html
+  Nas Digital by Creative Studio
+
+  FULL FIX INCLUDED:
+  1) Smooth marquee loop (no jump)
+  2) Anchor offset so headings never hide behind fixed marquee + navbar
+  3) "Jump to a Service" fixed ONLY when Service Details section starts (desktop)
+  4) Details column auto offsets to the right when fixed nav is active (desktop)
+  5) Active state tracking on side links while scrolling
+  6) 3-image services carousel (standard size)
+
+  Images required in project root:
+  fav.png
+  logo.png
+  services-1.jpg
+  services-2.jpg
+  services-3.jpg
+-->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Services | Nas Digital by Creative Studio</title>
+  <meta name="description" content="Explore Nas Digital's full range of services: video editing, photo editing, web design & development, digital marketing, branding, and mobile app development." />
+  <meta name="theme-color" content="#0b1220" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="fav.png" />
+  <link rel="apple-touch-icon" href="fav.png" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-50: #eff6ff;
+      --primary-100: #dbeafe;
+      --primary-200: #bfdbfe;
+      --primary-300: #93c5fd;
+      --primary-400: #60a5fa;
+      --primary-500: #3b82f6;
+      --primary-600: #2563eb;
+      --primary-700: #1d4ed8;
+      --primary-800: #1e40af;
+      --primary-900: #1e3a8a;
+      --primary-950: #172554;
+
+      --neutral-50: #f8fafc;
+      --neutral-100: #f1f5f9;
+      --neutral-200: #e2e8f0;
+      --neutral-300: #cbd5e1;
+      --neutral-400: #94a3b8;
+      --neutral-500: #64748b;
+      --neutral-600: #475569;
+      --neutral-700: #334155;
+      --neutral-800: #1e293b;
+      --neutral-900: #0f172a;
+      --neutral-950: #020617;
+
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+
+      --bg-primary: var(--neutral-50);
+      --bg-secondary: var(--neutral-100);
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-overlay: rgba(255, 255, 255, 0.9);
+
+      --text-primary: var(--neutral-900);
+      --text-secondary: var(--neutral-700);
+      --text-tertiary: var(--neutral-500);
+      --text-muted: var(--neutral-400);
+
+      --border-color: var(--neutral-200);
+      --border-light: var(--neutral-100);
+
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+
+      --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+
+      --marquee-height: 40px;
+      --navbar-height: 92px;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: var(--neutral-950);
+      --bg-secondary: var(--neutral-900);
+      --bg-surface: rgba(255,255,255,0.03);
+      --bg-card: rgba(255,255,255,0.04);
+      --bg-overlay: rgba(2, 6, 23, 0.72);
+
+      --text-primary: var(--neutral-50);
+      --text-secondary: rgba(226, 232, 240, 0.86);
+      --text-tertiary: rgba(203, 213, 225, 0.75);
+      --text-muted: rgba(148, 163, 184, 0.65);
+
+      --border-color: rgba(148, 163, 184, 0.18);
+      --border-light: rgba(148, 163, 184, 0.12);
+
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 14px rgba(0,0,0,0.35);
+      --shadow-lg: 0 12px 28px rgba(0,0,0,0.45);
+      --shadow-xl: 0 18px 40px rgba(0,0,0,0.50);
+      --shadow-2xl: 0 28px 70px rgba(0,0,0,0.55);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; font-size: 16px; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .display-1 { font-size: 4rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
+    .display-2 { font-size: 3rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+    .display-3 { font-size: 2.25rem; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; }
+
+    @media (max-width: 768px) {
+      .display-1 { font-size: 2.75rem; }
+      .display-2 { font-size: 2.25rem; }
+      .display-3 { font-size: 1.9rem; }
+      :root { --navbar-height: 78px; }
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-title {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 2.5rem;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-600), var(--primary-400));
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 860px;
+      margin: 0 auto 3.5rem;
+      line-height: 1.7;
+    }
+
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+    ::-webkit-scrollbar-thumb { background: var(--primary-600); border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--primary-700); }
+
+    /* Anchor offset so headings never hide behind fixed bars */
+    [id] { scroll-margin-top: calc(var(--marquee-height) + var(--navbar-height) + 20px); }
+
+    /* Top Marquee (smooth loop) */
+    .top-marquee {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--marquee-height);
+      z-index: 1200;
+      background: linear-gradient(135deg, var(--primary-700), var(--primary-500));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .top-marquee a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      width: 100%;
+    }
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 30px;
+      white-space: nowrap;
+      will-change: transform;
+      animation: marqueeMove 28s linear infinite;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 10px;
+      font-size: 0.95rem;
+      opacity: 0.98;
+    }
+    .marquee-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+    }
+    @keyframes marqueeMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .top-marquee:hover .marquee-track { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: var(--bg-overlay);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1.25rem 0;
+      transition: var(--transition-base);
+      position: fixed;
+      top: var(--marquee-height);
+      width: 100%;
+      z-index: 1100;
+    }
+    .navbar.scrolled {
+      padding: 0.75rem 0;
+      box-shadow: var(--shadow-lg);
+    }
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    .brand-logo-img{
+      width: 150px;
+      height: auto;
+      max-height: 44px;
+      object-fit: contain;
+      border-radius: 0;
+      box-shadow: none;
+      border: 0;
+      background: transparent;
+      display: block;
+    }
+    @media (max-width: 768px){
+      .brand-logo-img{ width: 130px; max-height: 40px; }
+      .marquee-item { font-size: 0.9rem; }
+    }
+
+    .nav-link {
+      font-weight: 600;
+      color: var(--text-secondary) !important;
+      padding: 0.5rem 1rem !important;
+      border-radius: var(--radius-md);
+      transition: var(--transition-fast);
+      position: relative;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary-600) !important;
+      background-color: rgba(37, 99, 235, 0.08);
+    }
+
+    .nav-highlight {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: white !important;
+      padding: 0.5rem 1.5rem !important;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      transition: var(--transition-base);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22);
+    }
+    .nav-highlight:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(37, 99, 235, 0.28);
+      color: white !important;
+    }
+
+    .theme-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: var(--transition-fast);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .theme-toggle:hover {
+      background-color: rgba(37, 99, 235, 0.08);
+      color: var(--primary-600);
+    }
+
+    .theme-toggle:focus-visible { outline: none; box-shadow: var(--ring); }
+    .theme-toggle-mobile { margin-right: 8px; }
+    .mobile-controls { display: flex; align-items: center; }
+    .navbar-toggler {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 1.25rem;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      transition: var(--transition-fast);
+    }
+    .navbar-toggler:hover {
+      background-color: rgba(37, 99, 235, 0.08);
+      color: var(--primary-600);
+    }
+
+    .navbar-toggler:focus-visible { outline: none; box-shadow: var(--ring); }
+
+    @media (max-width: 768px) {
+      .navbar-collapse {
+        background: var(--bg-surface);
+        border-radius: var(--radius-lg);
+        padding: 1rem;
+        margin-top: 1rem;
+        box-shadow: var(--shadow-xl);
+        border: 1px solid var(--border-color);
+      }
+      .mobile-controls { gap: 4px; }
+      .theme-toggle { width: 40px; height: 40px; }
+      .navbar-toggler { padding: 6px 10px; }
+    }
+
+    /* Page Header */
+    .page-hero {
+      padding-top: calc(var(--marquee-height) + var(--navbar-height) + 3rem);
+      padding-bottom: 4.75rem;
+      background: radial-gradient(1200px 600px at 15% 10%, rgba(37,99,235,0.12), transparent 55%),
+                  radial-gradient(900px 450px at 85% 25%, rgba(96,165,250,0.10), transparent 60%),
+                  linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .page-hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      opacity:0.035;
+      background-image:
+        radial-gradient(circle at 20% 80%, var(--primary-500) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, var(--primary-500) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, var(--primary-500) 0%, transparent 50%);
+    }
+    .page-hero::after{
+      content:"";
+      position:absolute;
+      left: 50%;
+      bottom: -1px;
+      transform: translateX(-50%);
+      width: min(1200px, 92vw);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(37,99,235,0.22), transparent);
+      opacity: 0.9;
+    }
+    .page-hero .container { position: relative; z-index: 2; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(37, 99, 235, 0.10);
+      color: var(--primary-600);
+      padding: 0.52rem 1rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.875rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(37, 99, 235, 0.20);
+    }
+    .hero-badge .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--primary-500);
+      box-shadow: 0 0 0 6px rgba(37,99,235,0.12);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.55} }
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+    .btn {
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 1rem;
+      transition: var(--transition-base);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .btn:focus-visible { outline: none; box-shadow: var(--ring); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: white;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.22);
+    }
+    .btn-primary::after{
+      content:"";
+      position:absolute;
+      inset: -2px;
+      background: radial-gradient(240px 120px at 30% 20%, rgba(255,255,255,0.35), transparent 60%);
+      opacity: 0.85;
+      z-index: -1;
+      transform: translateX(-20%);
+      transition: var(--transition-base);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 46px rgba(37, 99, 235, 0.28);
+      color: white;
+    }
+    .btn-primary:hover::after { transform: translateX(0%); opacity: 1; }
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-secondary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      color: var(--text-primary);
+    }
+
+    /* Layout sections */
+    .page-section { padding: 6rem 0; }
+    .page-section.alt { background: var(--bg-secondary); }
+
+    /* Service cards (overview) */
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      height: 100%;
+      transition: var(--transition-base);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--primary-600), var(--primary-400));
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-2xl);
+      border-color: var(--primary-300);
+    }
+    .service-icon {
+      width: 64px; height: 64px;
+      border-radius: var(--radius-md);
+      background: rgba(37, 99, 235, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+      color: var(--primary-600);
+    }
+    .service-card h3 { font-size: 1.35rem; margin-bottom: 0.75rem; }
+    .service-card p { color: var(--text-secondary); margin-bottom: 1.25rem; line-height: 1.7; }
+
+    .pill {
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+      padding:.45rem .8rem;
+      border-radius: 999px;
+      background: rgba(37,99,235,0.08);
+      border: 1px solid rgba(37,99,235,0.18);
+      color: var(--primary-700);
+      font-weight: 600;
+      font-size: .85rem;
+      margin: .35rem .35rem 0 0;
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .pill {
+      background: rgba(37,99,235,0.18);
+      border-color: rgba(96,165,250,0.25);
+      color: var(--primary-200);
+    }
+
+    .service-link {
+      color: var(--primary-600);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition-fast);
+      text-decoration: none;
+    }
+    .service-link:hover { gap: 0.75rem; color: var(--primary-700); }
+
+    /* Detailed service blocks */
+    .service-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+    }
+    .service-block-header{
+      padding: 2rem 2rem 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      background: linear-gradient(135deg, rgba(37,99,235,0.10), rgba(96,165,250,0.06));
+    }
+    [data-theme="dark"] .service-block-header{
+      background: linear-gradient(135deg, rgba(37,99,235,0.25), rgba(96,165,250,0.10));
+    }
+    .service-block-body{
+      padding: 2rem;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 992px){
+      .mini-grid { grid-template-columns: 1fr; }
+    }
+
+    .info-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      height: 100%;
+    }
+    [data-theme="dark"] .info-card { background: rgba(255,255,255,0.02); }
+
+    .info-title {
+      display:flex;
+      align-items:center;
+      gap:.6rem;
+      font-weight: 800;
+      margin-bottom: .65rem;
+      font-size: 1rem;
+    }
+    .info-title i { color: var(--primary-600); }
+    .info-card ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .info-card li { margin-bottom: .35rem; }
+
+    .service-deliverables {
+      margin-top: 1.75rem;
+      display:flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+    }
+
+    /* Pricing note box (no prices, just clarity) */
+    .note-box{
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      border: 1px solid rgba(37,99,235,0.22);
+      background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(96,165,250,0.06));
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-md);
+    }
+    [data-theme="dark"] .note-box{
+      border-color: rgba(96,165,250,0.25);
+      background: linear-gradient(135deg, rgba(37,99,235,0.20), rgba(96,165,250,0.08));
+    }
+
+    /* CTA section */
+    .cta {
+      padding: 6rem 0;
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+    .cta-content { position: relative; z-index: 1; text-align: center; max-width: 860px; margin: 0 auto; }
+    .cta-title { font-size: 3rem; margin-bottom: 1.25rem; color: white; }
+    .cta-subtitle { font-size: 1.2rem; color: rgba(255, 255, 255, 0.88); margin-bottom: 2.5rem; line-height: 1.7; }
+    .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn-light { background: white; color: var(--primary-700); font-weight: 700; }
+    .btn-light:hover { background: var(--neutral-100); color: var(--primary-800); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2); }
+
+    .btn-outline-light { background: transparent; color: white; border: 1px solid rgba(255, 255, 255, 0.35); }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.1); border-color: white; transform: translateY(-2px); }
+
+    @media (max-width: 992px) {
+      .cta-buttons { flex-direction: column; align-items: center; }
+      .cta-buttons .btn { width: 100%; max-width: 340px; justify-content: center; }
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-surface);
+      padding-top: 6rem;
+      padding-bottom: 3rem;
+      border-top: 1px solid var(--border-color);
+    }
+    .footer-description { color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.7; }
+    .footer-heading { font-size: 1.125rem; margin-bottom: 1.5rem; color: var(--text-primary); font-weight: 800; }
+    .footer-link {
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+      display: block;
+      transition: var(--transition-fast);
+      text-decoration: none;
+    }
+    .footer-link:hover { color: var(--primary-600); transform: translateX(4px); }
+    .social-links { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+    .social-link {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: var(--transition-fast);
+      text-decoration: none;
+    }
+    .social-link:hover {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: white;
+      transform: translateY(-2px);
+    }
+    .footer-bottom {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      text-align: center;
+      color: var(--text-tertiary);
+      font-size: 0.875rem;
+    }
+    .footer-legal { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .footer-legal a { color: var(--text-tertiary); transition: var(--transition-fast); text-decoration: none; }
+    .footer-legal a:hover { color: var(--primary-600); }
+
+    /* Animations */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s var(--transition-base), transform 0.85s var(--transition-base);
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-on-scroll { opacity: 1; transform: none; transition: none; }
+      .btn:hover { transform: none; }
+    }
+
+    /* Side nav card styles */
+    .side-card{
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .side-card header{
+      padding: 1.25rem 1.25rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .side-card header h4{
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+    .side-links{
+      padding: 1rem 1.25rem 1.25rem;
+      display:flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+    .side-link{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: .75rem;
+      padding: .7rem .85rem;
+      border-radius: var(--radius-md);
+      text-decoration:none;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: var(--transition-fast);
+      background: transparent;
+    }
+    .side-link span{
+      display:flex;
+      align-items:center;
+      gap:.6rem;
+      font-weight: 700;
+      font-size: .95rem;
+      color: var(--text-secondary);
+    }
+    .side-link i{ color: var(--primary-600); }
+    .side-link:hover{
+      background: rgba(37, 99, 235, 0.08);
+      color: var(--primary-700);
+      border-color: rgba(37,99,235,0.18);
+    }
+    .side-link:hover span{ color: var(--primary-700); }
+
+    /* Active side link */
+    .side-link.active{
+      background: rgba(37, 99, 235, 0.12);
+      border-color: rgba(37,99,235,0.25);
+    }
+    .side-link.active span{ color: var(--primary-700); }
+    [data-theme="dark"] .side-link.active{
+      background: rgba(96,165,250,0.14);
+      border-color: rgba(96,165,250,0.25);
+    }
+    [data-theme="dark"] .side-link.active span{ color: var(--primary-200); }
+
+    /* Quick FAQ */
+    .faq-item{
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .faq-btn{
+      width: 100%;
+      text-align: left;
+      padding: 1.1rem 1.25rem;
+      background: transparent;
+      border: 0;
+      color: var(--text-primary);
+      font-weight: 800;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .faq-body{
+      padding: 0 1.25rem 1.25rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+    .faq-icon{
+      width: 34px; height: 34px;
+      border-radius: var(--radius-md);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(37,99,235,0.10);
+      border: 1px solid rgba(37,99,235,0.18);
+      color: var(--primary-700);
+      flex-shrink: 0;
+      transition: var(--transition-fast);
+    }
+    .faq-btn[aria-expanded="true"] .faq-icon{
+      transform: rotate(45deg);
+      background: rgba(37,99,235,0.14);
+    }
+
+    /* Back-to-top */
+    .back-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-xl);
+      border: 0;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: var(--transition-base);
+      z-index: 1500;
+    }
+    .back-top.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .back-top:focus-visible { outline: none; box-shadow: var(--ring); }
+
+    /* Premium focus for links */
+    a:focus-visible { outline: none; box-shadow: var(--ring); border-radius: 10px; }
+
+    /* Small helpers */
+    .muted { color: var(--text-tertiary); }
+    .divider-soft{
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, rgba(37,99,235,0.22), transparent);
+      opacity: 0.85;
+    }
+
+    /* Services carousel (standard size) */
+    .services-carousel {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-xl);
+      background: var(--bg-surface);
+    }
+    .services-carousel .carousel-item img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+    @media (max-width: 768px) {
+      .services-carousel .carousel-item img { height: 220px; }
+    }
+    .carousel-caption {
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(6px);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    /* =========================
+       DESKTOP: Fixed left layer
+       - Visible only from #service-details start
+       - Hidden before #faq starts
+       - Scrollable so you can reach the bottom "Not sure..." box
+========================= */
+    @media (min-width: 992px) {
+      .services-fixed-layer{
+        position: fixed;
+        top: calc(var(--marquee-height) + var(--navbar-height) + 24px);
+        left: 0;
+        width: 100%;
+        z-index: 900;
+        pointer-events: none;
+
+        opacity: 0;
+        transform: translateY(10px);
+        visibility: hidden;
+        transition: opacity 220ms ease, transform 220ms ease, visibility 0ms linear 220ms;
+      }
+
+      .services-fixed-layer.is-active{
+        opacity: 1;
+        transform: translateY(0);
+        visibility: visible;
+        transition: opacity 220ms ease, transform 220ms ease, visibility 0ms;
+      }
+
+      .services-fixed-layer .fixed-wrap{
+        pointer-events: auto;
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 12px;
+      }
+
+      .services-fixed-layer .fixed-left{
+        width: 360px;
+
+        /* ✅ This is the key: you can scroll inside the fixed left box */
+        max-height: calc(100vh - (var(--marquee-height) + var(--navbar-height) + 24px) - 18px);
+        overflow: auto;
+        padding-right: 6px;
+      }
+
+      /* Optional nicer scrollbar */
+      .services-fixed-layer .fixed-left::-webkit-scrollbar{ width: 8px; }
+      .services-fixed-layer .fixed-left::-webkit-scrollbar-track{ background: transparent; }
+      .services-fixed-layer .fixed-left::-webkit-scrollbar-thumb{
+        background: rgba(59,130,246,0.35);
+        border-radius: 999px;
+      }
+      [data-theme="dark"] .services-fixed-layer .fixed-left::-webkit-scrollbar-thumb{
+        background: rgba(96,165,250,0.30);
+      }
+
+      /* ✅ Keep your content shifted right while fixed nav is active (unchanged) */
+      #service-details .details-col{
+        padding-left: calc(360px + 24px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top Running Marquee -->
+  <div class="top-marquee" aria-label="Nas Digital announcement">
+    <div class="container-fluid px-0">
+      <a href="contact.html" title="Start with Nas Digital">
+        <div class="marquee-track">
+          <div class="marquee-item">
+            <span class="marquee-dot"></span>
+            Premium services for brands that want consistent quality, fast delivery, and real results.
+          </div>
+          <div class="marquee-item">
+            <span class="marquee-dot"></span>
+            WhatsApp-first workflow available for faster delivery and updates.
+          </div>
+
+          <!-- Duplicate for seamless loop -->
+          <div class="marquee-item" aria-hidden="true">
+            <span class="marquee-dot"></span>
+            Premium services for brands that want consistent quality, fast delivery, and real results.
+          </div>
+          <div class="marquee-item" aria-hidden="true">
+            <span class="marquee-dot"></span>
+            WhatsApp-first workflow available for faster delivery and updates.
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html" aria-label="Nas Digital Home">
+        <img src="logo.png" alt="Nas Digital Logo" class="brand-logo-img" />
+      </a>
+
+      <div class="mobile-controls d-lg-none">
+        <button class="theme-toggle theme-toggle-mobile" id="themeToggleMobile" type="button" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Open menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="process.html">Process</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="testimonials.html">Testimonials</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2 d-none d-lg-flex">
+          <button class="theme-toggle" id="themeToggleDesktop" type="button" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+          </button>
+          <a href="contact.html" class="nav-link nav-highlight">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-hero" id="top">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8 animate-on-scroll">
+          <div class="hero-badge">
+            <span class="dot"></span>
+            <span>Full Service Catalogue</span>
+          </div>
+
+          <h1 class="display-1 mb-3">
+            Services Built for <span class="text-gradient">Growth</span> and Consistency
+          </h1>
+
+          <p class="section-subtitle mb-0" style="text-align:left;">
+            We deliver clear, professional work that helps your brand look premium and perform better.
+            Choose a service below, or message us and we will recommend the best setup for your goals.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="#services-overview" class="btn btn-primary">
+              <i class="fas fa-layer-group"></i> Browse All Services
+            </a>
+            <a href="contact.html" class="btn btn-secondary">
+              <i class="fas fa-paper-plane"></i> Start With a Quick Brief
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-4 animate-on-scroll" style="animation-delay: 0.1s;">
+          <div class="note-box">
+            <div class="d-flex align-items-start gap-3">
+              <div style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(37,99,235,0.12);border:1px solid rgba(37,99,235,0.22);flex-shrink:0;">
+                <i class="fas fa-shield-halved" style="color:var(--primary-700);font-size:1.1rem;"></i>
+              </div>
+              <div>
+                <div style="font-weight:900;color:var(--text-primary);margin-bottom:.35rem;">What you can expect</div>
+                <div style="color:var(--text-secondary);line-height:1.7;">
+                  Clear communication, structured workflow, high-quality delivery, and a focus on results.
+                  If you want long-term partnership, we can run everything end to end.
+                </div>
+              </div>
+            </div>
+            <div class="service-deliverables">
+              <span class="pill"><i class="fa-solid fa-bolt"></i> Fast turnaround</span>
+              <span class="pill"><i class="fa-solid fa-pen-nib"></i> Premium quality</span>
+              <span class="pill"><i class="fa-solid fa-list-check"></i> Clear process</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Services Overview -->
+  <section class="page-section" id="services-overview">
+    <div class="container">
+      <div class="row mb-4">
+        <div class="col-lg-9 mx-auto text-center">
+          <h2 class="display-2 mb-4 section-title animate-on-scroll">Our Services</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+            Everything you need to build a premium online presence. Each service below has a detailed section
+            with deliverables, use cases, and what we need from you to start.
+          </p>
+        </div>
+      </div>
+
+      <!-- Services Carousel (3 images) -->
+      <div class="row mb-5">
+        <div class="col-lg-10 mx-auto animate-on-scroll">
+          <div id="servicesShowcase" class="carousel slide services-carousel" data-bs-ride="carousel" aria-label="Services showcase carousel">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#servicesShowcase" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+              <button type="button" data-bs-target="#servicesShowcase" data-bs-slide-to="1" aria-label="Slide 2"></button>
+              <button type="button" data-bs-target="#servicesShowcase" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img src="services-1.jpg" alt="Nas Digital services: video editing, production, content" loading="lazy">
+                <div class="carousel-caption d-none d-md-block text-start">
+                  <h5 class="mb-1" style="font-weight:900;">Video + Content Production</h5>
+                  <p class="mb-0" style="opacity:0.92;">Clean storytelling, captions, colour, and pacing for growth.</p>
+                </div>
+              </div>
+
+              <div class="carousel-item">
+                <img src="services-2.jpg" alt="Nas Digital services: web design and development" loading="lazy">
+                <div class="carousel-caption d-none d-md-block text-start">
+                  <h5 class="mb-1" style="font-weight:900;">Web Design + Development</h5>
+                  <p class="mb-0" style="opacity:0.92;">Fast, premium websites and landing pages built to convert.</p>
+                </div>
+              </div>
+
+              <div class="carousel-item">
+                <img src="services-3.jpg" alt="Nas Digital services: branding and marketing" loading="lazy">
+                <div class="carousel-caption d-none d-md-block text-start">
+                  <h5 class="mb-1" style="font-weight:900;">Branding + Marketing</h5>
+                  <p class="mb-0" style="opacity:0.92;">Consistent identity, templates, and strategy-led growth support.</p>
+                </div>
+              </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#servicesShowcase" data-bs-slide="prev" aria-label="Previous slide">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#servicesShowcase" data-bs-slide="next" aria-label="Next slide">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
+            <span class="pill"><i class="fa-solid fa-video"></i> Video</span>
+            <span class="pill"><i class="fa-solid fa-code"></i> Web</span>
+            <span class="pill"><i class="fa-solid fa-pen-nib"></i> Branding</span>
+            <span class="pill"><i class="fa-solid fa-network-wired"></i> Marketing</span>
+            <span class="pill"><i class="fa-solid fa-image"></i> Photo</span>
+            <span class="pill"><i class="fa-solid fa-mobile-screen"></i> Apps</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Video -->
+        <div class="col-md-6 col-lg-4 animate-on-scroll">
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-video"></i></div>
+            <h3>Video Editing & Production</h3>
+            <p>
+              We edit content that looks clean, modern, and audience-friendly.
+              Perfect for YouTube, Shorts, ads, podcasts, and corporate videos.
+            </p>
+            <div>
+              <span class="pill"><i class="fa-solid fa-clapperboard"></i> YouTube</span>
+              <span class="pill"><i class="fa-solid fa-mobile-screen"></i> Shorts</span>
+              <span class="pill"><i class="fa-solid fa-bullhorn"></i> Ads</span>
+            </div>
+            <div class="mt-3">
+              <a href="#video-editing" class="service-link">Read Details <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo -->
+        <div class="col-md-6 col-lg-4 animate-on-scroll" style="animation-delay: 0.05s;">
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-image"></i></div>
+            <h3>Photo Editing & Retouching</h3>
+            <p>
+              Professional image cleanup, retouching, and product editing.
+              Great for e-commerce, personal brands, and marketing visuals.
+            </p>
+            <div>
+              <span class="pill"><i class="fa-solid fa-shirt"></i> Product</span>
+              <span class="pill"><i class="fa-solid fa-wand-magic-sparkles"></i> Retouch</span>
+              <span class="pill"><i class="fa-solid fa-scissors"></i> Cutout</span>
+            </div>
+            <div class="mt-3">
+              <a href="#photo-editing" class="service-link">Read Details <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Web -->
+        <div class="col-md-6 col-lg-4 animate-on-scroll" style="animation-delay: 0.1s;">
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-code"></i></div>
+            <h3>Web Design & Development</h3>
+            <p>
+              High-performing websites and landing pages that look premium and convert.
+              Built for speed, SEO, and trust.
+            </p>
+            <div>
+              <span class="pill"><i class="fa-solid fa-globe"></i> Website</span>
+              <span class="pill"><i class="fa-solid fa-chart-line"></i> SEO</span>
+              <span class="pill"><i class="fa-solid fa-gauge-high"></i> Speed</span>
+            </div>
+            <div class="mt-3">
+              <a href="#web-design" class="service-link">Read Details <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Marketing -->
+        <div class="col-md-6 col-lg-4 animate-on-scroll" style="animation-delay: 0.15s;">
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-network-wired"></i></div>
+            <h3>Digital Marketing</h3>
+            <p>
+              Strategy-first marketing that improves visibility and drives leads.
+              Includes SEO, content planning, and conversion optimisation.
+            </p>
+            <div>
+              <span class="pill"><i class="fa-solid fa-magnifying-glass"></i> SEO</span>
+              <span class="pill"><i class="fa-solid fa-pen-to-square"></i> Content</span>
+              <span class="pill"><i class="fa-solid fa-filter-circle-dollar"></i> CRO</span>
+            </div>
+            <div class="mt-3">
+              <a href="#digital-marketing" class="service-link">Read Details <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Branding -->
+        <div class="col-md-6 col-lg-4 animate-on-scroll" style="animation-delay: 0.2s;">
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-pen-nib"></i></div>
+            <h3>Branding & Creative Design</h3>
+            <p>
+              A consistent brand that looks premium everywhere.
+              Logos, brand style guides, and social design systems.
+            </p>
+            <div>
+              <span class="pill"><i class="fa-solid fa-crown"></i> Identity</span>
+              <span class="pill"><i class="fa-solid fa-palette"></i> Design</span>
+              <span class="pill"><i class="fa-solid fa-layer-group"></i> Systems</span>
+            </div>
+            <div class="mt-3">
+              <a href="#branding" class="service-link">Read Details <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Apps -->
+        <div class="col-md-6 col-lg-4 animate-on-scroll" style="animation-delay: 0.25s;">
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-mobile-screen"></i></div>
+            <h3>Mobile App Development</h3>
+            <p>
+              Practical mobile apps for businesses that need a simple, clean experience.
+              We focus on clarity, performance, and stability.
+            </p>
+            <div>
+              <span class="pill"><i class="fa-brands fa-android"></i> Android</span>
+              <span class="pill"><i class="fa-brands fa-apple"></i> iOS</span>
+              <span class="pill"><i class="fa-solid fa-cloud"></i> Backend</span>
+            </div>
+            <div class="mt-3">
+              <a href="#mobile-apps" class="service-link">Read Details <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Fixed left Jump to Service layer (desktop only, activates after details start) -->
+  <div class="services-fixed-layer d-none d-lg-block" aria-label="Service navigation">
+    <div class="fixed-wrap">
+      <div class="fixed-left">
+        <div class="side-card">
+          <header>
+            <h4>Jump to a Service</h4>
+          </header>
+          <div class="side-links">
+            <a class="side-link" href="#video-editing">
+              <span><i class="fas fa-video"></i> Video Editing</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+            <a class="side-link" href="#photo-editing">
+              <span><i class="fas fa-image"></i> Photo Editing</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+            <a class="side-link" href="#web-design">
+              <span><i class="fas fa-code"></i> Web Design</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+            <a class="side-link" href="#digital-marketing">
+              <span><i class="fas fa-network-wired"></i> Digital Marketing</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+            <a class="side-link" href="#branding">
+              <span><i class="fas fa-pen-nib"></i> Branding</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+            <a class="side-link" href="#mobile-apps">
+              <span><i class="fas fa-mobile-screen"></i> Mobile Apps</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+            <a class="side-link" href="#faq">
+              <span><i class="fas fa-circle-question"></i> FAQ</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="note-box mt-4">
+          <div style="font-weight:900;color:var(--text-primary);margin-bottom:.5rem;">
+            Not sure which service you need?
+          </div>
+          <div style="color:var(--text-secondary);line-height:1.7;">
+            Send your goal and example links. We will suggest the best service and a simple plan to start.
+          </div>
+          <div class="mt-3">
+            <a href="contact.html" class="btn btn-primary" style="padding:.8rem 1.2rem;">
+              <i class="fas fa-paper-plane"></i> Message Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detailed Services -->
+  <section class="page-section alt" id="service-details">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- On mobile, show jump box normally at top -->
+        <div class="col-12 d-lg-none animate-on-scroll">
+          <div class="side-card">
+            <header>
+              <h4>Jump to a Service</h4>
+            </header>
+            <div class="side-links">
+              <a class="side-link" href="#video-editing"><span><i class="fas fa-video"></i> Video Editing</span><i class="fas fa-arrow-right"></i></a>
+              <a class="side-link" href="#photo-editing"><span><i class="fas fa-image"></i> Photo Editing</span><i class="fas fa-arrow-right"></i></a>
+              <a class="side-link" href="#web-design"><span><i class="fas fa-code"></i> Web Design</span><i class="fas fa-arrow-right"></i></a>
+              <a class="side-link" href="#digital-marketing"><span><i class="fas fa-network-wired"></i> Digital Marketing</span><i class="fas fa-arrow-right"></i></a>
+              <a class="side-link" href="#branding"><span><i class="fas fa-pen-nib"></i> Branding</span><i class="fas fa-arrow-right"></i></a>
+              <a class="side-link" href="#mobile-apps"><span><i class="fas fa-mobile-screen"></i> Mobile Apps</span><i class="fas fa-arrow-right"></i></a>
+              <a class="side-link" href="#faq"><span><i class="fas fa-circle-question"></i> FAQ</span><i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Content -->
+        <div class="col-12 details-col">
+          <!-- Video Editing -->
+          <div id="video-editing" class="service-block animate-on-scroll">
+            <div class="service-block-header">
+              <div class="d-flex align-items-center gap-3">
+                <div class="service-icon mb-0" style="width:62px;height:62px;">
+                  <i class="fas fa-video"></i>
+                </div>
+                <div>
+                  <h2 class="display-3 mb-1">Video Editing & Production</h2>
+                  <div style="color:var(--text-secondary);font-weight:600;">
+                    Clean edits, strong storytelling, and consistent brand look.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-block-body">
+              <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:1.25rem;">
+                We edit videos that keep attention and look premium. Whether you are building a YouTube channel,
+                running ads, creating training content, or producing podcasts, we focus on clarity, pacing, and a clean final output.
+              </p>
+
+              <div class="mini-grid">
+                <div class="info-card">
+                  <div class="info-title"><i class="fa-solid fa-box"></i> What we deliver</div>
+                  <ul>
+                    <li>Cutting, pacing, and clean transitions</li>
+                    <li>Subtitles (basic or styled), lower thirds, on-screen highlights</li>
+                    <li>Sound cleanup and music matching (brand friendly)</li>
+                    <li>Colour correction for a consistent look</li>
+                    <li>Export for YouTube, Shorts, TikTok, Instagram, Facebook</li>
+                  </ul>
+                </div>
+                <div class="info-card">
+                  <div class="info-title"><i class="fa-solid fa-bullseye"></i> Best for</div>
+                  <ul>
+                    <li>YouTube long-form videos and documentary style edits</li>
+                    <li>Short-form clips, reels, and highlights</li>
+                    <li>Podcast editing with multi-camera switching</li>
+                    <li>Business promos, ads, and corporate presentations</li>
+                    <li>Course videos and training series</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="service-deliverables">
+                <span class="pill"><i class="fa-solid fa-scissors"></i> Clean cuts</span>
+                <span class="pill"><i class="fa-solid fa-closed-captioning"></i> Captions</span>
+                <span class="pill"><i class="fa-solid fa-wave-square"></i> Audio polish</span>
+                <span class="pill"><i class="fa-solid fa-paintbrush"></i> Colour</span>
+              </div>
+
+              <div class="note-box mt-4">
+                <div style="font-weight:900;color:var(--text-primary);margin-bottom:.4rem;">What we need from you</div>
+                <div style="color:var(--text-secondary);line-height:1.75;">
+                  Raw footage (or drive link), reference style (optional), your logo and brand colours, and the target platform.
+                  If you have a script or key points, share them and we will match the edit to your message.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo Editing -->
+          <div id="photo-editing" class="service-block animate-on-scroll mt-4" style="animation-delay: 0.05s;">
+            <div class="service-block-header">
+              <div class="d-flex align-items-center gap-3">
+                <div class="service-icon mb-0" style="width:62px;height:62px;">
+                  <i class="fas fa-image"></i>
+                </div>
+                <div>
+                  <h2 class="display-3 mb-1">Photo Editing & Retouching</h2>
+                  <div style="color:var(--text-secondary);font-weight:600;">
+                    Clean, natural results that look professional.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-block-body">
+              <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:1.25rem;">
+                Images create trust. We improve your photos without making them look fake. For products, we keep colours accurate,
+                remove distractions, and prepare visuals that look consistent across your website and ads.
+              </p>
+
+              <div class="mini-grid">
+                <div class="info-card">
+                  <div class="info-title"><i class="fa-solid fa-box"></i> What we deliver</div>
+                  <ul>
+                    <li>Background removal and clean cutouts</li>
+                    <li>Skin retouching that stays natural</li>
+                    <li>Product enhancement and dust scratch removal</li>
+                    <li>Colour correction and light balancing</li>
+                    <li>Resizing for web, marketplace, and social</li>
+                  </ul>
+                </div>
+                <div class="info-card">
+                  <div class="info-title"><i class="fa-solid fa-bag-shopping"></i> Best for</div>
+                  <ul>
+                    <li>E-commerce products and catalog images</li>
+                    <li>Personal brand portraits and profile photos</li>
+                    <li>Marketing banners and ad creatives</li>
+                    <li>Restaurant food photography cleanup</li>
+                    <li>Consistent social media posts</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="service-deliverables">
+                <span class="pill"><i class="fa-solid fa-scissors"></i> Cutouts</span>
+                <span class="pill"><i class="fa-solid fa-wand-magic-sparkles"></i> Retouch</span>
+                <span class="pill"><i class="fa-solid fa-swatchbook"></i> Colour</span>
+                <span class="pill"><i class="fa-solid fa-expand"></i> Resize</span>
+              </div>
+
+              <div class="note-box mt-4">
+                <div style="font-weight:900;color:var(--text-primary);margin-bottom:.4rem;">What we need from you</div>
+                <div style="color:var(--text-secondary);line-height:1.75;">
+                  Your images in the best quality you have, your preferred background (white, transparent, lifestyle), and any references.
+                  For product work, tell us where the images will be used (Amazon, Shopify, Facebook ads, etc.).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Web Design -->
+          <div id="web-design" class="service-block animate-on-scroll mt-4" style="animation-delay: 0.1s;">
+            <div class="service-block-header">
+              <div class="d-flex align-items-center gap-3">
+                <div class="service-icon mb-0" style="width:62px;height:62px;">
+                  <i class="fas fa-code"></i>
+                </div>
+                <div>
+                  <h2 class="display-3 mb-1">Web Design & Development</h2>
+                  <div style="color:var(--text-secondary);font-weight:600;">
+                    Premium UI, fast performance, and conversion focused layouts.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-block-body">
+              <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:1.25rem;">
+                Your website is your main trust asset. We create clean, modern websites that load fast and explain your offer clearly.
+                Whether you need a company site, landing page, or a web app, we build with structure and long-term maintenance in mind.
+              </p>
+
+              <div class="mini-grid">
+                <div class="info-card">
+                  <div class="info-title"><i class="fa-solid fa-box"></i> What we deliver</div>
+                  <ul>
+                    <li>Custom design (desktop + mobile)</li>
+                    <li>Fast, responsive build with clean layout</li>
+                    <li>SEO basics: meta tags, structure, performance</li>
+                    <li>Lead capture: forms, WhatsApp, call-to-action</li>
+                    <li>Deployment support (domain, hosting guidance)</li>
+                  </ul>
+                </div>
+                <div class="info-card">
+                  <div class="info-title"><i class="fa-solid fa-bullseye"></i> Best for</div>
+                  <ul>
+                    <li>Digital agencies and service businesses</li>
+                    <li>Landing pages for offers and funnels</li>
+                    <li>Portfolio websites and brand sites</li>
+                    <li>E-commerce websites (Shopify or custom)</li>
+                    <li>Web apps and admin dashboards</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="service-deliverables">
+                <span class="pill"><i class="fa-solid fa-mobile-screen"></i> Responsive</span>
+                <span class="pill"><i class="fa-solid fa-gauge-high"></i> Fast</span>
+                <span class="pill"><i class="fa-solid fa-shield"></i> Trust</span>
+                <span class="pill"><i class="fa-solid fa-chart-line"></i> Conversion</span>
+              </div>
+
+              <div class="note-box mt-4">
+                <div style="font-weight:900;color:var(--text-primary);margin-bottom:.4rem;">What we need from you</div>
+                <div style="color:var(--text-secondary);line-height:1.75;">
+                  Your logo, brand colours, reference websites you like, your service list, and your main goal (leads, calls, sales).
+                  If you already have hosting, share details and we will guide setup.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Digital Marketing -->
+          <div id="digital-marketing" class="service-block animate-on-scroll mt-4" style="animation-delay: 0.15s;">
+            <div class="service-block-header">
+              <div class="d-flex align-items-center gap-3">
+                <div class="service-icon mb-0" style="width:62px;height:62px;">
+                  <i class="fas fa-network-wired"></i>
+                </div>
+                <div>
+                  <h2 class="display-3 mb-1">Digital Marketing</h2>
+                  <div style="color:var(--text-secondary);font-weight:600;">
+                    Visibility, content planning, and optimisation that drives leads.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-block-body">
+              <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:1.25rem;">
+                Marketing works best when the message is clear and the system is consistent.
+                We help you build a simple plan that improves your reach, increases trust, and turns visitors into leads.
+              </p>
+
+              <div class="mini-grid">
+                <div class="info-card">
+                  <div class="info-title"><i class="fa-solid fa-box"></i> What we deliver</div>
+                  <ul>
+                    <li>SEO improvements for pages and blog content</li>
+                    <li>Content plan for social and long-form content</li>
+                    <li>Landing page optimisation for better conversion</li>
+                    <li>Performance tracking and monthly review</li>
+                    <li>Ad creative support (design and copy alignment)</li>
+                  </ul>
+                </div>
+                <div class="info-card">
+                  <div class="info-title"><i class="fa-solid fa-bullseye"></i> Best for</div>
+                  <ul>
+                    <li>Businesses that need more leads</li>
+                    <li>Brands that want consistent content</li>
+                    <li>Services that require trust and authority</li>
+                    <li>E-commerce growth through better creatives</li>
+                    <li>New brands that need a structured strategy</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="service-deliverables">
+                <span class="pill"><i class="fa-solid fa-magnifying-glass"></i> SEO</span>
+                <span class="pill"><i class="fa-solid fa-calendar-days"></i> Planning</span>
+                <span class="pill"><i class="fa-solid fa-filter-circle-dollar"></i> CRO</span>
+                <span class="pill"><i class="fa-solid fa-chart-simple"></i> Reporting</span>
+              </div>
+
+              <div class="note-box mt-4">
+                <div style="font-weight:900;color:var(--text-primary);margin-bottom:.4rem;">What we need from you</div>
+                <div style="color:var(--text-secondary);line-height:1.75;">
+                  Your business goal, your current website or social pages, your target audience, and any competitors you respect.
+                  If you have past results or ad data, share it and we will improve faster.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Branding -->
+          <div id="branding" class="service-block animate-on-scroll mt-4" style="animation-delay: 0.2s;">
+            <div class="service-block-header">
+              <div class="d-flex align-items-center gap-3">
+                <div class="service-icon mb-0" style="width:62px;height:62px;">
+                  <i class="fas fa-pen-nib"></i>
+                </div>
+                <div>
+                  <h2 class="display-3 mb-1">Branding & Creative Design</h2>
+                  <div style="color:var(--text-secondary);font-weight:600;">
+                    A consistent brand look across web, social, and ads.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-block-body">
+              <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:1.25rem;">
+                Branding is not just a logo. It is how your business feels everywhere.
+                We design clean identity systems that make your brand look premium and consistent across platforms.
+              </p>
+
+              <div class="mini-grid">
+                <div class="info-card">
+                  <div class="info-title"><i class="fa-solid fa-box"></i> What we deliver</div>
+                  <ul>
+                    <li>Logo concepts and final logo set</li>
+                    <li>Brand colours, fonts, and usage rules</li>
+                    <li>Social templates and ad design system</li>
+                    <li>Business card, banner, and key assets</li>
+                    <li>Simple brand guide document</li>
+                  </ul>
+                </div>
+                <div class="info-card">
+                  <div class="info-title"><i class="fa-solid fa-bullseye"></i> Best for</div>
+                  <ul>
+                    <li>New brands launching professionally</li>
+                    <li>Businesses that look inconsistent online</li>
+                    <li>YouTube channels and personal brands</li>
+                    <li>E-commerce brands that need trust</li>
+                    <li>Companies preparing for bigger marketing</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="service-deliverables">
+                <span class="pill"><i class="fa-solid fa-crown"></i> Identity</span>
+                <span class="pill"><i class="fa-solid fa-palette"></i> Colours</span>
+                <span class="pill"><i class="fa-solid fa-font"></i> Typography</span>
+                <span class="pill"><i class="fa-solid fa-layer-group"></i> Templates</span>
+              </div>
+
+              <div class="note-box mt-4">
+                <div style="font-weight:900;color:var(--text-primary);margin-bottom:.4rem;">What we need from you</div>
+                <div style="color:var(--text-secondary);line-height:1.75;">
+                  Your brand name, what you sell, your target audience, and examples you like.
+                  If you have a story or mission, share it. It helps us design with meaning.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Apps -->
+          <div id="mobile-apps" class="service-block animate-on-scroll mt-4" style="animation-delay: 0.25s;">
+            <div class="service-block-header">
+              <div class="d-flex align-items-center gap-3">
+                <div class="service-icon mb-0" style="width:62px;height:62px;">
+                  <i class="fas fa-mobile-screen"></i>
+                </div>
+                <div>
+                  <h2 class="display-3 mb-1">Mobile App Development</h2>
+                  <div style="color:var(--text-secondary);font-weight:600;">
+                    Simple, stable apps with a clean user experience.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-block-body">
+              <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:1.25rem;">
+                If your business needs an app, we focus on practical features and clean UI.
+                We build apps that are easy to use, fast, and designed for real users.
+              </p>
+
+              <div class="mini-grid">
+                <div class="info-card">
+                  <div class="info-title"><i class="fa-solid fa-box"></i> What we deliver</div>
+                  <ul>
+                    <li>UI design and screen flow</li>
+                    <li>App development with core features</li>
+                    <li>Backend integration (if needed)</li>
+                    <li>Testing and performance checks</li>
+                    <li>Deployment guidance (Play Store or internal)</li>
+                  </ul>
+                </div>
+                <div class="info-card">
+                  <div class="info-title"><i class="fa-solid fa-bullseye"></i> Best for</div>
+                  <ul>
+                    <li>Service booking apps</li>
+                    <li>Simple e-commerce or catalog apps</li>
+                    <li>Internal business apps (staff tools)</li>
+                    <li>Membership or content apps</li>
+                    <li>Customer support and order tracking</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="service-deliverables">
+                <span class="pill"><i class="fa-brands fa-android"></i> Android</span>
+                <span class="pill"><i class="fa-brands fa-apple"></i> iOS</span>
+                <span class="pill"><i class="fa-solid fa-lock"></i> Secure</span>
+                <span class="pill"><i class="fa-solid fa-gauge-high"></i> Optimised</span>
+              </div>
+
+              <div class="note-box mt-4">
+                <div style="font-weight:900;color:var(--text-primary);margin-bottom:.4rem;">What we need from you</div>
+                <div style="color:var(--text-secondary);line-height:1.75;">
+                  Your app idea, the main features, any reference apps you like, and the target users.
+                  If you already have a website or backend, share it so we can integrate smoothly.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ -->
+          <div id="faq" class="mt-5 animate-on-scroll">
+            <div class="text-center mb-4">
+              <h2 class="display-2 mb-2 section-title">Service FAQ</h2>
+              <p class="section-subtitle" style="margin-bottom:0;">
+                Quick answers to common questions before you start.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">
+                <span>How do we start a project?</span>
+                <span class="faq-icon"><i class="fas fa-plus"></i></span>
+              </button>
+              <div id="faq1" class="collapse">
+                <div class="faq-body">
+                  Send your goal, any reference links, and what you need. We reply with a simple plan, timeline, and next steps.
+                  Once confirmed, we begin with a structured workflow.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                <span>Do you offer monthly support or retainer?</span>
+                <span class="faq-icon"><i class="fas fa-plus"></i></span>
+              </button>
+              <div id="faq2" class="collapse">
+                <div class="faq-body">
+                  Yes. Many clients prefer monthly support for video editing, content, and marketing.
+                  This gives you consistent delivery, priority support, and a stable growth system.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                <span>Can you match a specific style?</span>
+                <span class="faq-icon"><i class="fas fa-plus"></i></span>
+              </button>
+              <div id="faq3" class="collapse">
+                <div class="faq-body">
+                  Yes. Share a reference video, brand guide, or examples you like.
+                  We will match the style and keep your content consistent across future deliveries.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                <span>Do you provide content ideas and strategy too?</span>
+                <span class="faq-icon"><i class="fas fa-plus"></i></span>
+              </button>
+              <div id="faq4" class="collapse">
+                <div class="faq-body">
+                  Yes. We can help with content planning, messaging, and strategy so your work stays aligned with growth goals.
+                  This is especially helpful for YouTube, social, and marketing campaigns.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contact">
+    <div class="container">
+      <div class="cta-content animate-on-scroll">
+        <h2 class="cta-title">Ready to Start?</h2>
+        <p class="cta-subtitle">
+          Tell us what you need, and we will reply with a clear plan. If you want fast action, WhatsApp is the easiest way.
+        </p>
+
+        <div class="cta-buttons">
+          <a href="contact.html" class="btn btn-light px-5 py-3">
+            <i class="fas fa-calendar-check me-2"></i> Schedule a Consultation
+          </a>
+          <a
+            href="https://wa.me/447449728800"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-outline-light px-5 py-3"
+          >
+            <i class="fab fa-whatsapp me-2"></i> WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-5 mb-lg-0 animate-on-scroll">
+          <div class="footer-logo">
+            <img src="logo.png" alt="Nas Digital Logo" class="brand-logo-img" />
+          </div>
+          <p class="footer-description">
+            We partner with forward-thinking businesses to build premium digital experiences,
+            structured workflows, and scalable solutions that deliver measurable results and lasting impact.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@Nasdigitalgrowth" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-4 mb-5 mb-md-0 animate-on-scroll" style="animation-delay: 0.1s;">
+          <h5 class="footer-heading">Company</h5>
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="services.html" class="footer-link">Services</a>
+          <a href="portfolio.html" class="footer-link">Portfolio</a>
+          <a href="process.html" class="footer-link">Our Process</a>
+          <a href="about.html" class="footer-link">About Us</a>
+          <a href="testimonials.html" class="footer-link">Testimonials</a>
+        </div>
+
+        <div class="col-lg-3 col-md-4 mb-5 mb-md-0 animate-on-scroll" style="animation-delay: 0.2s;">
+          <h5 class="footer-heading">Services</h5>
+          <a href="#video-editing" class="footer-link">Video Editing & Production</a>
+          <a href="#photo-editing" class="footer-link">Photo Editing & Retouching</a>
+          <a href="#web-design" class="footer-link">Web Design & Development</a>
+          <a href="#digital-marketing" class="footer-link">Digital Marketing</a>
+          <a href="#mobile-apps" class="footer-link">Mobile App Development</a>
+          <a href="#branding" class="footer-link">Branding & Creative Design</a>
+        </div>
+
+        <div class="col-lg-3 col-md-4 animate-on-scroll" style="animation-delay: 0.3s;">
+          <h5 class="footer-heading">Contact Information</h5>
+          <div class="mb-4">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-envelope mt-1 me-3" style="color: var(--primary-600);"></i>
+              <div>
+                <div class="fw-bold small">Email</div>
+                <a href="mailto:support@nasdigital.uk" class="footer-link">support@nasdigital.uk</a>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-phone mt-1 me-3" style="color: var(--primary-600);"></i>
+              <div>
+                <div class="fw-bold small">Phone</div>
+                <a href="tel:+447449728800" class="footer-link">+44 7449 728800</a>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start">
+              <i class="fas fa-clock mt-1 me-3" style="color: var(--primary-600);"></i>
+              <div>
+                <div class="fw-bold small">Business Hours</div>
+                <div class="text-tertiary small">Monday - Saturday: 9:00 AM - 8:00 PM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom animate-on-scroll" style="animation-delay: 0.4s;">
+        <p>© <span id="currentYear"></span> Nas Digital by Creative Studio. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="cookies.html">Cookie Policy</a>
+          <a href="sla.html">Service Level Agreement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Theme Toggle (saved) - handles both mobile and desktop buttons
+    const themeToggleMobile = document.getElementById('themeToggleMobile');
+    const themeToggleDesktop = document.getElementById('themeToggleDesktop');
+    const html = document.documentElement;
+
+    const setToggleIcon = (theme) => {
+      const icon = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+      const iconMobile = themeToggleMobile ? themeToggleMobile.querySelector('i') : null;
+      const iconDesktop = themeToggleDesktop ? themeToggleDesktop.querySelector('i') : null;
+      if (iconMobile) iconMobile.className = icon;
+      if (iconDesktop) iconDesktop.className = icon;
+    };
+
+    const applyTheme = (theme) => {
+      html.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      setToggleIcon(theme);
+    };
+
+    applyTheme(localStorage.getItem('theme') || 'light');
+
+    const handleThemeToggle = () => {
+      const currentTheme = html.getAttribute('data-theme') || 'light';
+      applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+    };
+
+    if (themeToggleMobile) themeToggleMobile.addEventListener('click', handleThemeToggle);
+    if (themeToggleDesktop) themeToggleDesktop.addEventListener('click', handleThemeToggle);
+
+    // Scroll animations
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, observerOptions);
+
+    const animateEls = document.querySelectorAll('.animate-on-scroll');
+    animateEls.forEach(el => observer.observe(el));
+
+    window.addEventListener('load', () => {
+      animateEls.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight - 20) el.classList.add('visible');
+      });
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      if (!navbar) return;
+      if (window.scrollY > 50) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+
+    // Current year
+    const yearEl = document.getElementById('currentYear');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    // Back to top button
+    const backTop = document.getElementById('backTop');
+    const onScroll = () => {
+      if (!backTop) return;
+      if (window.scrollY > 600) backTop.classList.add('show');
+      else backTop.classList.remove('show');
+    };
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+
+    if (backTop) {
+      backTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    /* =========================
+       FIXED LAYER SHOW/HIDE LOGIC
+       - Show when service details start
+       - Hide BEFORE faq starts (so it ends before FAQ)
+========================= */
+    (() => {
+      const fixedLayer = document.querySelector('.services-fixed-layer');
+      const detailsSection = document.getElementById('service-details');
+      const faqSection = document.getElementById('faq');
+      if (!fixedLayer || !detailsSection || !faqSection) return;
+
+      const isDesktop = () => window.matchMedia('(min-width: 992px)').matches;
+
+      const topOffset = () => {
+        // top of fixed box
+        const styles = getComputedStyle(document.documentElement);
+        const mh = parseFloat(styles.getPropertyValue('--marquee-height')) || 40;
+        const nh = parseFloat(styles.getPropertyValue('--navbar-height')) || 92;
+        return mh + nh + 24; // matches your CSS top
+      };
+
+      const update = () => {
+        if (!isDesktop()) {
+          fixedLayer.classList.remove('is-active');
+          return;
+        }
+
+        const startTop = detailsSection.getBoundingClientRect().top;
+        const faqTop = faqSection.getBoundingClientRect().top;
+
+        // Start: when details section reaches top of viewport
+        const started = startTop <= 0;
+
+        // End BEFORE FAQ: hide when FAQ reaches the top-offset area
+        const endAt = topOffset() + 10; // small buffer
+        const beforeFaq = faqTop > endAt;
+
+        if (started && beforeFaq) fixedLayer.classList.add('is-active');
+        else fixedLayer.classList.remove('is-active');
+      };
+
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      window.addEventListener('load', update);
+      update();
+    })();
+
+    // Side nav active link tracking (desktop + mobile)
+    (() => {
+      const sectionIds = ['video-editing','photo-editing','web-design','digital-marketing','branding','mobile-apps','faq'];
+      const allSideLinks = document.querySelectorAll('.side-link');
+
+      const setActiveSideLink = (id) => {
+        allSideLinks.forEach(a => {
+          const href = a.getAttribute('href') || '';
+          a.classList.toggle('active', href === `#${id}`);
+        });
+      };
+
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) setActiveSideLink(entry.target.id);
+        });
+      }, { threshold: 0.35 });
+
+      sectionIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) sectionObserver.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>

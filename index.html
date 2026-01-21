@@ -1,0 +1,2417 @@
+<!doctype html>
+<!--
+  HTML5 document declaration.
+  Sets the document type and language.
+-->
+<html lang="en" data-theme="light">
+<head>
+  <!-- 
+    HEAD SECTION: Contains metadata, links to external resources, and styles.
+    This section is not visible to users but configures the page.
+  -->
+  
+  <meta charset="utf-8" />
+  <!-- 
+    CHARACTER ENCODING: UTF-8 ensures proper display of all characters and symbols.
+  -->
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 
+    VIEWPORT SETTING: Makes the page responsive on mobile devices.
+    Prevents zooming issues and sets proper scaling.
+  -->
+  
+  <title>Nas Digital | Enterprise-Grade Creative Solutions</title>
+  <!-- 
+    PAGE TITLE: Appears in browser tab and search engine results.
+    Important for SEO and user recognition.
+  -->
+  
+  <meta name="description" content="Nas Digital delivers premium video editing, photo editing, web design, web applications, and digital marketing solutions for businesses seeking excellence." />
+  <!-- 
+    META DESCRIPTION: Appears in search engine results under the title.
+    Should be compelling and include relevant keywords.
+  -->
+  
+  <meta name="theme-color" content="#0b1220" />
+  <!-- 
+    THEME COLOR: Sets the browser address bar color on mobile devices.
+    Matches brand colors for better UX.
+  -->
+  
+  <!-- Favicon (place fav.png in project root) -->
+  <link rel="icon" type="image/png" href="fav.png" />
+  <!-- 
+    FAVICON: Small icon displayed in browser tab.
+    32x32 or 64x64 pixels, PNG format recommended.
+  -->
+  
+  <link rel="apple-touch-icon" href="fav.png" />
+  <!-- 
+    APPLE TOUCH ICON: Icon used when bookmarking on iOS devices.
+    Same as favicon but specifically for Apple devices.
+  -->
+  
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- 
+    GOOGLE FONTS: Loads Inter and Plus Jakarta Sans fonts.
+    These are custom fonts that replace default system fonts.
+  -->
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- 
+    FONT AWESOME: Icon font library for scalable vector icons.
+    Used for all icons throughout the site (play buttons, social, etc.)
+  -->
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- 
+    BOOTSTRAP CSS: CSS framework for responsive grid system and components.
+    Provides pre-built CSS classes for layout and styling.
+  -->
+  
+  <style>
+    /* 
+      INLINE CSS: All styles are included inline to avoid external CSS files.
+      This ensures faster loading and no external dependencies.
+      
+      Note: In production, consider separating CSS for better caching.
+    */
+    
+    /* 
+      CSS VARIABLES (CUSTOM PROPERTIES): Define reusable values for colors, spacing, etc.
+      Makes theme switching and maintenance easier.
+    */
+    :root {
+      /* Primary Color Palette - Blue shades */
+      --primary-50: #eff6ff;
+      --primary-100: #dbeafe;
+      --primary-200: #bfdbfe;
+      --primary-300: #93c5fd;
+      --primary-400: #60a5fa;
+      --primary-500: #3b82f6;
+      --primary-600: #2563eb;
+      --primary-700: #1d4ed8;
+      --primary-800: #1e40af;
+      --primary-900: #1e3a8a;
+      --primary-950: #172554;
+
+      /* Neutral Color Palette - Gray shades */
+      --neutral-50: #f8fafc;
+      --neutral-100: #f1f5f9;
+      --neutral-200: #e2e8f0;
+      --neutral-300: #cbd5e1;
+      --neutral-400: #94a3b8;
+      --neutral-500: #64748b;
+      --neutral-600: #475569;
+      --neutral-700: #334155;
+      --neutral-800: #1e293b;
+      --neutral-900: #0f172a;
+      --neutral-950: #020617;
+
+      /* Semantic Colors */
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+
+      /* Light Theme Variables (Default) */
+      --bg-primary: var(--neutral-50);
+      --bg-secondary: var(--neutral-100);
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-overlay: rgba(255, 255, 255, 0.9);
+      --text-primary: var(--neutral-900);
+      --text-secondary: var(--neutral-700);
+      --text-tertiary: var(--neutral-500);
+      --text-muted: var(--neutral-400);
+      --border-color: var(--neutral-200);
+      --border-light: var(--neutral-100);
+
+      /* Shadow System */
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
+
+      /* Border Radius System */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+
+      /* Transition Timing */
+      --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+
+      /* Layout Variables */
+      --marquee-height: 40px;
+      --navbar-height: 92px;
+    }
+
+    /* 
+      DARK THEME VARIABLES: Overrides light theme variables when data-theme="dark"
+      Uses the same color palette but inverted for dark mode.
+    */
+    [data-theme="dark"] {
+      --bg-primary: var(--neutral-950);
+      --bg-secondary: var(--neutral-900);
+      --bg-surface: rgba(255,255,255,0.03);
+      --bg-card: rgba(255,255,255,0.04);
+      --bg-overlay: rgba(2, 6, 23, 0.72);
+      --text-primary: var(--neutral-50);
+      --text-secondary: rgba(226, 232, 240, 0.86);
+      --text-tertiary: rgba(203, 213, 225, 0.75);
+      --text-muted: rgba(148, 163, 184, 0.65);
+      --border-color: rgba(148, 163, 184, 0.18);
+      --border-light: rgba(148, 163, 184, 0.12);
+
+      /* Dark theme shadows are more pronounced */
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 14px rgba(0,0,0,0.35);
+      --shadow-lg: 0 12px 28px rgba(0,0,0,0.45);
+      --shadow-xl: 0 18px 40px rgba(0,0,0,0.50);
+      --shadow-2xl: 0 28px 70px rgba(0,0,0,0.55);
+
+      --ring: 0 0 0 4px rgba(96, 165, 250, 0.18);
+    }
+
+    /* 
+      RESET & GLOBAL STYLES: Remove default browser styling and set base styles
+    */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* 
+      BOX-SIZING: border-box includes padding and border in element's total width/height
+      Makes layout calculations more predictable.
+    */
+
+    html {
+      scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+      overflow-x: hidden; /* Prevent horizontal scroll */
+      font-size: 16px; /* Base font size for rem units */
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      /* 
+        FONT STACK: Inter as primary, system fonts as fallbacks
+        -apple-system: San Francisco on macOS/iOS
+        BlinkMacSystemFont: Chrome/Edge on macOS
+        Segoe UI: Windows
+        Roboto: Android
+      */
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6; /* Improved readability */
+      overflow-x: hidden;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased; /* Better font rendering on WebKit */
+      -moz-osx-font-smoothing: grayscale; /* Better font rendering on Firefox */
+    }
+
+    /* 
+      TYPOGRAPHY: Headings use Plus Jakarta Sans for visual hierarchy
+    */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em; /* Slightly tighter letter spacing */
+    }
+
+    /* Display text classes for large headings */
+    .display-1 { font-size: 5rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
+    .display-2 { font-size: 3.75rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+    .display-3 { font-size: 2.5rem; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; }
+
+    /* Responsive typography for mobile */
+    @media (max-width: 768px) {
+      .display-1 { font-size: 3.5rem; }
+      .display-2 { font-size: 2.75rem; }
+      .display-3 { font-size: 2rem; }
+    }
+
+    /* 
+      UTILITY CLASSES: Reusable styling patterns
+    */
+    .text-gradient {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      -webkit-background-clip: text; /* Clip background to text (WebKit) */
+      background-clip: text; /* Clip background to text */
+      color: transparent; /* Make text color transparent to show gradient */
+    }
+
+    /* Section title with underline decoration */
+    .section-title { 
+      position: relative; 
+      display: inline-block; 
+      margin-bottom: 3rem; 
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-600), var(--primary-400));
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 800px;
+      margin: 0 auto 4rem;
+      line-height: 1.7;
+    }
+
+    /* 
+      CUSTOM SCROLLBAR: Styled scrollbar for better UX
+      Only works in WebKit browsers (Chrome, Safari, Edge)
+    */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+    ::-webkit-scrollbar-thumb { background: var(--primary-600); border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--primary-700); }
+
+    /* 
+      TOP MARQUEE: Fixed announcement bar at the top
+      Uses CSS animation for scrolling text effect
+    */
+    .top-marquee {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--marquee-height);
+      z-index: 1200; /* High z-index to stay above everything */
+      background: linear-gradient(135deg, var(--primary-700), var(--primary-500));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      overflow: hidden; /* Hide overflow for marquee effect */
+    }
+
+    .top-marquee a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap; /* Prevent text wrapping */
+      display: inline-flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 30px;
+      padding-left: 100%; /* Start off-screen to the right */
+      animation: marqueeMove 38s linear infinite; /* Continuous animation */
+      will-change: transform; /* Performance hint for browser */
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 10px;
+      font-size: 0.95rem;
+      opacity: 0.98;
+    }
+
+    .marquee-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    /* Marquee animation keyframes */
+    @keyframes marqueeMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); } /* Move left by 100% of width */
+    }
+
+    /* Pause animation on hover for better readability */
+    .top-marquee:hover .marquee-track { animation-play-state: paused; }
+
+    /* Respect user's motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; padding-left: 0; }
+    }
+
+    /* 
+      NAVIGATION BAR: Fixed header with responsive behavior
+    */
+    .navbar {
+      background-color: var(--bg-overlay);
+      backdrop-filter: blur(18px); /* Frosted glass effect */
+      border-bottom: 1px solid var(--border-color);
+      padding: 1.25rem 0;
+      transition: var(--transition-base);
+      position: fixed;
+      top: var(--marquee-height); /* Position below marquee */
+      width: 100%;
+      z-index: 1100; /* Below marquee but above content */
+    }
+
+    .navbar.scrolled {
+      padding: 0.75rem 0;
+      box-shadow: var(--shadow-lg); /* Add shadow when scrolled */
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .brand-logo-img{
+      width: 150px;
+      height: auto;
+      max-height: 44px;
+      object-fit: contain;
+      border-radius: 0;
+      box-shadow: none;
+      border: 0;
+      background: transparent;
+      display: block;
+    }
+
+    /* Responsive logo sizing */
+    @media (max-width: 768px){
+      .brand-logo-img{
+        width: 130px;
+        max-height: 40px;
+      }
+    }
+
+    .nav-link {
+      font-weight: 600;
+      color: var(--text-secondary) !important;
+      padding: 0.5rem 1rem !important;
+      border-radius: var(--radius-md);
+      transition: var(--transition-fast);
+      position: relative;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary-600) !important;
+      background-color: rgba(37, 99, 235, 0.08); /* Light blue background */
+    }
+
+    .nav-highlight {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: white !important;
+      padding: 0.5rem 1.5rem !important;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      transition: var(--transition-base);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22);
+    }
+
+    .nav-highlight:hover {
+      transform: translateY(-2px); /* Lift effect on hover */
+      box-shadow: 0 18px 36px rgba(37, 99, 235, 0.28);
+      color: white !important;
+    }
+
+    /* Theme toggle button */
+    .theme-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: var(--transition-fast);
+      cursor: pointer;
+      flex-shrink: 0; /* Prevent button from shrinking */
+    }
+
+    .theme-toggle:hover {
+      background-color: rgba(37, 99, 235, 0.08);
+      color: var(--primary-600);
+    }
+
+    .theme-toggle:focus-visible { outline: none; box-shadow: var(--ring); }
+
+    .theme-toggle-mobile { margin-right: 8px; }
+
+    .mobile-controls { display: flex; align-items: center; }
+
+    .navbar-toggler {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 1.25rem;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      transition: var(--transition-fast);
+    }
+
+    .navbar-toggler:hover {
+      background-color: rgba(37, 99, 235, 0.08);
+      color: var(--primary-600);
+    }
+
+    .navbar-toggler:focus-visible { outline: none; box-shadow: var(--ring); }
+
+    /* 
+      HERO SECTION: Full-screen introductory section
+    */
+    .hero {
+      min-height: 100vh; /* Full viewport height */
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: calc(var(--marquee-height) + var(--navbar-height)); /* Account for fixed header */
+      padding-bottom: 80px;
+      background: radial-gradient(1200px 600px at 15% 10%, rgba(37,99,235,0.12), transparent 55%),
+                  radial-gradient(900px 450px at 85% 25%, rgba(96,165,250,0.10), transparent 60%),
+                  linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero::after {
+      content:"";
+      position:absolute;
+      left: 50%;
+      bottom: -1px;
+      transform: translateX(-50%);
+      width: min(1200px, 92vw);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(37,99,235,0.22), transparent);
+      opacity: 0.9;
+    }
+
+    .hero-bg-pattern {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.03;
+      background-image:
+        radial-gradient(circle at 20% 80%, var(--primary-500) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, var(--primary-500) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, var(--primary-500) 0%, transparent 50%);
+      z-index: 0; /* Behind content */
+    }
+
+    .hero-content { position: relative; z-index: 2; } /* Above background pattern */
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(37, 99, 235, 0.10);
+      color: var(--primary-600);
+      padding: 0.52rem 1rem;
+      border-radius: 999px; /* Pill shape */
+      font-weight: 800;
+      font-size: 0.875rem;
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(37, 99, 235, 0.20);
+    }
+
+    .hero-badge .dot {
+      width: 9px;
+      height: 9px;
+      background: var(--primary-500);
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px rgba(37,99,235,0.12);
+      animation: pulse 2s infinite; /* Pulsing animation */
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .55; }
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin-bottom: 3rem;
+      line-height: 1.7;
+    }
+
+    /* 
+      BUTTON STYLES: Primary and secondary button variants
+    */
+    .btn {
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 1rem;
+      transition: var(--transition-base);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .btn:focus-visible { outline: none; box-shadow: var(--ring); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: white;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-primary::after{
+      content:"";
+      position:absolute;
+      inset: -2px;
+      background: radial-gradient(240px 120px at 30% 20%, rgba(255,255,255,0.35), transparent 60%);
+      opacity: 0.85;
+      z-index: -1;
+      transform: translateX(-20%);
+      transition: var(--transition-base);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 46px rgba(37, 99, 235, 0.28);
+      color: white;
+    }
+
+    .btn-primary:hover::after { transform: translateX(0%); opacity: 1; }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-secondary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      color: var(--text-primary);
+    }
+
+    .hero-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .hero-feature { display: flex; align-items: center; gap: 1rem; }
+
+    .hero-feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: rgba(37, 99, 235, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-600);
+      font-size: 1.25rem;
+    }
+
+    .hero-feature-text { display: flex; flex-direction: column; }
+    .hero-feature-title { font-weight: 600; color: var(--text-primary); }
+    .hero-feature-desc { font-size: 0.875rem; color: var(--text-tertiary); }
+
+    /* 
+      STATS SECTION: Counter display with animated numbers
+    */
+    .stats-section {
+      padding: 6rem 0;
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-.895 2-.895 2 2 .895 2 .895z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+      opacity: 0.2;
+    }
+
+    .stat-card { text-align: center; padding: 2rem; position: relative; z-index: 1; }
+    .stat-number { 
+      font-size: 3.5rem; 
+      font-weight: 800; 
+      margin-bottom: 0.5rem; 
+      line-height: 1; 
+      color: white; 
+    }
+    .stat-label { 
+      font-size: 1rem; 
+      font-weight: 500; 
+      color: rgba(255, 255, 255, 0.85); 
+      text-transform: uppercase; 
+      letter-spacing: 0.05em; 
+    }
+
+    /* 
+      SERVICES SECTION: Showcase of core services
+    */
+    .services { padding: 6rem 0; background-color: var(--bg-primary); }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      height: 100%; /* Equal height cards */
+      transition: var(--transition-base);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-600), var(--primary-400));
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px); /* Lift effect */
+      box-shadow: var(--shadow-2xl);
+      border-color: var(--primary-300);
+    }
+
+    .service-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-md);
+      background: rgba(37, 99, 235, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary-600);
+    }
+
+    .service-card h3 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary); }
+    .service-card p { color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.7; }
+
+    .service-link {
+      color: var(--primary-600);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition-fast);
+      text-decoration: none;
+    }
+
+    .service-link:hover { gap: 0.75rem; color: var(--primary-700); } /* Animated arrow */
+
+    /* 
+      PROCESS SECTION: Step-by-step workflow explanation
+    */
+    .process { padding: 6rem 0; background-color: var(--bg-secondary); }
+
+    .process-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    /* Vertical connecting line between steps */
+    .process-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 28px; /* Align with center of number circle */
+      top: 68px; /* Start below the number circle */
+      width: 2px;
+      height: calc(100% - 40px); /* Height minus padding */
+      background: var(--border-color);
+    }
+
+    .process-number {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1; /* Above connecting line */
+    }
+
+    .process-content h4 { font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--text-primary); }
+    .process-content p { color: var(--text-secondary); line-height: 1.7; }
+
+    /* ===== PORTFOLIO MARQUEE ===== */
+
+    .portfolio-marquee {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+
+      /* edge fade (premium look) */
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 8%,
+        #000 92%,
+        transparent
+      );
+      mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 8%,
+        #000 92%,
+        transparent
+      );
+    }
+
+    .portfolio-track {
+      display: flex;
+      gap: 2rem;
+      width: max-content;
+      animation: portfolioScroll 30s linear infinite;
+    }
+
+    .portfolio-marquee:hover .portfolio-track {
+      animation-play-state: paused;
+    }
+
+    /* Portfolio card */
+    .portfolio-item {
+      flex: 0 0 320px;              /* narrower card */
+      height: 420px;                /* hard limit */
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: #0b1220;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Image control */
+    .portfolio-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;            /* critical */
+      object-position: center;
+      display: block;
+    }
+
+    /* Overlay layout */
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(
+        to top,
+        rgba(8, 12, 28, 0.92) 0%,
+        rgba(8, 12, 28, 0.6) 45%,
+        rgba(8, 12, 28, 0.1) 75%
+      );
+    }
+
+    /* Typography hierarchy */
+    .portfolio-overlay h4 {
+      font-size: 1rem;              /* 16px */
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 0.35rem;
+      color: #ffffff;
+    }
+
+    .portfolio-overlay p {
+      font-size: 0.85rem;           /* 13.6px */
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.72);
+      margin: 0;
+    }
+
+    /* Smooth infinite scroll */
+    @keyframes portfolioScroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 768px) {
+      .portfolio-item {
+        flex: 0 0 280px;
+        height: 380px; /* slightly shorter on mobile */
+      }
+
+      .portfolio-track {
+        animation-duration: 45s;
+      }
+    }
+
+    /* ===== TESTIMONIALS MARQUEE ===== */
+
+    .testimonials-marquee {
+      position: relative;
+      overflow: hidden;
+      margin-top: 3rem;
+
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 8%,
+        #000 92%,
+        transparent
+      );
+      mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 8%,
+        #000 92%,
+        transparent
+      );
+    }
+
+    .testimonials-track {
+      display: flex;
+      gap: 1.75rem;
+      width: max-content;
+      animation: testimonialsScroll 35s linear infinite;
+    }
+
+    .testimonials-marquee:hover .testimonials-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes testimonialsScroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Card sizing */
+    .testimonial-card {
+      flex: 0 0 340px;
+      background: #0b1220;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Text */
+    .testimonial-content p {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Author row */
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Avatar image */
+    .author-avatar-img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Name & role */
+    .author-info h5 {
+      font-size: 0.95rem;
+      margin: 0;
+      color: #ffffff;
+    }
+
+    .author-info p {
+      font-size: 0.75rem;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .testimonial-card {
+        flex: 0 0 280px;
+      }
+
+      .testimonials-track {
+        animation-duration: 45s;
+      }
+    }
+
+    /* 
+      CALL TO ACTION SECTION: Final conversion-focused section
+    */
+    .cta {
+      padding: 6rem 0;
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+      opacity: 0.1;
+    }
+
+    .cta-content { position: relative; z-index: 1; text-align: center; max-width: 800px; margin: 0 auto; }
+    .cta-title { font-size: 3rem; margin-bottom: 1.5rem; color: white; }
+    .cta-subtitle { font-size: 1.25rem; color: rgba(255, 255, 255, 0.85); margin-bottom: 3rem; line-height: 1.7; }
+
+    .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn-light { background: white; color: var(--primary-700); font-weight: 600; }
+    .btn-light:hover { background: var(--neutral-100); color: var(--primary-800); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2); }
+
+    .btn-outline-light { background: transparent; color: white; border: 1px solid rgba(255, 255, 255, 0.3); }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.1); border-color: white; transform: translateY(-2px); }
+
+    /* 
+      FOOTER: Site footer with links and contact info
+    */
+    footer {
+      background: var(--bg-surface);
+      padding-top: 6rem;
+      padding-bottom: 3rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-description { color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.7; }
+    .footer-heading { font-size: 1.125rem; margin-bottom: 1.5rem; color: var(--text-primary); font-weight: 700; }
+
+    .footer-link {
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+      display: block;
+      transition: var(--transition-fast);
+      text-decoration: none;
+    }
+
+    .footer-link:hover { color: var(--primary-600); transform: translateX(4px); } /* Slide effect */
+
+    .social-links { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: var(--transition-fast);
+      text-decoration: none;
+    }
+
+    .social-link:hover {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      text-align: center;
+      color: var(--text-tertiary);
+      font-size: 0.875rem;
+    }
+
+    .footer-legal { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .footer-legal a { color: var(--text-tertiary); transition: var(--transition-fast); text-decoration: none; }
+    .footer-legal a:hover { color: var(--primary-600); }
+
+    /* Back-to-top */
+    .back-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-xl);
+      border: 0;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1), transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1500;
+      pointer-events: none;
+    }
+    .back-top.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .back-top:hover {
+      background: linear-gradient(135deg, var(--primary-700), var(--primary-500));
+      transform: translateY(-4px);
+    }
+    .back-top:focus-visible { outline: none; box-shadow: var(--ring); }
+
+    [data-theme="dark"] .back-top {
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25), 0 10px 10px -5px rgba(0, 0, 0, 0.15);
+    }
+
+    /* 
+      SCROLL ANIMATIONS: Fade-in effect for elements as they enter viewport
+    */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s var(--transition-base), transform 0.85s var(--transition-base);
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-on-scroll { opacity: 1; transform: none; transition: none; }
+      .btn:hover { transform: none; }
+    }
+
+    /* 
+      PREVIEW SECTION: Shared padding for all preview sections
+    */
+    .preview-section { padding: 6rem 0; }
+
+    /* 
+      VIDEO PLAY BUTTON: Interactive button for video modal
+    */
+    .play-button {
+      transition: transform 0.25s ease, background 0.25s ease;
+      will-change: transform; /* Performance optimization */
+    }
+
+    .video-thumbnail:hover .play-button {
+      transform: scale(1.1);
+      background: #fff;
+    }
+
+    .video-thumbnail:hover { opacity: 0.95; }
+
+    .play-button.is-clicked { transform: scale(0.9); } /* Click feedback */
+
+    /* 
+      MODAL STYLES: Video modal popup
+    */
+    .modal-content {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: var(--bg-surface);
+      padding: 1.5rem 1.5rem 0.5rem;
+    }
+
+    .modal-title {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* FIX: proper close button styling for both themes */
+    .btn-close { opacity: 0.75; }
+    .btn-close:hover { opacity: 1; }
+    [data-theme="dark"] .btn-close { filter: invert(1) grayscale(100%); } /* White close button in dark mode */
+
+    /* Premium focus for links */
+    a:focus-visible { outline: none; box-shadow: var(--ring); border-radius: 10px; }
+
+    /* Small helpers */
+    .muted { color: var(--text-tertiary); }
+    .divider-soft{
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, rgba(37,99,235,0.22), transparent);
+      opacity: 0.85;
+    }
+
+    video {
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
+    }
+
+    /* 
+      RESPONSIVE DESIGN: Media queries for different screen sizes
+    */
+    @media (max-width: 768px) {
+      .modal-dialog { margin: 1rem; }
+      .play-button { width: 60px !important; height: 60px !important; }
+      .play-button i { font-size: 1.5rem !important; }
+    }
+
+    @media (max-width: 992px) {
+      .portfolio-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+      .cta-buttons { flex-direction: column; align-items: center; }
+      .cta-buttons .btn { width: 100%; max-width: 300px; justify-content: center; }
+    }
+
+    @media (max-width: 768px) {
+      /* Mobile navigation menu */
+      .navbar-collapse {
+        background: var(--bg-surface);
+        border-radius: var(--radius-lg);
+        padding: 1rem;
+        margin-top: 1rem;
+        box-shadow: var(--shadow-xl);
+      }
+
+      /* Adjust typography for mobile */
+      .display-1 { font-size: 2.75rem; }
+      .display-2 { font-size: 2.25rem; }
+      .section-subtitle { font-size: 1.125rem; }
+      .hero-features { flex-direction: column; gap: 1.5rem; }
+      .stat-number { font-size: 2.5rem; }
+      .process-step:not(:last-child)::after { display: none; } /* Hide connecting lines on mobile */
+
+      /* Adjust layout variables for mobile */
+      :root { --navbar-height: 78px; }
+      .marquee-item { font-size: 0.9rem; }
+
+      /* Adjust mobile controls */
+      .mobile-controls { gap: 4px; }
+      .theme-toggle { width: 40px; height: 40px; }
+      .navbar-toggler { padding: 6px 10px; }
+    }
+
+    /* 
+      HERO SECTION ENHANCEMENTS: Ensure proper layering
+    */
+    .hero .container,
+    .hero .row { position: relative; z-index: 2; }
+
+    .hero .hero-media-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: var(--shadow-2xl);
+    }
+
+    [data-theme="light"] .hero .hero-media-card {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(15,23,42,0.08);
+    }
+
+    .hero .hero-ratio {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
+    }
+
+    @media (max-width: 768px) {
+      .hero .hero-ratio { min-height: 240px; }
+    }
+
+    /* 
+      HERO VIDEO POSTER FIX
+      - Uses video-poster.jpg from root
+      - Poster stays under play button + text
+    */
+    .hero .video-thumbnail{
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      overflow: hidden !important;
+      border-radius: 24px;
+      cursor: pointer;
+    }
+
+    /* Poster image */
+    .hero .video-thumbnail .video-poster-img{
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    /* Dark overlay for readability */
+    .hero .video-thumbnail::after{
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.20), rgba(0,0,0,0.55));
+      z-index: 2;
+    }
+
+    /* Make your existing play+text stay above poster */
+    .hero .video-thumbnail > .position-absolute{
+      z-index: 3;
+    }
+
+    .hero .hero-deco-dot { z-index: 3; }
+  </style>
+</head>
+
+<body>
+  <!-- 
+    BODY SECTION: Contains all visible page content.
+    Structured with semantic HTML sections.
+  -->
+  
+  <!-- Top Running Marquee -->
+  <!-- 
+    Announcement bar that scrolls horizontally.
+    Fixed position at top of viewport.
+  -->
+  <div class="top-marquee" aria-label="Nas Digital announcement">
+    <div class="container-fluid px-0">
+      <a href="contact.html" title="Start with Nas Digital">
+        <div class="marquee-track">
+          <!-- Duplicated content for seamless looping -->
+          <div class="marquee-item">
+            <span class="marquee-dot"></span>
+            Build premium content, scale your brand, grow faster with Nas Digital.
+          </div>
+          <div class="marquee-item">
+            <span class="marquee-dot"></span>
+            Build premium content, scale your brand, grow faster with Nas Digital.
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <!-- 
+    Main site navigation with responsive collapse menu.
+    Fixed position below marquee.
+  -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <!-- Logo/Brand -->
+      <a class="navbar-brand" href="index.html" aria-label="Nas Digital Home">
+        <img src="logo.png" alt="Nas Digital Logo" class="brand-logo-img" />
+      </a>
+
+      <!-- Mobile controls -->
+      <!-- 
+        Theme toggle and menu button for mobile view.
+        Hidden on large screens (d-lg-none).
+      -->
+      <div class="mobile-controls d-lg-none">
+        <button class="theme-toggle theme-toggle-mobile" id="themeToggleMobile" type="button" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Open menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <!-- Collapsible menu -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="process.html">Process</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="testimonials.html">Testimonials</a></li>
+        </ul>
+
+        <!-- Desktop controls -->
+        <!-- 
+          Theme toggle and CTA button for desktop.
+          Hidden on mobile (d-none d-lg-flex).
+        -->
+        <div class="d-flex align-items-center gap-2 d-none d-lg-flex">
+          <button class="theme-toggle" id="themeToggleDesktop" type="button" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+          </button>
+          <a href="contact.html" class="nav-link nav-highlight">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <!-- 
+    Primary introductory section with main headline and video.
+    First visible content below navigation.
+  -->
+  <section class="hero" id="home">
+    <!-- Background pattern -->
+    <div class="hero-bg-pattern"></div>
+
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Left column: Text content -->
+        <div class="col-lg-6 hero-content animate-on-scroll">
+          <div class="hero-badge">
+            <span class="dot"></span>
+            <span>Enterprise-Grade Creative Solutions</span>
+          </div>
+
+          <h1 class="display-1 mb-4">
+            Building <span class="text-gradient">Digital Excellence</span> That Scales
+          </h1>
+
+          <p class="hero-subtitle">
+            We partner with forward-thinking businesses to create premium digital experiences,
+            structured workflows, and scalable solutions that deliver measurable results and
+            lasting impact.
+          </p>
+
+          <!-- Call to Action buttons -->
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="contact.html" class="btn btn-primary">
+              <i class="fas fa-paper-plane me-2"></i> Start a Project
+            </a>
+            <a href="portfolio.html" class="btn btn-secondary">
+              <i class="fas fa-play-circle me-2"></i> View Our Work
+            </a>
+          </div>
+
+          <!-- Feature highlights -->
+          <div class="hero-features">
+            <div class="hero-feature">
+              <div class="hero-feature-icon"><i class="fas fa-check-circle"></i></div>
+              <div class="hero-feature-text">
+                <div class="hero-feature-title">Structured Workflows</div>
+                <div class="hero-feature-desc">Optimized processes for efficiency</div>
+              </div>
+            </div>
+
+            <div class="hero-feature">
+              <div class="hero-feature-icon"><i class="fas fa-chart-line"></i></div>
+              <div class="hero-feature-text">
+                <div class="hero-feature-title">Measurable Results</div>
+                <div class="hero-feature-desc">Data-driven approach to success</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: Video thumbnail -->
+        <div class="col-lg-6 mt-5 mt-lg-0">
+          <div class="position-relative animate-on-scroll" style="animation-delay: 0.2s;">
+            <div class="card border-0 rounded-4 overflow-hidden hero-media-card">
+              <div class="card-body p-0">
+                <div class="ratio ratio-16x9 hero-ratio">
+                  <!-- Video thumbnail that triggers modal -->
+                  <div class="video-thumbnail position-relative w-100 h-100"
+                       data-bs-toggle="modal" data-bs-target="#videoModal">
+
+                    <!-- ✅ Poster Image (root file) -->
+                    <img src="video-poster.jpg" alt="Nas Digital Showcase Poster" class="video-poster-img">
+
+                    <!-- Play button and overlay text -->
+                    <div class="position-absolute top-50 start-50 translate-middle text-center text-white">
+                      <div class="play-button mb-3" style="width: 80px; height: 80px; margin: 0 auto;
+                            background: rgba(255, 255, 255, 0.9); border-radius: 50%;
+                            display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-play" style="font-size: 2rem; color: var(--primary-600); margin-left: 5px;"></i>
+                      </div>
+                      <h3 class="mb-2">Watch Our Showcase</h3>
+                      <p class="mb-0 opacity-75">See how we transform businesses</p>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Decorative dots -->
+            <div class="position-absolute top-0 start-0 translate-middle hero-deco-dot">
+              <div style="width: 24px; height: 24px; background: var(--primary-500); border-radius: 999px;"></div>
+            </div>
+            <div class="position-absolute bottom-0 end-0 translate-middle hero-deco-dot">
+              <div style="width: 32px; height: 32px; background: var(--primary-300); border-radius: 999px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <!-- 
+    Statistics section with animated counters.
+    Uses JavaScript to count up from 0 to target values.
+  -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="row">
+        <!-- Stat 1 -->
+        <div class="col-md-3 col-6 animate-on-scroll">
+          <div class="stat-card">
+            <div class="stat-number" data-count="250">0</div>
+            <div class="stat-label">Projects Delivered</div>
+          </div>
+        </div>
+
+        <!-- Stat 2 -->
+        <div class="col-md-3 col-6 animate-on-scroll" style="animation-delay: 0.1s;">
+          <div class="stat-card">
+            <div class="stat-number" data-count="98">0</div>
+            <div class="stat-label">Client Satisfaction</div>
+          </div>
+        </div>
+
+        <!-- Stat 3 -->
+        <div class="col-md-3 col-6 animate-on-scroll" style="animation-delay: 0.2s;">
+          <div class="stat-card">
+            <div class="stat-number" data-count="5000">0</div>
+            <div class="stat-label">Hours of Expertise</div>
+          </div>
+        </div>
+
+        <!-- Stat 4 -->
+        <div class="col-md-3 col-6 animate-on-scroll" style="animation-delay: 0.3s;">
+          <div class="stat-card">
+            <div class="stat-number" data-count="24">0</div>
+            <div class="stat-label">Support Availability</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Preview -->
+  <!-- 
+    Preview of core services with links to full services page.
+    Three-column layout on desktop, stacked on mobile.
+  -->
+  <section class="services preview-section" id="services-preview">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="display-2 mb-4 section-title animate-on-scroll">Our Core Services</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+            We offer comprehensive digital solutions tailored to meet the unique needs
+            of modern businesses seeking growth and digital transformation.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Service 1: Video Editing -->
+        <div class="col-md-6 col-lg-4 animate-on-scroll">
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-video"></i></div>
+            <h3>Professional Video Editing</h3>
+            <p>
+              High-quality video production and editing for marketing campaigns,
+              corporate communications, training materials, and digital content.
+            </p>
+            <a href="services.html#video-editing" class="service-link">Explore Service <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Service 2: Web Design -->
+        <div class="col-md-6 col-lg-4 animate-on-scroll" style="animation-delay: 0.1s;">
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-code"></i></div>
+            <h3>Web Design & Development</h3>
+            <p>
+              Custom website design, e-commerce solutions, web applications,
+              and digital platforms built for performance and user experience.
+            </p>
+            <a href="services.html#web-design" class="service-link">Explore Service <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Service 3: Digital Marketing -->
+        <div class="col-md-6 col-lg-4 animate-on-scroll" style="animation-delay: 0.2s;">
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-network-wired"></i></div>
+            <h3>Digital Marketing Strategy</h3>
+            <p>
+              Comprehensive digital marketing plans including SEO, social media,
+              content strategy, and conversion optimization for business growth.
+            </p>
+            <a href="services.html#digital-marketing" class="service-link">Explore Service <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- View all services button -->
+      <div class="text-center mt-5 animate-on-scroll" style="animation-delay: 0.3s;">
+        <a href="services.html" class="btn btn-primary px-5 py-3">
+          <i class="fas fa-cogs me-2"></i> View All Services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Preview -->
+  <!-- 
+    Step-by-step process explanation.
+    Uses numbered steps with connecting lines.
+  -->
+  <section class="process preview-section" id="process-preview">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="display-2 mb-4 section-title animate-on-scroll">Our Proven Process</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+            A structured, transparent approach that ensures quality, consistency,
+            and successful outcomes for every project we undertake.
+          </p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-10 mx-auto">
+          <!-- Step 1 -->
+          <div class="process-step animate-on-scroll">
+            <div class="process-number">1</div>
+            <div class="process-content">
+              <h4>Discovery & Strategy</h4>
+              <p>
+                We begin by understanding your business objectives, target audience,
+                and competitive landscape to develop a comprehensive digital strategy.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="process-step animate-on-scroll" style="animation-delay: 0.1s;">
+            <div class="process-number">2</div>
+            <div class="process-content">
+              <h4>Design & Planning</h4>
+              <p>
+                Our team creates detailed wireframes, prototypes, and design mockups
+                for your review, ensuring the visual direction aligns with your brand.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="process-step animate-on-scroll" style="animation-delay: 0.2s;">
+            <div class="process-number">3</div>
+            <div class="process-content">
+              <h4>Development & Execution</h4>
+              <p>
+                Using agile methodologies, we build your solution with regular updates
+                and milestones, ensuring transparency throughout the process.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View full process button -->
+      <div class="text-center mt-5 animate-on-scroll" style="animation-delay: 0.3s;">
+        <a href="process.html" class="btn btn-primary px-5 py-3">
+          <i class="fas fa-list-check me-2"></i> View Full Process
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Preview -->
+  <!-- 
+    Grid of featured projects with hover effects.
+    Each item has an image and overlay with details.
+  -->
+  <section class="portfolio preview-section" id="portfolio-preview">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="display-2 mb-4 section-title animate-on-scroll">Featured Projects</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+            Explore our portfolio of successful projects that demonstrate our expertise
+            in delivering exceptional digital solutions across various industries.
+          </p>
+        </div>
+      </div>
+
+      <!-- Portfolio grid marquee -->
+      <div class="portfolio-marquee animate-on-scroll" style="animation-delay: 0.2s;">
+        <div class="portfolio-track">
+
+          <!-- 1 -->
+          <div class="portfolio-item" data-category="web">
+            <img src="portfolio-1.jpg" alt="Financial Dashboard" class="portfolio-img">
+            <div class="portfolio-overlay">
+              <h4>Financial Analytics Dashboard</h4>
+              <p>Custom web application for financial data visualization and reporting</p>
+            </div>
+          </div>
+
+          <!-- 2 -->
+          <div class="portfolio-item" data-category="video">
+            <img src="portfolio-2.jpg" alt="Corporate Training Videos" class="portfolio-img">
+            <div class="portfolio-overlay">
+              <h4>Corporate Training Series</h4>
+              <p>End-to-end video production for enterprise learning programs</p>
+            </div>
+          </div>
+
+          <!-- 3 -->
+          <div class="portfolio-item" data-category="branding">
+            <img src="portfolio-3.jpg" alt="Startup Brand Identity" class="portfolio-img">
+            <div class="portfolio-overlay">
+              <h4>Tech Startup Brand Identity</h4>
+              <p>Complete visual identity system with logo, typography, and guidelines</p>
+            </div>
+          </div>
+
+          <!-- 4 -->
+          <div class="portfolio-item" data-category="marketing">
+            <img src="portfolio-4.jpg" alt="Social Media Campaign" class="portfolio-img">
+            <div class="portfolio-overlay">
+              <h4>Social Media Growth Campaign</h4>
+              <p>High-performing content strategy and creatives for brand engagement</p>
+            </div>
+          </div>
+
+          <!-- 5 -->
+          <div class="portfolio-item" data-category="web">
+            <img src="portfolio-5.jpg" alt="SaaS Website Design" class="portfolio-img">
+            <div class="portfolio-overlay">
+              <h4>SaaS Website Redesign</h4>
+              <p>Conversion-focused UI design for a subscription-based platform</p>
+            </div>
+          </div>
+
+          <!-- 6 -->
+          <div class="portfolio-item" data-category="video">
+            <img src="portfolio-6.jpg" alt="YouTube Video Editing" class="portfolio-img">
+            <div class="portfolio-overlay">
+              <h4>YouTube Content Production</h4>
+              <p>Professional editing and storytelling for long-form YouTube content</p>
+            </div>
+          </div>
+
+          <!-- 7 -->
+          <div class="portfolio-item" data-category="branding">
+            <img src="portfolio-7.jpg" alt="Ecommerce Branding" class="portfolio-img">
+            <div class="portfolio-overlay">
+              <h4>E-commerce Brand Launch</h4>
+              <p>Brand identity and visuals designed for online retail success</p>
+            </div>
+          </div>
+
+          <!-- 8 -->
+          <div class="portfolio-item" data-category="ads">
+            <img src="portfolio-8.jpg" alt="Paid Ads Creative" class="portfolio-img">
+            <div class="portfolio-overlay">
+              <h4>Paid Ads Creative System</h4>
+              <p>High-conversion ad creatives for Facebook and Google campaigns</p>
+            </div>
+          </div>
+
+          <!-- 9 -->
+          <div class="portfolio-item" data-category="web">
+            <img src="portfolio-9.jpg" alt="Landing Page Design" class="portfolio-img">
+            <div class="portfolio-overlay">
+              <h4>High-Converting Landing Page</h4>
+              <p>Optimized landing page designed to maximize lead generation</p>
+            </div>
+          </div>
+
+          <!-- DUPLICATE FULL SET (required for smooth infinite loop) -->
+
+          <!-- 1 -->
+          <div class="portfolio-item" data-category="web">
+            <img src="portfolio-1.jpg" alt="Financial Dashboard" class="portfolio-img">
+            <div class="portfolio-overlay">
+              <h4>Financial Analytics Dashboard</h4>
+              <p>Custom web application for financial data visualization and reporting</p>
+            </div>
+          </div>
+
+          <!-- 2 -->
+          <div class="portfolio-item" data-category="video">
+            <img src="portfolio-2.jpg" alt="Corporate Training Videos" class="portfolio-img">
+            <div class="portfolio-overlay">
+              <h4>Corporate Training Series</h4>
+              <p>End-to-end video production for enterprise learning programs</p>
+            </div>
+          </div>
+
+          <!-- 3 -->
+          <div class="portfolio-item" data-category="branding">
+            <img src="portfolio-3.jpg" alt="Startup Brand Identity" class="portfolio-img">
+            <div class="portfolio-overlay">
+              <h4>Tech Startup Brand Identity</h4>
+              <p>Complete visual identity system with logo, typography, and guidelines</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- View full portfolio button -->
+      <div class="text-center mt-5 animate-on-scroll" style="animation-delay: 0.3s;">
+        <a href="portfolio.html" class="btn btn-primary px-5 py-3">
+          <i class="fas fa-briefcase me-2"></i> View Complete Portfolio
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Preview -->
+  <!-- 
+    Client testimonials with avatar and company info.
+    Uses quotation mark decoration.
+  -->
+  <section class="testimonials preview-section" id="testimonials-preview">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="display-2 mb-4 section-title animate-on-scroll">Client Success Stories</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+            Hear from businesses that have transformed their digital presence
+            and achieved remarkable results through our partnership.
+          </p>
+        </div>
+      </div>
+
+      <!-- Testimonials Marquee -->
+      <div class="testimonials-marquee animate-on-scroll" style="animation-delay: 0.2s;">
+        <div class="testimonials-track">
+
+          <!-- 1 -->
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                "Nas Digital transformed our video content strategy and dramatically improved engagement."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <img src="client-1.jpg" alt="Jonathan Smith" class="author-avatar-img">
+              <div class="author-info">
+                <h5>Jonathan Smith</h5>
+                <p>Marketing Director, TechVision</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2 -->
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                "Our website redesign increased conversions by 45%. Clean execution and strong strategy."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <img src="client-2.jpg" alt="Maria Johnson" class="author-avatar-img">
+              <div class="author-info">
+                <h5>Maria Johnson</h5>
+                <p>Founder & CEO, Bloom Cosmetics</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 -->
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                "Professional, fast, and reliable. Their branding work elevated our entire business."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <img src="client-3.jpg" alt="David Lee" class="author-avatar-img">
+              <div class="author-info">
+                <h5>David Lee</h5>
+                <p>Product Lead, NovaSoft</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 -->
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                "Exceptional attention to detail. Our ad creatives finally started converting."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <img src="client-4.jpg" alt="Sophia Brown" class="author-avatar-img">
+              <div class="author-info">
+                <h5>Sophia Brown</h5>
+                <p>Growth Manager, Elevate Ads</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 -->
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                "They understood our vision immediately and delivered a polished SaaS experience."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <img src="client-5.jpg" alt="Ryan Patel" class="author-avatar-img">
+              <div class="author-info">
+                <h5>Ryan Patel</h5>
+                <p>Co-Founder, Cloudstack</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 -->
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                "Consistent quality and clear communication. Highly recommended digital partner."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <img src="client-6.jpg" alt="Emma Wilson" class="author-avatar-img">
+              <div class="author-info">
+                <h5>Emma Wilson</h5>
+                <p>Operations Head, BrightLabs</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- DUPLICATE SET (for infinite loop) -->
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                "Nas Digital transformed our video content strategy and dramatically improved engagement."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <img src="client-1.jpg" alt="Jonathan Smith" class="author-avatar-img">
+              <div class="author-info">
+                <h5>Jonathan Smith</h5>
+                <p>Marketing Director, TechVision</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                "Our website redesign increased conversions by 45%. Clean execution and strong strategy."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <img src="client-2.jpg" alt="Maria Johnson" class="author-avatar-img">
+              <div class="author-info">
+                <h5>Maria Johnson</h5>
+                <p>Founder & CEO, Bloom Cosmetics</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                "Professional, fast, and reliable. Their branding work elevated our entire business."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <img src="client-3.jpg" alt="David Lee" class="author-avatar-img">
+              <div class="author-info">
+                <h5>David Lee</h5>
+                <p>Product Lead, NovaSoft</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                "Exceptional attention to detail. Our ad creatives finally started converting."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <img src="client-4.jpg" alt="Sophia Brown" class="author-avatar-img">
+              <div class="author-info">
+                <h5>Sophia Brown</h5>
+                <p>Growth Manager, Elevate Ads</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                "They understood our vision immediately and delivered a polished SaaS experience."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <img src="client-5.jpg" alt="Ryan Patel" class="author-avatar-img">
+              <div class="author-info">
+                <h5>Ryan Patel</h5>
+                <p>Co-Founder, Cloudstack</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                "Consistent quality and clear communication. Highly recommended digital partner."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <img src="client-6.jpg" alt="Emma Wilson" class="author-avatar-img">
+              <div class="author-info">
+                <h5>Emma Wilson</h5>
+                <p>Operations Head, BrightLabs</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- View all testimonials button -->
+      <div class="text-center mt-5 animate-on-scroll" style="animation-delay: 0.2s;">
+        <a href="testimonials.html" class="btn btn-primary px-5 py-3">
+          <i class="fas fa-star me-2"></i> View All Testimonials
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <!-- 
+    Final call-to-action section with strong visual contrast.
+    Encourages user to contact or schedule consultation.
+  -->
+  <section class="cta" id="contact">
+    <div class="container">
+      <div class="cta-content animate-on-scroll">
+        <h2 class="cta-title">Ready to Transform Your Digital Presence?</h2>
+        <p class="cta-subtitle">
+          Partner with us to create exceptional digital experiences that drive growth,
+          enhance brand perception, and deliver measurable business results.
+          Let's build something remarkable together.
+        </p>
+
+        <div class="cta-buttons">
+          <a href="contact.html" class="btn btn-light px-5 py-3">
+            <i class="fas fa-calendar-check me-2"></i> Schedule a Consultation
+          </a>
+          <a
+            href="https://wa.me/447449728800"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-outline-light px-5 py-3"
+          >
+            <i class="fab fa-whatsapp me-2"></i> WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <!-- 
+    Site footer with multiple columns: company info, links, services, contact.
+    Includes social media links and legal information.
+  -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <!-- Company info column -->
+        <div class="col-lg-4 mb-5 mb-lg-0 animate-on-scroll">
+          <div class="footer-logo">
+            <img src="logo.png" alt="Nas Digital Logo" class="brand-logo-img" />
+          </div>
+          <p class="footer-description">
+            We partner with forward-thinking businesses to build premium digital
+            experiences, structured workflows, and scalable solutions that deliver
+            measurable results and lasting impact.
+          </p>
+
+          <!-- Social media links -->
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@Nasdigitalgrowth" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Company links column -->
+        <div class="col-lg-2 col-md-4 mb-5 mb-md-0 animate-on-scroll" style="animation-delay: 0.1s;">
+          <h5 class="footer-heading">Company</h5>
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="services.html" class="footer-link">Services</a>
+          <a href="portfolio.html" class="footer-link">Portfolio</a>
+          <a href="process.html" class="footer-link">Our Process</a>
+          <a href="about.html" class="footer-link">About Us</a>
+          <a href="testimonials.html" class="footer-link">Testimonials</a>
+        </div>
+
+        <!-- Services links column -->
+        <div class="col-lg-3 col-md-4 mb-5 mb-md-0 animate-on-scroll" style="animation-delay: 0.2s;">
+          <h5 class="footer-heading">Services</h5>
+          <a href="services.html#video-editing" class="footer-link">Video Editing & Production</a>
+          <a href="services.html#photo-editing" class="footer-link">Photo Editing & Retouching</a>
+          <a href="services.html#web-design" class="footer-link">Web Design & Development</a>
+          <a href="services.html#digital-marketing" class="footer-link">Digital Marketing</a>
+          <a href="services.html#mobile-apps" class="footer-link">Mobile App Development</a>
+        </div>
+
+        <!-- Contact info column -->
+        <div class="col-lg-3 col-md-4 animate-on-scroll" style="animation-delay: 0.3s;">
+          <h5 class="footer-heading">Contact Information</h5>
+          <div class="mb-4">
+            <!-- Email -->
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-envelope mt-1 me-3" style="color: var(--primary-600);"></i>
+              <div>
+                <div class="fw-bold small">Email</div>
+                <a href="mailto:support@nasdigital.uk" class="footer-link">support@nasdigital.uk</a>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-phone mt-1 me-3" style="color: var(--primary-600);"></i>
+              <div>
+                <div class="fw-bold small">Phone</div>
+                <a href="tel:+447449728800" class="footer-link">+44 7449 728800</a>
+              </div>
+            </div>
+
+            <!-- Business hours -->
+            <div class="d-flex align-items-start">
+              <i class="fas fa-clock mt-1 me-3" style="color: var(--primary-600);"></i>
+              <div>
+                <div class="fw-bold small">Business Hours</div>
+                <div class="text-tertiary small">Monday - Saturday: 9:00 AM - 8:00 PM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer bottom: copyright and legal links -->
+      <div class="footer-bottom animate-on-scroll" style="animation-delay: 0.4s;">
+        <p>© <span id="currentYear"></span> Nas Digital by Creative Studio. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="cookies.html">Cookie Policy</a>
+          <a href="sla.html">Service Level Agreement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Video Modal -->
+  <!-- 
+    Bootstrap modal for video playback.
+    Opens when user clicks the play button in hero section.
+  -->
+  <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title" id="videoModalLabel">Nas Digital Showcase</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="ratio ratio-16x9">
+            <!-- Video element with multiple sources for browser compatibility -->
+            <video id="nasDigitalVideo" class="w-100 h-100" controls style="object-fit: cover;">
+              <source src="video.mp4" type="video/mp4">
+              <source src="video.webm" type="video/webm">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 
+    JAVASCRIPT: All scripts at bottom for faster page loading.
+    Includes Bootstrap JS and custom functionality.
+  -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // 
+    // CUSTOM JAVASCRIPT FUNCTIONS
+    // 
+
+    // Theme Toggle (saved) - handles both mobile and desktop buttons
+    // 
+    // Toggles between light and dark themes, saves preference to localStorage.
+    // Updates icon to show current theme (moon for light, sun for dark).
+    const themeToggleMobile = document.getElementById('themeToggleMobile');
+    const themeToggleDesktop = document.getElementById('themeToggleDesktop');
+    const html = document.documentElement;
+
+    // Function to set the correct icon based on current theme
+    const setToggleIcon = (theme) => {
+      const icon = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+      const iconMobile = themeToggleMobile ? themeToggleMobile.querySelector('i') : null;
+      const iconDesktop = themeToggleDesktop ? themeToggleDesktop.querySelector('i') : null;
+      if (iconMobile) iconMobile.className = icon;
+      if (iconDesktop) iconDesktop.className = icon;
+    };
+
+    // Function to apply theme and save to localStorage
+    const applyTheme = (theme) => {
+      html.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      setToggleIcon(theme);
+    };
+
+    // Initialize theme from localStorage or default to light
+    applyTheme(localStorage.getItem('theme') || 'light');
+
+    // Theme toggle handler
+    const handleThemeToggle = () => {
+      const currentTheme = html.getAttribute('data-theme') || 'light';
+      applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+    };
+
+    // Add event listeners to both theme toggle buttons
+    if (themeToggleMobile) themeToggleMobile.addEventListener('click', handleThemeToggle);
+    if (themeToggleDesktop) themeToggleDesktop.addEventListener('click', handleThemeToggle);
+
+    // Video Modal Control
+    // 
+    // Handles video playback in modal: plays when opened, pauses when closed.
+    const videoModal = document.getElementById('videoModal');
+    const nasDigitalVideo = document.getElementById('nasDigitalVideo');
+
+    if (videoModal && nasDigitalVideo) {
+      // Play video when modal is shown
+      videoModal.addEventListener('shown.bs.modal', () => {
+        nasDigitalVideo.play().catch(() => {
+          // Silent catch for autoplay restrictions
+        });
+      });
+
+      // Pause and reset video when modal is hidden
+      videoModal.addEventListener('hidden.bs.modal', () => {
+        nasDigitalVideo.pause();
+        nasDigitalVideo.currentTime = 0; // Reset to beginning
+      });
+    }
+
+    // Video thumbnail click feedback
+    // 
+    // Adds visual feedback when play button is clicked.
+    const videoThumb = document.querySelector('.video-thumbnail');
+    if (videoThumb) {
+      videoThumb.addEventListener('click', function () {
+        const playButton = this.querySelector('.play-button');
+        if (!playButton) return;
+        playButton.classList.add('is-clicked');
+        window.setTimeout(() => playButton.classList.remove('is-clicked'), 120);
+      });
+    }
+
+    // Scroll animations using Intersection Observer
+    // 
+    // Adds 'visible' class to elements when they enter viewport.
+    const observerOptions = { 
+      threshold: 0.1, // Trigger when 10% of element is visible
+      rootMargin: '0px 0px -50px 0px' // Adjust trigger point
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, observerOptions);
+
+    // Observe all elements with animate-on-scroll class
+    const animateEls = document.querySelectorAll('.animate-on-scroll');
+    animateEls.forEach(el => observer.observe(el));
+
+    // Make first screen visible on load
+    // 
+    // Ensures hero section animations trigger immediately on page load.
+    window.addEventListener('load', () => {
+      animateEls.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight - 20) el.classList.add('visible');
+      });
+    });
+
+    // Navbar scroll effect
+    // 
+    // Adds 'scrolled' class to navbar when page is scrolled down.
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      if (!navbar) return;
+      if (window.scrollY > 50) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+
+    // Animated counter for statistics
+    // 
+    // Animates numbers from 0 to target values in stats section.
+    const counters = document.querySelectorAll('.stat-number');
+    let counterStarted = false; // Flag to prevent restarting animation
+
+    // Counter animation function using requestAnimationFrame for smoothness
+    const animateCounter = () => {
+      const speed = 200; // Animation duration control
+
+      counters.forEach(counter => {
+        const target = Number(counter.getAttribute('data-count') || 0);
+        const current = Number(counter.innerText || 0);
+        const increment = target / speed;
+
+        if (current < target) {
+          counter.innerText = String(Math.ceil(current + increment));
+        } else {
+          counter.innerText = String(target);
+        }
+      });
+
+      // Check if any counters are still animating
+      const stillCounting = [...counters].some(c => {
+        const t = Number(c.getAttribute('data-count') || 0);
+        const v = Number(c.innerText || 0);
+        return v < t;
+      });
+
+      // Continue animation if needed
+      if (stillCounting) requestAnimationFrame(animateCounter);
+    };
+
+    // Observer to trigger counter animation when stats section enters viewport
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !counterStarted) {
+          counterStarted = true;
+          animateCounter();
+        }
+      });
+    }, { threshold: 0.5 }); // Trigger when 50% of section is visible
+
+    // Observe stats section
+    const statsSection = document.querySelector('.stats-section');
+    if (statsSection) statsObserver.observe(statsSection);
+
+    // Current year for copyright notice
+    // 
+    // Automatically updates copyright year to current year.
+    const yearEl = document.getElementById('currentYear');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    // Back to top button
+    document.addEventListener('DOMContentLoaded', () => {
+      const backTopBtn = document.getElementById('backTop');
+      if (!backTopBtn) return;
+
+      // Function to update button visibility
+      const updateBackTopVisibility = () => {
+        if (window.scrollY > 300) {
+          backTopBtn.classList.add('show');
+        } else {
+          backTopBtn.classList.remove('show');
+        }
+      };
+
+      // Check on page load
+      updateBackTopVisibility();
+
+      // Add scroll listener with throttling
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            updateBackTopVisibility();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+
+      // Click handler
+      backTopBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+</body>
+</html>

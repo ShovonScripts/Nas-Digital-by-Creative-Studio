@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Short-Form Ads Package - Studio 2</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #5a67d8;
+            --secondary-color: #ed64a6;
+            --accent-color: #f6ad55;
+            --dark-bg: #1a202c;
+            --light-bg: #f7fafc;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        body.dark-mode {
+            background: var(--dark-bg);
+            color: #e2e8f0;
+        }
+
+        .navbar {
+            background: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        body.dark-mode .navbar {
+            background: #2d3748;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        body.dark-mode .navbar a {
+            color: #e2e8f0;
+        }
+
+        .navbar a:hover {
+            color: var(--primary-color);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            color: var(--secondary-color);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .project-category {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero-section p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 0;
+        }
+
+        .container-main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .project-section {
+            margin-bottom: 3rem;
+        }
+
+        .project-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        body.dark-mode .project-section h2 {
+            color: #f7fafc;
+        }
+
+        .project-section p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        body.dark-mode .project-section p {
+            color: #cbd5e0;
+        }
+
+        .detail-box {
+            background: white;
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        body.dark-mode .detail-box {
+            background: #2d3748;
+            border-left-color: var(--secondary-color);
+        }
+
+        .detail-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .detail-title {
+            color: var(--secondary-color);
+        }
+
+        .detail-text {
+            color: var(--text-light);
+        }
+
+        body.dark-mode .detail-text {
+            color: #cbd5e0;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: var(--primary-color);
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-dark);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.5rem;
+        }
+
+        body.dark-mode .theme-toggle {
+            color: #e2e8f0;
+        }
+
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        body.dark-mode .footer {
+            background: #1a202c;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container-main" style="display: flex; justify-content: space-between; align-items: center;">
+            <a href="index.html" style="font-size: 1.3rem;">Studio 2</a>
+            <div>
+                <a href="portfolio.html" style="margin-right: 2rem;">Portfolio</a>
+                <a href="services.html" style="margin-right: 2rem;">Services</a>
+                <a href="contact.html">Contact</a>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-main">
+        <a href="portfolio.html" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to Portfolio
+        </a>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <span class="project-category">Video Marketing</span>
+            <h1>Short-Form Ads Package</h1>
+            <p>A 30-video short-form content package optimized for TikTok, Instagram Reels, and YouTube Shorts.</p>
+        </div>
+
+        <!-- Project Overview -->
+        <div class="project-section">
+            <h2>Project Overview</h2>
+            <p>This consumer brand needed engaging short-form video content for emerging social platforms. We produced 30 unique videos that were platform-optimized, trend-aware, and designed to maximize virality while maintaining consistent brand messaging.</p>
+        </div>
+
+        <!-- Client Information -->
+        <div class="detail-box">
+            <div class="detail-title">Client</div>
+            <div class="detail-text">Consumer Beauty & Wellness Brand</div>
+        </div>
+
+        <!-- Services Provided -->
+        <div class="project-section">
+            <h2>Services Provided</h2>
+            <ul style="color: var(--text-light);">
+                <li>Short-Form Video Production</li>
+                <li>Platform Optimization (Vertical Video)</li>
+                <li>Trend Analysis & Ideation</li>
+                <li>Post-Production & Effects</li>
+                <li>Captions & Graphics</li>
+                <li>Performance Analytics</li>
+            </ul>
+        </div>
+
+        <!-- Project Details -->
+        <div class="detail-box">
+            <div class="detail-title">Challenges Addressed</div>
+            <div class="detail-text">Short-form platforms require different production approaches than traditional video. We created a fast-paced content library with trending sounds, quick hooks, and engaging visuals optimized for mobile viewing and platform algorithms.</div>
+        </div>
+
+        <!-- Outcome -->
+        <div class="project-section">
+            <h2>Project Outcome</h2>
+            <p>The short-form video package became a major driver of brand awareness and engagement:</p>
+            <div class="detail-box">
+                <ul style="color: var(--text-light); margin-bottom: 0;">
+                    <li>18M+ total views across platforms</li>
+                    <li>980K new followers gained (TikTok/Reels/Shorts combined)</li>
+                    <li>6.8% average engagement rate</li>
+                    <li>$2.4M attributed e-commerce sales from short-form videos</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tech Stack -->
+        <div class="detail-box">
+            <div class="detail-title">Tech Stack & Tools</div>
+            <div class="detail-text">Adobe Premiere Pro, CapCut, TikTok Ads Manager, Instagram Reels Insights, YouTube Analytics</div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>Ready to Start Your Project?</h2>
+            <p>Let's discuss how we can help you create impactful digital solutions.</p>
+            <a href="contact.html" class="cta-button">Get In Touch</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; <span id="year"></span> Studio 2. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+
+        // Load theme from localStorage
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        html.classList.toggle('dark-mode', savedTheme === 'dark');
+        updateThemeIcon();
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark-mode');
+            const theme = html.classList.contains('dark-mode') ? 'dark' : 'light';
+            localStorage.setItem('theme', theme);
+            updateThemeIcon();
+        });
+
+        function updateThemeIcon() {
+            const icon = themeToggle.querySelector('i');
+            if (html.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // Update year
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
