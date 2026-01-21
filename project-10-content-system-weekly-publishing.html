@@ -1,355 +1,1035 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Content System for Weekly Publishing - Studio 2</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary-color: #5a67d8;
-            --secondary-color: #ed64a6;
-            --accent-color: #f6ad55;
-            --dark-bg: #1a202c;
-            --light-bg: #f7fafc;
-            --text-dark: #2d3748;
-            --text-light: #718096;
-            --border-color: #e2e8f0;
-        }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <title>Content System for Weekly Publishing | Portfolio | Nas Digital by Creative Studio</title>
+  <meta name="description" content="Content System for Weekly Publishing case highlight by Nas Digital: a repeatable workflow, templates, and QA checklist to publish weekly with consistency and speed." />
+  <meta name="theme-color" content="#0b1220" />
 
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: var(--light-bg);
-            color: var(--text-dark);
-            line-height: 1.6;
-        }
+  <link rel="icon" type="image/png" href="fav.png" />
+  <link rel="apple-touch-icon" href="fav.png" />
 
-        body.dark-mode {
-            background: var(--dark-bg);
-            color: #e2e8f0;
-        }
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-        .navbar {
-            background: white;
-            padding: 1.5rem 2rem;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-        }
+  <style>
+    /* =========================================================
+      Nas Digital by Creative Studio
+      Project Detail Page: Content System for Weekly Publishing
 
-        body.dark-mode .navbar {
-            background: #2d3748;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-        }
+      Required images:
+        fav.png, logo.png
+        portfolio-10.jpg (recommended)
+    ========================================================= */
 
-        .navbar a {
-            color: var(--text-dark);
-            text-decoration: none;
-            font-weight: 600;
-        }
+    :root {
+      --primary-50:#eff6ff; --primary-100:#dbeafe; --primary-200:#bfdbfe; --primary-300:#93c5fd; --primary-400:#60a5fa;
+      --primary-500:#3b82f6; --primary-600:#2563eb; --primary-700:#1d4ed8; --primary-800:#1e40af; --primary-900:#1e3a8a; --primary-950:#172554;
 
-        body.dark-mode .navbar a {
-            color: #e2e8f0;
-        }
+      --neutral-50:#f8fafc; --neutral-100:#f1f5f9; --neutral-200:#e2e8f0; --neutral-300:#cbd5e1; --neutral-400:#94a3b8;
+      --neutral-500:#64748b; --neutral-600:#475569; --neutral-700:#334155; --neutral-800:#1e293b; --neutral-900:#0f172a; --neutral-950:#020617;
 
-        .navbar a:hover {
-            color: var(--primary-color);
-        }
+      --success:#10b981; --warning:#f59e0b; --error:#ef4444;
 
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--primary-color);
-            text-decoration: none;
-            margin-bottom: 2rem;
-            font-weight: 500;
-        }
+      --bg-primary:var(--neutral-50);
+      --bg-secondary:var(--neutral-100);
+      --bg-surface:#ffffff;
+      --bg-card:#ffffff;
+      --bg-overlay:rgba(255,255,255,0.9);
 
-        .back-link:hover {
-            color: var(--secondary-color);
-        }
+      --text-primary:var(--neutral-900);
+      --text-secondary:var(--neutral-700);
+      --text-tertiary:var(--neutral-500);
+      --text-muted:var(--neutral-400);
 
-        .hero-section {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            padding: 3rem 2rem;
-            margin-bottom: 2rem;
-            border-radius: 12px;
-        }
+      --border-color:var(--neutral-200);
+      --border-light:var(--neutral-100);
 
-        .hero-section h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            font-weight: 700;
-        }
+      --shadow-sm:0 1px 2px 0 rgba(0,0,0,0.05);
+      --shadow-md:0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -1px rgba(0,0,0,0.04);
+      --shadow-lg:0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.02);
+      --shadow-xl:0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+      --shadow-2xl:0 25px 50px -12px rgba(0,0,0,0.12);
 
-        .project-category {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
+      --radius-sm:6px; --radius-md:10px; --radius-lg:16px; --radius-xl:24px;
 
-        .hero-section p {
-            font-size: 1.1rem;
-            opacity: 0.95;
-            margin-bottom: 0;
-        }
+      --transition-fast:200ms cubic-bezier(0.4,0,0.2,1);
+      --transition-base:300ms cubic-bezier(0.4,0,0.2,1);
 
-        .container-main {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
+      --marquee-height:40px;
+      --navbar-height:92px;
 
-        .project-section {
-            margin-bottom: 3rem;
-        }
+      --ring:rgba(37,99,235,0.45);
+    }
 
-        .project-section h2 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--text-dark);
-            font-weight: 700;
-        }
+    [data-theme="dark"]{
+      --bg-primary:var(--neutral-950);
+      --bg-secondary:var(--neutral-900);
+      --bg-surface:rgba(255,255,255,0.03);
+      --bg-card:rgba(255,255,255,0.04);
+      --bg-overlay:rgba(2,6,23,0.72);
 
-        body.dark-mode .project-section h2 {
-            color: #f7fafc;
-        }
+      --text-primary:var(--neutral-50);
+      --text-secondary:rgba(226,232,240,0.86);
+      --text-tertiary:rgba(203,213,225,0.75);
+      --text-muted:rgba(148,163,184,0.65);
 
-        .project-section p {
-            color: var(--text-light);
-            margin-bottom: 1rem;
-            line-height: 1.8;
-        }
+      --border-color:rgba(148,163,184,0.18);
+      --border-light:rgba(148,163,184,0.12);
 
-        body.dark-mode .project-section p {
-            color: #cbd5e0;
-        }
+      --shadow-sm:0 1px 2px 0 rgba(0,0,0,0.35);
+      --shadow-md:0 6px 14px rgba(0,0,0,0.35);
+      --shadow-lg:0 12px 28px rgba(0,0,0,0.45);
+      --shadow-xl:0 18px 40px rgba(0,0,0,0.50);
+      --shadow-2xl:0 28px 70px rgba(0,0,0,0.55);
+    }
 
-        .detail-box {
-            background: white;
-            border-left: 4px solid var(--primary-color);
-            padding: 1.5rem;
-            margin: 1.5rem 0;
-            border-radius: 8px;
-        }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;overflow-x:hidden;font-size:16px;}
+    body{
+      font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+      background-color:var(--bg-primary);
+      color:var(--text-primary);
+      line-height:1.6;
+      overflow-x:hidden;
+      font-weight:400;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    h1,h2,h3,h4,h5,h6{
+      font-family:'Plus Jakarta Sans',sans-serif;
+      font-weight:900;
+      line-height:1.2;
+      letter-spacing:-0.02em;
+    }
 
-        body.dark-mode .detail-box {
-            background: #2d3748;
-            border-left-color: var(--secondary-color);
-        }
+    .display-2{font-size:3.75rem;line-height:1.1;font-weight:900;letter-spacing:-0.02em;}
+    .display-3{font-size:2.5rem;line-height:1.2;font-weight:900;letter-spacing:-0.01em;}
+    @media (max-width:768px){.display-2{font-size:2.6rem;}.display-3{font-size:2rem;}}
 
-        .detail-title {
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-        }
+    .text-gradient{
+      background:linear-gradient(135deg,var(--primary-600),var(--primary-400));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
 
-        body.dark-mode .detail-title {
-            color: var(--secondary-color);
-        }
+    .section-title{position:relative;display:inline-block;margin-bottom:3rem;}
+    .section-title::after{
+      content:'';
+      position:absolute;bottom:-12px;left:0;
+      width:60px;height:4px;
+      background:linear-gradient(90deg,var(--primary-600),var(--primary-400));
+      border-radius:2px;
+    }
 
-        .detail-text {
-            color: var(--text-light);
-        }
+    .section-subtitle{
+      font-size:1.25rem;
+      color:var(--text-secondary);
+      max-width:900px;
+      margin:0 auto 3.5rem;
+      line-height:1.7;
+    }
 
-        body.dark-mode .detail-text {
-            color: #cbd5e0;
-        }
+    ::-webkit-scrollbar{width:10px;}
+    ::-webkit-scrollbar-track{background:var(--bg-secondary);}
+    ::-webkit-scrollbar-thumb{background:var(--primary-600);border-radius:5px;}
+    ::-webkit-scrollbar-thumb:hover{background:var(--primary-700);}
 
-        .cta-section {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            padding: 3rem 2rem;
-            border-radius: 12px;
-            text-align: center;
-            margin-top: 3rem;
-        }
+    /* Top Marquee */
+    .top-marquee{
+      position:fixed;top:0;left:0;width:100%;
+      height:var(--marquee-height);
+      z-index:1200;
+      background:linear-gradient(135deg,var(--primary-700),var(--primary-500));
+      border-bottom:1px solid rgba(255,255,255,0.15);
+      display:flex;align-items:center;overflow:hidden;
+    }
+    .top-marquee a{
+      color:#fff;text-decoration:none;font-weight:900;letter-spacing:0.01em;
+      white-space:nowrap;display:inline-flex;align-items:center;width:100%;
+    }
+    .marquee-track{
+      display:inline-flex;align-items:center;gap:30px;
+      padding-left:100%;
+      animation:marqueeMove 38s linear infinite;
+      will-change:transform;
+    }
+    .marquee-item{display:inline-flex;align-items:center;gap:12px;padding:0 10px;font-size:0.95rem;opacity:0.98;}
+    .marquee-dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,0.75);}
+    @keyframes marqueeMove{0%{transform:translateX(0);}100%{transform:translateX(-100%);}}
+    .top-marquee:hover .marquee-track{animation-play-state:paused;}
+    @media (prefers-reduced-motion:reduce){.marquee-track{animation:none;padding-left:0;}}
 
-        .cta-section h2 {
-            color: white;
-            margin-bottom: 1rem;
-        }
+    /* Navbar */
+    .navbar{
+      background-color:var(--bg-overlay);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--border-color);
+      padding:1.25rem 0;
+      transition:var(--transition-base);
+      position:fixed;top:var(--marquee-height);width:100%;z-index:1100;
+    }
+    .navbar.scrolled{padding:0.75rem 0;box-shadow:var(--shadow-lg);}
+    .navbar-brand{display:flex;align-items:center;gap:0.75rem;text-decoration:none;}
+    .brand-logo-img{width:150px;height:auto;max-height:44px;object-fit:contain;background:transparent;display:block;}
 
-        .cta-button {
-            display: inline-block;
-            background: white;
-            color: var(--primary-color);
-            padding: 0.8rem 2rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            margin-top: 1rem;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
+    .nav-link{
+      font-weight:700;
+      color:var(--text-secondary)!important;
+      padding:0.5rem 1rem!important;
+      border-radius:var(--radius-md);
+      transition:var(--transition-fast);
+    }
+    .nav-link:hover,.nav-link.active{color:var(--primary-600)!important;background-color:rgba(37,99,235,0.08);}
 
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-            color: var(--primary-color);
-            text-decoration: none;
-        }
+    .nav-highlight{
+      background:linear-gradient(135deg,var(--primary-600),var(--primary-400));
+      color:white!important;
+      padding:0.5rem 1.5rem!important;
+      border-radius:var(--radius-md);
+      font-weight:900;
+      transition:var(--transition-base);
+      box-shadow:0 10px 22px rgba(37,99,235,0.22);
+    }
+    .nav-highlight:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(37,99,235,0.28);color:white!important;}
 
-        .theme-toggle {
-            background: none;
-            border: none;
-            color: var(--text-dark);
-            cursor: pointer;
-            font-size: 1.2rem;
-            padding: 0.5rem;
-        }
+    .mobile-controls{display:flex;align-items:center;}
+    .theme-toggle{
+      width:44px;height:44px;border-radius:var(--radius-md);
+      background:var(--bg-surface);
+      border:1px solid var(--border-color);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--text-secondary);
+      transition:var(--transition-fast);
+      cursor:pointer;flex-shrink:0;
+    }
+    .theme-toggle:hover{background-color:rgba(37,99,235,0.08);color:var(--primary-600);}
+    .theme-toggle:focus-visible{outline:none;box-shadow:0 0 0 0.25rem var(--ring);}
+    .theme-toggle-mobile{margin-right:8px;}
 
-        body.dark-mode .theme-toggle {
-            color: #e2e8f0;
-        }
+    .navbar-toggler{
+      border:none;background:transparent;color:var(--text-secondary);
+      font-size:1.25rem;padding:8px 12px;border-radius:var(--radius-md);
+      transition:var(--transition-fast);
+    }
+    .navbar-toggler:hover{background-color:rgba(37,99,235,0.08);color:var(--primary-600);}
+    .navbar-toggler:focus-visible{outline:none;box-shadow:0 0 0 0.25rem var(--ring);}
 
-        .footer {
-            background: var(--text-dark);
-            color: white;
-            text-align: center;
-            padding: 2rem;
-            margin-top: 3rem;
-        }
+    @media (max-width:768px){
+      :root{--navbar-height:78px;}
+      .brand-logo-img{width:130px;max-height:40px;}
+      .navbar-collapse{
+        background:var(--bg-surface);
+        border-radius:var(--radius-lg);
+        padding:1rem;
+        margin-top:1rem;
+        box-shadow:var(--shadow-xl);
+        border:1px solid var(--border-color);
+      }
+    }
 
-        body.dark-mode .footer {
-            background: #1a202c;
-        }
-    </style>
+    /* Buttons */
+    @keyframes btn-shine{0%{opacity:1;}100%{opacity:0;}}
+    .btn{
+      padding:0.875rem 2rem;
+      border-radius:var(--radius-md);
+      font-weight:900;
+      font-size:1rem;
+      transition:var(--transition-base);
+      border:none;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      gap:0.5rem;
+      text-decoration:none;
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--primary-600),var(--primary-400));
+      color:white;
+      box-shadow:0 14px 30px rgba(37,99,235,0.30);
+    }
+    .btn-primary::after{
+      content:"";
+      position:absolute;inset:0;
+      background:radial-gradient(240px 120px at center, rgba(255,255,255,0.3), transparent 70%);
+      opacity:0;
+      animation:btn-shine 0.6s ease-out;
+    }
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 46px rgba(37,99,235,0.40);color:white;}
+    .btn-primary:focus-visible{outline:none;box-shadow:0 0 0 0.25rem var(--ring),0 22px 46px rgba(37,99,235,0.40);}
+
+    .btn-secondary{
+      background:var(--bg-surface);
+      color:var(--text-primary);
+      border:1px solid var(--border-color);
+      box-shadow:var(--shadow-sm);
+    }
+    .btn-secondary:hover{background:var(--bg-secondary);transform:translateY(-2px);box-shadow:var(--shadow-md);color:var(--text-primary);}
+    .btn-secondary:focus-visible{outline:none;box-shadow:0 0 0 0.25rem var(--ring);}
+
+    /* Animations */
+    .animate-on-scroll{opacity:0;transform:translateY(26px);transition:opacity 0.85s var(--transition-base), transform 0.85s var(--transition-base);}
+    .animate-on-scroll.visible{opacity:1;transform:translateY(0);}
+    @media (prefers-reduced-motion:reduce){.animate-on-scroll{transition:none;opacity:1;transform:translateY(0);}}
+
+    /* Spacing */
+    .page-hero,.page-section{padding:6rem 0;}
+
+    /* Hero */
+    .page-hero{
+      min-height:68vh;
+      display:flex;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+      padding-top:calc(var(--marquee-height) + var(--navbar-height) + 28px);
+      background:
+        radial-gradient(1100px 560px at 18% 10%, rgba(37,99,235,0.12), transparent 55%),
+        radial-gradient(900px 460px at 86% 25%, rgba(96,165,250,0.10), transparent 60%),
+        linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      border-bottom:1px solid var(--border-color);
+    }
+    .page-hero::before{
+      content:"";
+      position:absolute;inset:0;
+      opacity:0.04;
+      background-image:
+        radial-gradient(circle at 25% 75%, var(--primary-500) 0%, transparent 50%),
+        radial-gradient(circle at 75% 25%, var(--primary-500) 0%, transparent 50%),
+        radial-gradient(circle at 45% 45%, var(--primary-500) 0%, transparent 50%);
+      pointer-events:none;
+    }
+    .page-hero::after{
+      content:"";
+      position:absolute;left:50%;bottom:-1px;
+      width:min(1200px,92vw);height:1px;
+      background:linear-gradient(90deg, transparent, var(--primary-500), transparent);
+      opacity:0.5;
+      transform:translateX(-50%);
+      pointer-events:none;
+    }
+
+    .hero-breadcrumb{
+      display:inline-flex;align-items:center;gap:0.5rem;
+      font-weight:900;
+      padding:0.5rem 1rem;
+      border-radius:999px;
+      border:1px solid rgba(37,99,235,0.22);
+      background:rgba(37,99,235,0.10);
+      color:var(--primary-700);
+      text-decoration:none;
+    }
+    .hero-breadcrumb:hover{color:var(--primary-800);background:rgba(37,99,235,0.14);}
+
+    .hero-media-card{
+      background:var(--bg-card);
+      border:1px solid var(--border-color);
+      border-radius:var(--radius-xl);
+      overflow:hidden;
+      box-shadow:var(--shadow-2xl);
+    }
+    [data-theme="dark"] .hero-media-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.10);}
+    .hero-media-img{
+      width:100%;
+      height:360px;
+      object-fit:cover;
+      display:block;
+      background:linear-gradient(135deg,var(--primary-600),var(--primary-800));
+    }
+    @media (max-width:768px){.hero-media-img{height:240px;}}
+    .hero-media-body{padding:1.25rem;}
+
+    .pill{
+      display:inline-flex;align-items:center;gap:0.5rem;
+      font-size:0.9rem;font-weight:900;
+      padding:0.55rem 0.95rem;
+      border-radius:999px;
+      border:1px solid var(--border-color);
+      background:var(--bg-surface);
+      color:var(--text-secondary);
+      box-shadow:var(--shadow-sm);
+      white-space:nowrap;
+    }
+    [data-theme="dark"] .pill{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.10);}
+    .pill.primary{
+      background:linear-gradient(135deg, rgba(37,99,235,0.14), rgba(96,165,250,0.12));
+      border-color:rgba(37,99,235,0.20);
+      color:var(--text-primary);
+    }
+
+    .content-card{
+      background:var(--bg-card);
+      border:1px solid var(--border-color);
+      border-radius:var(--radius-xl);
+      padding:1.75rem;
+      box-shadow:var(--shadow-xl);
+    }
+    [data-theme="dark"] .content-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.10);}
+    .divider-soft{border-color:var(--border-color);opacity:0.55;}
+
+    .kpi-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem;margin-top:1rem;}
+    .kpi{
+      grid-column:span 3;
+      border-radius:var(--radius-xl);
+      border:1px solid var(--border-color);
+      background:var(--bg-surface);
+      box-shadow:var(--shadow-sm);
+      padding:1rem;
+      height:100%;
+    }
+    [data-theme="dark"] .kpi{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.10);}
+    .kpi .num{font-weight:900;font-size:1.35rem;line-height:1.15;color:var(--text-primary);}
+    .kpi .label{color:var(--text-tertiary);font-weight:900;font-size:0.9rem;margin-top:0.25rem;}
+    @media (max-width:1200px){.kpi{grid-column:span 6;}}
+    @media (max-width:768px){.kpi{grid-column:span 12;}}
+
+    .list-check{list-style:none;padding-left:0;margin:0;}
+    .list-check li{display:flex;gap:0.75rem;align-items:flex-start;padding:0.6rem 0;color:var(--text-secondary);}
+    .list-check i{margin-top:0.2rem;color:var(--success);}
+
+    .next-prev{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem;margin-top:1.25rem;}
+    .nav-card{
+      grid-column:span 6;
+      border-radius:var(--radius-xl);
+      border:1px solid var(--border-color);
+      background:var(--bg-card);
+      box-shadow:var(--shadow-lg);
+      padding:1.25rem;
+      text-decoration:none;
+      color:inherit;
+      transition:var(--transition-base);
+      overflow:hidden;
+      height:100%;
+    }
+    [data-theme="dark"] .nav-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.10);}
+    .nav-card:hover{transform:translateY(-4px);border-color:rgba(37,99,235,0.35);box-shadow:var(--shadow-2xl);}
+    .nav-card .small-label{color:var(--text-tertiary);font-weight:900;font-size:0.9rem;margin-bottom:0.4rem;display:flex;align-items:center;gap:0.5rem;}
+    .nav-card .title{font-weight:900;margin:0;font-size:1.1rem;color:var(--text-primary);}
+    .nav-card .desc{margin-top:0.35rem;color:var(--text-secondary);font-size:0.95rem;}
+    @media (max-width:992px){.nav-card{grid-column:span 12;}}
+
+    /* CTA */
+    .cta{
+      padding:6rem 0;
+      background:linear-gradient(135deg, var(--primary-600), var(--primary-800));
+      color:white;
+      position:relative;
+      overflow:hidden;
+    }
+    .cta::before{
+      content:'';
+      position:absolute;top:0;left:0;width:100%;height:100%;
+      background-image:url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+      opacity:0.12;
+    }
+    .cta-content{position:relative;z-index:1;text-align:center;max-width:860px;margin:0 auto;}
+    .cta-title{font-size:3rem;margin-bottom:1.25rem;color:#fff;}
+    .cta-subtitle{font-size:1.2rem;color:rgba(255,255,255,0.86);margin-bottom:2.75rem;line-height:1.7;}
+    .cta-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+    .btn-light{background:white;color:var(--primary-700);font-weight:900;}
+    .btn-light:hover{background:var(--neutral-100);color:var(--primary-800);transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,255,255,0.2);}
+    .btn-outline-light{background:transparent;color:white;border:1px solid rgba(255,255,255,0.3);}
+    .btn-outline-light:hover{background:rgba(255,255,255,0.1);border-color:white;transform:translateY(-2px);}
+
+    /* Footer */
+    footer{
+      background:var(--bg-surface);
+      padding-top:6rem;
+      padding-bottom:3rem;
+      border-top:1px solid var(--border-color);
+    }
+    .footer-description{color:var(--text-secondary);margin-bottom:2rem;line-height:1.7;}
+    .footer-heading{font-size:1.125rem;margin-bottom:1.5rem;color:var(--text-primary);font-weight:900;}
+    .footer-link{color:var(--text-secondary);margin-bottom:0.75rem;display:block;transition:var(--transition-fast);text-decoration:none;}
+    .footer-link:hover{color:var(--primary-600);transform:translateX(4px);}
+    .social-links{display:flex;gap:0.75rem;margin-top:1.5rem;}
+    .social-link{
+      width:40px;height:40px;border-radius:var(--radius-md);
+      background:var(--bg-secondary);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--text-secondary);
+      transition:var(--transition-fast);
+      text-decoration:none;
+    }
+    .social-link:hover{background:linear-gradient(135deg,var(--primary-600),var(--primary-400));color:white;transform:translateY(-2px);}
+    .footer-bottom{
+      margin-top:4rem;
+      padding-top:2rem;
+      border-top:1px solid var(--border-color);
+      display:flex;flex-direction:column;align-items:center;gap:1rem;
+      text-align:center;color:var(--text-tertiary);font-size:0.875rem;
+    }
+    .footer-legal{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;}
+    .footer-legal a{color:var(--text-tertiary);transition:var(--transition-fast);text-decoration:none;}
+    .footer-legal a:hover{color:var(--primary-600);}
+
+    /* Back-to-top */
+    .back-top{
+      position:fixed;right:18px;bottom:18px;
+      width:46px;height:46px;border-radius:14px;
+      background:linear-gradient(135deg,var(--primary-600),var(--primary-400));
+      color:#fff;display:flex;align-items:center;justify-content:center;
+      box-shadow:var(--shadow-xl);
+      border:0;cursor:pointer;
+      opacity:0;transform:translateY(10px);
+      transition:opacity 300ms cubic-bezier(0.4,0,0.2,1), transform 300ms cubic-bezier(0.4,0,0.2,1);
+      z-index:1500;
+      pointer-events:none;
+    }
+    .back-top.show{opacity:1;transform:translateY(0);pointer-events:auto;}
+    .back-top:hover{background:linear-gradient(135deg,var(--primary-700),var(--primary-500));transform:translateY(-4px);}
+
+    a:focus-visible,button:focus-visible,input:focus-visible{
+      outline:none;
+      box-shadow:0 0 0 0.25rem var(--ring);
+      border-radius:10px;
+    }
+  </style>
 </head>
-<body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container-main" style="display: flex; justify-content: space-between; align-items: center;">
-            <a href="index.html" style="font-size: 1.3rem;">Studio 2</a>
-            <div>
-                <a href="portfolio.html" style="margin-right: 2rem;">Portfolio</a>
-                <a href="services.html" style="margin-right: 2rem;">Services</a>
-                <a href="contact.html">Contact</a>
-                <button class="theme-toggle" id="themeToggle">
-                    <i class="fas fa-moon"></i>
-                </button>
-            </div>
-        </div>
-    </nav>
 
-    <!-- Main Content -->
-    <div class="container-main">
-        <a href="portfolio.html" class="back-link">
-            <i class="fas fa-arrow-left"></i> Back to Portfolio
+<body>
+  <!-- Top Running Marquee -->
+  <div class="top-marquee" aria-label="Nas Digital announcement">
+    <div class="container-fluid px-0">
+      <a href="contact.html" title="Start with Nas Digital">
+        <div class="marquee-track">
+          <div class="marquee-item">
+            <span class="marquee-dot"></span>
+            Explore real projects, proven results, premium execution with Nas Digital.
+          </div>
+          <div class="marquee-item">
+            <span class="marquee-dot"></span>
+            Explore real projects, proven results, premium execution with Nas Digital.
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html" aria-label="Nas Digital Home">
+        <img src="logo.png" alt="Nas Digital Logo" class="brand-logo-img" />
+      </a>
+
+      <div class="mobile-controls d-lg-none">
+        <button class="theme-toggle theme-toggle-mobile" id="themeToggleMobile" type="button" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Open menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link active" href="portfolio.html">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="process.html">Process</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="testimonials.html">Testimonials</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2 d-none d-lg-flex">
+          <button class="theme-toggle" id="themeToggleDesktop" type="button" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+          </button>
+          <a href="contact.html" class="nav-link nav-highlight">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <section class="page-hero" id="top">
+    <div class="container">
+
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <div class="animate-on-scroll">
+            <a class="hero-breadcrumb mb-3" href="portfolio.html" aria-label="Back to Portfolio">
+              <i class="fas fa-arrow-left"></i>
+              <span>Back to Portfolio</span>
+            </a>
+
+            <h1 class="display-2 mb-3">
+              Content System <span class="text-gradient">Weekly Publishing</span>
+            </h1>
+
+            <p class="section-subtitle" style="margin-left: 0; margin-right: 0;">
+              A repeatable content workflow built to publish weekly without stress.
+              Includes templates, checklists, handoff rules, and quality control so content stays consistent and premium.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <span class="pill primary"><i class="fas fa-sitemap"></i> Workflow</span>
+              <span class="pill"><i class="fas fa-file-lines"></i> Templates</span>
+              <span class="pill"><i class="fas fa-list-check"></i> QA</span>
+              <span class="pill"><i class="fas fa-rocket"></i> Weekly Output</span>
+            </div>
+
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#case" class="btn btn-primary">
+                <i class="fas fa-circle-info me-2"></i> View Case Breakdown
+              </a>
+              <a href="contact.html" class="btn btn-secondary">
+                <i class="fas fa-paper-plane me-2"></i> Build My Content System
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="hero-media-card animate-on-scroll" style="animation-delay: 0.12s;">
+            <img src="portfolio-10.jpg" alt="Content system weekly publishing preview" class="hero-media-img">
+            <div class="hero-media-body">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif;">Snapshot</div>
+                <span class="pill primary"><i class="fas fa-calendar-week"></i> Weekly cadence</span>
+              </div>
+              <p class="mb-0" style="color: var(--text-secondary);">
+                A structured pipeline from idea to publish with templates, roles, timelines, and a QA checklist for consistency.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Part 2 -->
+      <div class="row g-4 mt-4">
+        <div class="col-lg-7">
+          <div class="content-card animate-on-scroll" style="animation-delay: 0.08s;">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
+                  <div class="fw-bold d-flex align-items-center gap-2" style="margin-bottom: 0.35rem;">
+                    <i class="fas fa-bullseye" style="color: var(--primary-600);"></i> Goal
+                  </div>
+                  <p class="mb-0" style="color: var(--text-secondary); line-height: 1.65;">
+                    Publish weekly with speed and consistency using a clear workflow, reusable templates, and defined handoffs.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
+                  <div class="fw-bold d-flex align-items-center gap-2" style="margin-bottom: 0.35rem;">
+                    <i class="fas fa-user-check" style="color: var(--primary-600);"></i> Audience
+                  </div>
+                  <p class="mb-0" style="color: var(--text-secondary); line-height: 1.65;">
+                    Creators, agencies, and brands that want reliable output without quality dropping over time.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <hr class="divider-soft my-4">
+
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+              <div class="fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem;">
+                System Highlights
+              </div>
+              <span class="pill primary"><i class="fas fa-sparkles"></i> Built to scale</span>
+            </div>
+
+            <div class="kpi-grid" style="margin-top: 0.75rem;">
+              <div class="kpi">
+                <div class="num">Pipeline</div>
+                <div class="label">Idea to publish</div>
+              </div>
+              <div class="kpi">
+                <div class="num">Templates</div>
+                <div class="label">Reusable formats</div>
+              </div>
+              <div class="kpi">
+                <div class="num">QA</div>
+                <div class="label">Consistency check</div>
+              </div>
+              <div class="kpi">
+                <div class="num">Handoff</div>
+                <div class="label">Clear roles</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="content-card animate-on-scroll" style="animation-delay: 0.12s;">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+              <div class="fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem;">
+                What Makes It Standard
+              </div>
+              <span class="pill"><i class="fas fa-shield-halved"></i> Clean structure</span>
+            </div>
+
+            <p class="mb-3" style="color: var(--text-secondary);">
+              A weekly system only works if the steps are simple, repeatable, and quality is protected with a checklist.
+            </p>
+
+            <ul class="list-check">
+              <li><i class="fas fa-circle-check"></i> Defined steps with clear ownership and deadlines</li>
+              <li><i class="fas fa-circle-check"></i> Template library for scripts, posts, shorts, and thumbnails</li>
+              <li><i class="fas fa-circle-check"></i> QA checklist for branding, clarity, and consistency</li>
+              <li><i class="fas fa-circle-check"></i> Publishing calendar and backlog rules to stay ahead</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Case Content -->
+  <section class="page-section" id="case" style="background: var(--bg-primary);">
+    <div class="container">
+      <div class="row mb-4">
+        <div class="col-lg-10 mx-auto text-center">
+          <h2 class="display-3 section-title animate-on-scroll">Case Breakdown</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.08s;">
+            A structured overview of how the weekly publishing system was designed to keep output consistent and premium.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="content-card animate-on-scroll">
+            <h3 class="mb-3" style="font-size: 1.55rem;">Challenge</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1.2rem;">
+              Most teams start strong but publishing becomes inconsistent because there is no workflow, no templates,
+              and no quality control. The goal was to create a weekly system that runs smoothly with predictable output.
+            </p>
+
+            <hr class="divider-soft my-4">
+
+            <h3 class="mb-3" style="font-size: 1.55rem;">Solution</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+              We built a simple pipeline with defined stages, reusable templates, and a QA checklist.
+              The system makes content easier to produce, faster to approve, and consistent across every channel.
+            </p>
+
+            <ul class="list-check mt-3">
+              <li><i class="fas fa-circle-check"></i> Backlog and weekly planning board to stay ahead</li>
+              <li><i class="fas fa-circle-check"></i> Script frameworks and post templates for faster writing</li>
+              <li><i class="fas fa-circle-check"></i> Editing checklist to keep branding and pacing consistent</li>
+              <li><i class="fas fa-circle-check"></i> Publish checklist for titles, thumbnails, SEO, and scheduling</li>
+            </ul>
+
+            <hr class="divider-soft my-4">
+
+            <h3 class="mb-3" style="font-size: 1.55rem;">What We Delivered</h3>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
+                  <div class="fw-bold mb-1">Weekly Workflow</div>
+                  <div style="color: var(--text-secondary);">Stages, handoffs, and deadlines for reliable publishing.</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
+                  <div class="fw-bold mb-1">Template Library</div>
+                  <div style="color: var(--text-secondary);">Scripts, captions, hooks, thumbnails, and post formats.</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
+                  <div class="fw-bold mb-1">QA Checklist</div>
+                  <div style="color: var(--text-secondary);">Brand, clarity, pacing, audio, visuals, and final export rules.</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
+                  <div class="fw-bold mb-1">Publishing Calendar</div>
+                  <div style="color: var(--text-secondary);">A schedule system that tracks drafts, approvals, and publish dates.</div>
+                </div>
+              </div>
+            </div>
+
+            <hr class="divider-soft my-4">
+
+            <h3 class="mb-3" style="font-size: 1.55rem;">Outcome Focus</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 0;">
+              The system helps teams publish weekly without chaos, keeps quality consistent, and makes growth easier
+              because output is reliable. It also reduces rework with clear rules and checklists.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="content-card animate-on-scroll" style="position: sticky; top: calc(var(--marquee-height) + var(--navbar-height) + 18px);">
+            <h3 class="mb-3" style="font-size: 1.35rem;">Project Summary</h3>
+
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="pill primary"><i class="fas fa-calendar-week"></i> Weekly</span>
+              <span class="pill"><i class="fas fa-sitemap"></i> Pipeline</span>
+              <span class="pill"><i class="fas fa-list-check"></i> QA</span>
+            </div>
+
+            <div class="mb-3">
+              <div class="fw-bold mb-1">Category</div>
+              <div style="color: var(--text-secondary);">Content, Workflow, Publishing System</div>
+            </div>
+
+            <div class="mb-3">
+              <div class="fw-bold mb-1">Core Features</div>
+              <div style="color: var(--text-secondary);">
+                Weekly pipeline, templates, QA checklist, publishing calendar, handoff rules.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="fw-bold mb-1">Best For</div>
+              <div style="color: var(--text-secondary);">
+                YouTube channels, agencies, brand social teams, weekly content operations.
+              </div>
+            </div>
+
+            <hr class="divider-soft my-4">
+
+            <div class="d-grid gap-2">
+              <a class="btn btn-primary justify-content-center" href="contact.html">
+                <i class="fas fa-paper-plane"></i> Build a Weekly System
+              </a>
+              <a class="btn btn-secondary justify-content-center" href="portfolio.html">
+                <i class="fas fa-grid-2"></i> Back to All Projects
+              </a>
+            </div>
+
+            <div class="mt-3" style="color: var(--text-tertiary); font-size: 0.95rem;">
+              Want a weekly system your team can follow without training? We can build it around your workflow.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prev/Next -->
+      <div class="next-prev">
+        <a class="nav-card animate-on-scroll" href="project-09-high-converting-landing-page.html" aria-label="Previous project: High Converting Landing Page">
+          <div class="small-label"><i class="fas fa-arrow-left"></i> Previous Project</div>
+          <p class="title">High Converting Landing Page</p>
+          <div class="desc">Conversion-focused layout with clear messaging, trust, and strong call-to-action structure.</div>
         </a>
 
-        <!-- Hero Section -->
-        <div class="hero-section">
-            <span class="project-category">Marketing</span>
-            <h1>Content System for Weekly Publishing</h1>
-            <p>An integrated content management and publishing system supporting 52 weeks of branded content across 5 channels.</p>
-        </div>
-
-        <!-- Project Overview -->
-        <div class="project-section">
-            <h2>Project Overview</h2>
-            <p>This brand needed a sustainable content strategy and system for consistent weekly publishing. We built a comprehensive framework including content calendar, design templates, publishing workflow, and performance tracking tools that enabled efficient production and distribution.</p>
-        </div>
-
-        <!-- Client Information -->
-        <div class="detail-box">
-            <div class="detail-title">Client</div>
-            <div class="detail-text">Marketing-First B2B Technology Company</div>
-        </div>
-
-        <!-- Services Provided -->
-        <div class="project-section">
-            <h2>Services Provided</h2>
-            <ul style="color: var(--text-light);">
-                <li>Content Strategy & Calendar</li>
-                <li>Design System & Templates</li>
-                <li>CMS Setup & Customization</li>
-                <li>Workflow Documentation</li>
-                <li>Analytics & Performance Tracking</li>
-                <li>Team Training & Support</li>
-            </ul>
-        </div>
-
-        <!-- Project Details -->
-        <div class="detail-box">
-            <div class="detail-title">Challenges Addressed</div>
-            <div class="detail-text">The client struggled with inconsistent posting due to manual processes. We created a content calendar mapped to business goals, built Figma templates for rapid design, integrated with HubSpot for automated publishing, and established KPI tracking to demonstrate impact.</div>
-        </div>
-
-        <!-- Outcome -->
-        <div class="project-section">
-            <h2>Project Outcome</h2>
-            <p>The system successfully enabled sustainable, high-quality content production:</p>
-            <div class="detail-box">
-                <ul style="color: var(--text-light); margin-bottom: 0;">
-                    <li>100% content publishing consistency (52/52 weeks)</li>
-                    <li>65% reduction in content production time</li>
-                    <li>4.3x increase in total engagement across channels</li>
-                    <li>890K new followers added across all platforms</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Tech Stack -->
-        <div class="detail-box">
-            <div class="detail-title">Tech Stack & Tools</div>
-            <div class="detail-text">Figma, HubSpot, Zapier, Airtable, Google Analytics, Adobe Creative Suite, Buffer</div>
-        </div>
-
-        <!-- CTA Section -->
-        <div class="cta-section">
-            <h2>Ready to Start Your Project?</h2>
-            <p>Let's discuss how we can help you create impactful digital solutions.</p>
-            <a href="contact.html" class="cta-button">Get In Touch</a>
-        </div>
+        <a class="nav-card animate-on-scroll" href="project-11-short-form-ads-package.html" aria-label="Next project: Short Form Ads Package" style="animation-delay: 0.05s;">
+          <div class="small-label"><i class="fas fa-arrow-right"></i> Next Project</div>
+          <p class="title">Short Form Ads Package</p>
+          <div class="desc">High-retention short-form ad edits with reusable templates and fast delivery workflow.</div>
+        </a>
+      </div>
     </div>
+  </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <p>&copy; <span id="year"></span> Studio 2. All rights reserved.</p>
-    </footer>
+  <!-- CTA -->
+  <section class="cta" id="contact">
+    <div class="container">
+      <div class="cta-content animate-on-scroll">
+        <h2 class="cta-title">Want a Weekly Publishing System?</h2>
+        <p class="cta-subtitle">
+          Tell us your platforms and goals and we will build a workflow that produces weekly content without chaos.
+          Templates, checklists, and a clean pipeline for consistent output.
+        </p>
 
-    <script>
-        // Theme Toggle
-        const themeToggle = document.getElementById('themeToggle');
-        const html = document.documentElement;
+        <div class="cta-buttons">
+          <a href="contact.html" class="btn btn-light px-5 py-3">
+            <i class="fas fa-calendar-check me-2"></i> Schedule a Consultation
+          </a>
+          <a href="https://wa.me/447449728800" target="_blank" rel="noopener" class="btn btn-outline-light px-5 py-3">
+            <i class="fab fa-whatsapp me-2"></i> WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        // Load theme from localStorage
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        html.classList.toggle('dark-mode', savedTheme === 'dark');
-        updateThemeIcon();
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-5 mb-lg-0 animate-on-scroll">
+          <div class="footer-logo">
+            <img src="logo.png" alt="Nas Digital Logo" class="brand-logo-img" />
+          </div>
+          <p class="footer-description">
+            We partner with forward-thinking businesses to build premium digital
+            experiences, structured workflows, and scalable solutions that deliver
+            measurable results and lasting impact.
+          </p>
 
-        themeToggle.addEventListener('click', () => {
-            html.classList.toggle('dark-mode');
-            const theme = html.classList.contains('dark-mode') ? 'dark' : 'light';
-            localStorage.setItem('theme', theme);
-            updateThemeIcon();
-        });
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@Nasdigitalgrowth" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
 
-        function updateThemeIcon() {
-            const icon = themeToggle.querySelector('i');
-            if (html.classList.contains('dark-mode')) {
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-            } else {
-                icon.classList.remove('fa-sun');
-                icon.classList.add('fa-moon');
-            }
+        <div class="col-lg-2 col-md-4 mb-5 mb-md-0 animate-on-scroll" style="animation-delay: 0.1s;">
+          <h5 class="footer-heading">Company</h5>
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="services.html" class="footer-link">Services</a>
+          <a href="portfolio.html" class="footer-link">Portfolio</a>
+          <a href="process.html" class="footer-link">Our Process</a>
+          <a href="about.html" class="footer-link">About Us</a>
+          <a href="testimonials.html" class="footer-link">Testimonials</a>
+        </div>
+
+        <div class="col-lg-3 col-md-4 mb-5 mb-md-0 animate-on-scroll" style="animation-delay: 0.2s;">
+          <h5 class="footer-heading">Services</h5>
+          <a href="services.html#video-editing" class="footer-link">Video Editing & Production</a>
+          <a href="services.html#photo-editing" class="footer-link">Photo Editing & Retouching</a>
+          <a href="services.html#web-design" class="footer-link">Web Design & Development</a>
+          <a href="services.html#digital-marketing" class="footer-link">Digital Marketing</a>
+          <a href="services.html#mobile-apps" class="footer-link">Mobile App Development</a>
+        </div>
+
+        <div class="col-lg-3 col-md-4 animate-on-scroll" style="animation-delay: 0.3s;">
+          <h5 class="footer-heading">Contact Information</h5>
+          <div class="mb-4">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-envelope mt-1 me-3" style="color: var(--primary-600);"></i>
+              <div>
+                <div class="fw-bold small">Email</div>
+                <a href="mailto:support@nasdigital.uk" class="footer-link">support@nasdigital.uk</a>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-phone mt-1 me-3" style="color: var(--primary-600);"></i>
+              <div>
+                <div class="fw-bold small">Phone</div>
+                <a href="tel:+447449728800" class="footer-link">+44 7449 728800</a>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start">
+              <i class="fas fa-clock mt-1 me-3" style="color: var(--primary-600);"></i>
+              <div>
+                <div class="fw-bold small">Business Hours</div>
+                <div class="text-tertiary small">Monday - Saturday: 9:00 AM - 8:00 PM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom animate-on-scroll" style="animation-delay: 0.4s;">
+        <p>© <span id="currentYear"></span> Nas Digital by Creative Studio. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="cookies.html">Cookie Policy</a>
+          <a href="sla.html">Service Level Agreement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Theme Toggle
+    const themeToggleMobile = document.getElementById('themeToggleMobile');
+    const themeToggleDesktop = document.getElementById('themeToggleDesktop');
+    const html = document.documentElement;
+
+    const setToggleIcon = (theme) => {
+      const icon = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+      const iconMobile = themeToggleMobile ? themeToggleMobile.querySelector('i') : null;
+      const iconDesktop = themeToggleDesktop ? themeToggleDesktop.querySelector('i') : null;
+      if (iconMobile) iconMobile.className = icon;
+      if (iconDesktop) iconDesktop.className = icon;
+    };
+
+    const applyTheme = (theme) => {
+      html.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      setToggleIcon(theme);
+    };
+
+    applyTheme(localStorage.getItem('theme') || 'light');
+
+    const handleThemeToggle = () => {
+      const currentTheme = html.getAttribute('data-theme') || 'light';
+      applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+    };
+
+    if (themeToggleMobile) themeToggleMobile.addEventListener('click', handleThemeToggle);
+    if (themeToggleDesktop) themeToggleDesktop.addEventListener('click', handleThemeToggle);
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      if (!navbar) return;
+      if (window.scrollY > 50) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+
+    // Scroll animations
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, observerOptions);
+
+    const animateEls = document.querySelectorAll('.animate-on-scroll');
+    animateEls.forEach(el => observer.observe(el));
+
+    window.addEventListener('load', () => {
+      animateEls.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight - 20) el.classList.add('visible');
+      });
+    });
+
+    // Current year
+    const yearEl = document.getElementById('currentYear');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    // Back to top button
+    document.addEventListener('DOMContentLoaded', () => {
+      const backTopBtn = document.getElementById('backTop');
+      if (!backTopBtn) return;
+
+      const updateBackTopVisibility = () => {
+        if (window.scrollY > 300) backTopBtn.classList.add('show');
+        else backTopBtn.classList.remove('show');
+      };
+
+      updateBackTopVisibility();
+
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            updateBackTopVisibility();
+            ticking = false;
+          });
+          ticking = true;
         }
+      });
 
-        // Update year
-        document.getElementById('year').textContent = new Date().getFullYear();
-    </script>
+      backTopBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
 </body>
 </html>
