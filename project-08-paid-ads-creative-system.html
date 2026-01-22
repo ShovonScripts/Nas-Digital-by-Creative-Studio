@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -5,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <title>Paid Ads Creative System | Portfolio | Nas Digital by Creative Studio</title>
-  <meta name="description" content="Paid Ads Creative System case highlight by Nas Digital: a repeatable creative framework built for fast testing, brand consistency, and higher conversions." />
+  <meta name="description" content="Paid Ads Creative System case highlight by Nas Digital: a scalable creative kit for performance marketing with fast iterations, consistent brand visuals, and conversion-first formats." />
   <meta name="theme-color" content="#0b1220" />
 
   <link rel="icon" type="image/png" href="fav.png" />
@@ -20,489 +21,794 @@
     /* =========================================================
       Nas Digital by Creative Studio
       Project Detail Page: Paid Ads Creative System
-
-      Required images:
-        fav.png, logo.png
-        portfolio-8.jpg (recommended)
+      Same system as project-01 (exact structure + sections)
     ========================================================= */
 
     :root {
-      --primary-50:#eff6ff; --primary-100:#dbeafe; --primary-200:#bfdbfe; --primary-300:#93c5fd; --primary-400:#60a5fa;
-      --primary-500:#3b82f6; --primary-600:#2563eb; --primary-700:#1d4ed8; --primary-800:#1e40af; --primary-900:#1e3a8a; --primary-950:#172554;
+      --primary-50: #eff6ff;
+      --primary-100: #dbeafe;
+      --primary-200: #bfdbfe;
+      --primary-300: #93c5fd;
+      --primary-400: #60a5fa;
+      --primary-500: #3b82f6;
+      --primary-600: #2563eb;
+      --primary-700: #1d4ed8;
+      --primary-800: #1e40af;
+      --primary-900: #1e3a8a;
+      --primary-950: #172554;
 
-      --neutral-50:#f8fafc; --neutral-100:#f1f5f9; --neutral-200:#e2e8f0; --neutral-300:#cbd5e1; --neutral-400:#94a3b8;
-      --neutral-500:#64748b; --neutral-600:#475569; --neutral-700:#334155; --neutral-800:#1e293b; --neutral-900:#0f172a; --neutral-950:#020617;
+      --neutral-50: #f8fafc;
+      --neutral-100: #f1f5f9;
+      --neutral-200: #e2e8f0;
+      --neutral-300: #cbd5e1;
+      --neutral-400: #94a3b8;
+      --neutral-500: #64748b;
+      --neutral-600: #475569;
+      --neutral-700: #334155;
+      --neutral-800: #1e293b;
+      --neutral-900: #0f172a;
+      --neutral-950: #020617;
 
-      --success:#10b981; --warning:#f59e0b; --error:#ef4444;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
 
-      --bg-primary:var(--neutral-50);
-      --bg-secondary:var(--neutral-100);
-      --bg-surface:#ffffff;
-      --bg-card:#ffffff;
-      --bg-overlay:rgba(255,255,255,0.9);
+      --bg-primary: var(--neutral-50);
+      --bg-secondary: var(--neutral-100);
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-overlay: rgba(255, 255, 255, 0.9);
 
-      --text-primary:var(--neutral-900);
-      --text-secondary:var(--neutral-700);
-      --text-tertiary:var(--neutral-500);
-      --text-muted:var(--neutral-400);
+      --text-primary: var(--neutral-900);
+      --text-secondary: var(--neutral-700);
+      --text-tertiary: var(--neutral-500);
+      --text-muted: var(--neutral-400);
 
-      --border-color:var(--neutral-200);
-      --border-light:var(--neutral-100);
+      --border-color: var(--neutral-200);
+      --border-light: var(--neutral-100);
 
-      --shadow-sm:0 1px 2px 0 rgba(0,0,0,0.05);
-      --shadow-md:0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -1px rgba(0,0,0,0.04);
-      --shadow-lg:0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.02);
-      --shadow-xl:0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
-      --shadow-2xl:0 25px 50px -12px rgba(0,0,0,0.12);
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
 
-      --radius-sm:6px; --radius-md:10px; --radius-lg:16px; --radius-xl:24px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
 
-      --transition-fast:200ms cubic-bezier(0.4,0,0.2,1);
-      --transition-base:300ms cubic-bezier(0.4,0,0.2,1);
+      --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
 
-      --marquee-height:40px;
-      --navbar-height:92px;
-
-      --ring:rgba(37,99,235,0.45);
+      --marquee-height: 40px;
+      --navbar-height: 92px;
     }
 
-    [data-theme="dark"]{
-      --bg-primary:var(--neutral-950);
-      --bg-secondary:var(--neutral-900);
-      --bg-surface:rgba(255,255,255,0.03);
-      --bg-card:rgba(255,255,255,0.04);
-      --bg-overlay:rgba(2,6,23,0.72);
+    [data-theme="dark"] {
+      --bg-primary: var(--neutral-950);
+      --bg-secondary: var(--neutral-900);
+      --bg-surface: rgba(255,255,255,0.03);
+      --bg-card: rgba(255,255,255,0.04);
+      --bg-overlay: rgba(2, 6, 23, 0.72);
 
-      --text-primary:var(--neutral-50);
-      --text-secondary:rgba(226,232,240,0.86);
-      --text-tertiary:rgba(203,213,225,0.75);
-      --text-muted:rgba(148,163,184,0.65);
+      --text-primary: var(--neutral-50);
+      --text-secondary: rgba(226, 232, 240, 0.86);
+      --text-tertiary: rgba(203, 213, 225, 0.75);
+      --text-muted: rgba(148, 163, 184, 0.65);
 
-      --border-color:rgba(148,163,184,0.18);
-      --border-light:rgba(148,163,184,0.12);
+      --border-color: rgba(148, 163, 184, 0.18);
+      --border-light: rgba(148, 163, 184, 0.12);
 
-      --shadow-sm:0 1px 2px 0 rgba(0,0,0,0.35);
-      --shadow-md:0 6px 14px rgba(0,0,0,0.35);
-      --shadow-lg:0 12px 28px rgba(0,0,0,0.45);
-      --shadow-xl:0 18px 40px rgba(0,0,0,0.50);
-      --shadow-2xl:0 28px 70px rgba(0,0,0,0.55);
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 14px rgba(0,0,0,0.35);
+      --shadow-lg: 0 12px 28px rgba(0,0,0,0.45);
+      --shadow-xl: 0 18px 40px rgba(0,0,0,0.50);
+      --shadow-2xl: 0 28px 70px rgba(0,0,0,0.55);
     }
 
-    *{margin:0;padding:0;box-sizing:border-box;}
-    html{scroll-behavior:smooth;overflow-x:hidden;font-size:16px;}
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; font-size: 16px; }
 
-    body{
-      font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-      background-color:var(--bg-primary);
-      color:var(--text-primary);
-      line-height:1.6;
-      overflow-x:hidden;
-      font-weight:400;
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    h1,h2,h3,h4,h5,h6{
-      font-family:'Plus Jakarta Sans',sans-serif;
-      font-weight:900;
-      line-height:1.2;
-      letter-spacing:-0.02em;
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
     }
 
-    .display-2{font-size:3.75rem;line-height:1.1;font-weight:900;letter-spacing:-0.02em;}
-    .display-3{font-size:2.5rem;line-height:1.2;font-weight:900;letter-spacing:-0.01em;}
-    @media (max-width:768px){.display-2{font-size:2.6rem;}.display-3{font-size:2rem;}}
+    .display-1 { font-size: 5rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
+    .display-2 { font-size: 3.75rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+    .display-3 { font-size: 2.5rem; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; }
 
-    .text-gradient{
-      background:linear-gradient(135deg,var(--primary-600),var(--primary-400));
-      -webkit-background-clip:text;
-      background-clip:text;
-      color:transparent;
+    @media (max-width: 768px) {
+      .display-1 { font-size: 3.25rem; }
+      .display-2 { font-size: 2.6rem; }
+      .display-3 { font-size: 2rem; }
     }
 
-    .section-title{position:relative;display:inline-block;margin-bottom:3rem;}
-    .section-title::after{
-      content:'';
-      position:absolute;
-      bottom:-12px;left:0;
-      width:60px;height:4px;
-      background:linear-gradient(90deg,var(--primary-600),var(--primary-400));
-      border-radius:2px;
+    .text-gradient {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    .section-subtitle{
-      font-size:1.25rem;
-      color:var(--text-secondary);
-      max-width:900px;
-      margin:0 auto 3.5rem;
-      line-height:1.7;
+    .section-title {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 3rem;
     }
 
-    ::-webkit-scrollbar{width:10px;}
-    ::-webkit-scrollbar-track{background:var(--bg-secondary);}
-    ::-webkit-scrollbar-thumb{background:var(--primary-600);border-radius:5px;}
-    ::-webkit-scrollbar-thumb:hover{background:var(--primary-700);}
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-600), var(--primary-400));
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 900px;
+      margin: 0 auto 3.5rem;
+      line-height: 1.7;
+    }
+
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+    ::-webkit-scrollbar-thumb { background: var(--primary-600); border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--primary-700); }
 
     /* Top Marquee */
-    .top-marquee{
-      position:fixed;top:0;left:0;width:100%;
-      height:var(--marquee-height);
-      z-index:1200;
-      background:linear-gradient(135deg,var(--primary-700),var(--primary-500));
-      border-bottom:1px solid rgba(255,255,255,0.15);
-      display:flex;align-items:center;overflow:hidden;
+    .top-marquee {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--marquee-height);
+      z-index: 1200;
+      background: linear-gradient(135deg, var(--primary-700), var(--primary-500));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
     }
-    .top-marquee a{
-      color:#fff;text-decoration:none;font-weight:900;letter-spacing:0.01em;
-      white-space:nowrap;display:inline-flex;align-items:center;width:100%;
+
+    .top-marquee a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      width: 100%;
     }
-    .marquee-track{
-      display:inline-flex;align-items:center;gap:30px;
-      padding-left:100%;
-      animation:marqueeMove 38s linear infinite;
-      will-change:transform;
+
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 30px;
+      padding-left: 100%;
+      animation: marqueeMove 38s linear infinite;
+      will-change: transform;
     }
-    .marquee-item{display:inline-flex;align-items:center;gap:12px;padding:0 10px;font-size:0.95rem;opacity:0.98;}
-    .marquee-dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,0.75);}
-    @keyframes marqueeMove{0%{transform:translateX(0);}100%{transform:translateX(-100%);}}
-    .top-marquee:hover .marquee-track{animation-play-state:paused;}
-    @media (prefers-reduced-motion:reduce){.marquee-track{animation:none;padding-left:0;}}
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 10px;
+      font-size: 0.95rem;
+      opacity: 0.98;
+    }
+
+    .marquee-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    @keyframes marqueeMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .top-marquee:hover .marquee-track { animation-play-state: paused; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; padding-left: 0; }
+    }
 
     /* Navbar */
-    .navbar{
-      background-color:var(--bg-overlay);
-      backdrop-filter:blur(18px);
-      border-bottom:1px solid var(--border-color);
-      padding:1.25rem 0;
-      transition:var(--transition-base);
-      position:fixed;
-      top:var(--marquee-height);
-      width:100%;
-      z-index:1100;
+    .navbar {
+      background-color: var(--bg-overlay);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1.25rem 0;
+      transition: var(--transition-base);
+      position: fixed;
+      top: var(--marquee-height);
+      width: 100%;
+      z-index: 1100;
     }
-    .navbar.scrolled{padding:0.75rem 0;box-shadow:var(--shadow-lg);}
-    .navbar-brand{display:flex;align-items:center;gap:0.75rem;text-decoration:none;}
-    .brand-logo-img{width:150px;height:auto;max-height:44px;object-fit:contain;background:transparent;display:block;}
 
-    .nav-link{
-      font-weight:700;
-      color:var(--text-secondary)!important;
-      padding:0.5rem 1rem!important;
-      border-radius:var(--radius-md);
-      transition:var(--transition-fast);
+    .navbar.scrolled {
+      padding: 0.75rem 0;
+      box-shadow: var(--shadow-lg);
     }
-    .nav-link:hover,.nav-link.active{color:var(--primary-600)!important;background-color:rgba(37,99,235,0.08);}
 
-    .nav-highlight{
-      background:linear-gradient(135deg,var(--primary-600),var(--primary-400));
-      color:white!important;
-      padding:0.5rem 1.5rem!important;
-      border-radius:var(--radius-md);
-      font-weight:900;
-      transition:var(--transition-base);
-      box-shadow:0 10px 22px rgba(37,99,235,0.22);
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
     }
-    .nav-highlight:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(37,99,235,0.28);color:white!important;}
 
-    .mobile-controls{display:flex;align-items:center;}
-    .theme-toggle{
-      width:44px;height:44px;border-radius:var(--radius-md);
-      background:var(--bg-surface);
-      border:1px solid var(--border-color);
-      display:flex;align-items:center;justify-content:center;
-      color:var(--text-secondary);
-      transition:var(--transition-fast);
-      cursor:pointer;flex-shrink:0;
+    .brand-logo-img {
+      width: 150px;
+      height: auto;
+      max-height: 44px;
+      object-fit: contain;
+      border-radius: 0;
+      box-shadow: none;
+      border: 0;
+      background: transparent;
+      display: block;
     }
-    .theme-toggle:hover{background-color:rgba(37,99,235,0.08);color:var(--primary-600);}
-    .theme-toggle:focus-visible{outline:none;box-shadow:0 0 0 0.25rem var(--ring);}
-    .theme-toggle-mobile{margin-right:8px;}
 
-    .navbar-toggler{
-      border:none;background:transparent;color:var(--text-secondary);
-      font-size:1.25rem;padding:8px 12px;border-radius:var(--radius-md);
-      transition:var(--transition-fast);
+    @media (max-width: 768px) {
+      .brand-logo-img { width: 130px; max-height: 40px; }
     }
-    .navbar-toggler:hover{background-color:rgba(37,99,235,0.08);color:var(--primary-600);}
-    .navbar-toggler:focus-visible{outline:none;box-shadow:0 0 0 0.25rem var(--ring);}
 
-    @media (max-width:768px){
-      :root{--navbar-height:78px;}
-      .brand-logo-img{width:130px;max-height:40px;}
-      .navbar-collapse{
-        background:var(--bg-surface);
-        border-radius:var(--radius-lg);
-        padding:1rem;
-        margin-top:1rem;
-        box-shadow:var(--shadow-xl);
-        border:1px solid var(--border-color);
+    .nav-link {
+      font-weight: 600;
+      color: var(--text-secondary) !important;
+      padding: 0.5rem 1rem !important;
+      border-radius: var(--radius-md);
+      transition: var(--transition-fast);
+      position: relative;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary-600) !important;
+      background-color: rgba(37, 99, 235, 0.08);
+    }
+
+    .nav-highlight {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: white !important;
+      padding: 0.5rem 1.5rem !important;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      transition: var(--transition-base);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22);
+    }
+
+    .nav-highlight:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(37, 99, 235, 0.28);
+      color: white !important;
+    }
+
+    .theme-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: var(--transition-fast);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:hover {
+      background-color: rgba(37, 99, 235, 0.08);
+      color: var(--primary-600);
+    }
+
+    .theme-toggle:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.18); }
+
+    .theme-toggle-mobile { margin-right: 8px; }
+    .mobile-controls { display: flex; align-items: center; }
+
+    .navbar-toggler {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 1.25rem;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      transition: var(--transition-fast);
+    }
+
+    .navbar-toggler:hover {
+      background-color: rgba(37, 99, 235, 0.08);
+      color: var(--primary-600);
+    }
+
+    @media (max-width: 768px) {
+      :root { --navbar-height: 78px; }
+      .navbar-collapse {
+        background: var(--bg-surface);
+        border-radius: var(--radius-lg);
+        padding: 1rem;
+        margin-top: 1rem;
+        box-shadow: var(--shadow-xl);
       }
+      .mobile-controls { gap: 4px; }
+      .theme-toggle { width: 40px; height: 40px; }
+      .navbar-toggler { padding: 6px 10px; }
     }
 
     /* Buttons */
-    @keyframes btn-shine{0%{opacity:1;}100%{opacity:0;}}
-    .btn{
-      padding:0.875rem 2rem;
-      border-radius:var(--radius-md);
-      font-weight:900;
-      font-size:1rem;
-      transition:var(--transition-base);
-      border:none;
-      cursor:pointer;
-      display:inline-flex;
-      align-items:center;
-      gap:0.5rem;
-      text-decoration:none;
-      position:relative;
-      overflow:hidden;
-      isolation:isolate;
+    .btn {
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 1rem;
+      transition: var(--transition-base);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
     }
-    .btn-primary{
-      background:linear-gradient(135deg,var(--primary-600),var(--primary-400));
-      color:white;
-      box-shadow:0 14px 30px rgba(37,99,235,0.30);
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: white;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.22);
     }
-    .btn-primary::after{
+
+    .btn-primary::after {
       content:"";
-      position:absolute;inset:0;
-      background:radial-gradient(240px 120px at center, rgba(255,255,255,0.3), transparent 70%);
-      opacity:0;
-      animation:btn-shine 0.6s ease-out;
+      position:absolute;
+      inset: -2px;
+      background: radial-gradient(240px 120px at 30% 20%, rgba(255,255,255,0.35), transparent 60%);
+      opacity: 0.85;
+      z-index: -1;
+      transform: translateX(-20%);
+      transition: var(--transition-base);
     }
-    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 46px rgba(37,99,235,0.40);color:white;}
-    .btn-primary:focus-visible{outline:none;box-shadow:0 0 0 0.25rem var(--ring),0 22px 46px rgba(37,99,235,0.40);}
 
-    .btn-secondary{
-      background:var(--bg-surface);
-      color:var(--text-primary);
-      border:1px solid var(--border-color);
-      box-shadow:var(--shadow-sm);
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 46px rgba(37, 99, 235, 0.28);
+      color: white;
     }
-    .btn-secondary:hover{background:var(--bg-secondary);transform:translateY(-2px);box-shadow:var(--shadow-md);color:var(--text-primary);}
-    .btn-secondary:focus-visible{outline:none;box-shadow:0 0 0 0.25rem var(--ring);}
 
-    /* Animations */
-    .animate-on-scroll{opacity:0;transform:translateY(26px);transition:opacity 0.85s var(--transition-base), transform 0.85s var(--transition-base);}
-    .animate-on-scroll.visible{opacity:1;transform:translateY(0);}
-    @media (prefers-reduced-motion:reduce){.animate-on-scroll{transition:none;opacity:1;transform:translateY(0);}}
+    .btn-primary:hover::after { transform: translateX(0%); opacity: 1; }
 
-    /* Spacing */
-    .page-hero,.page-section{padding:6rem 0;}
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
 
-    /* Hero */
-    .page-hero{
-      min-height:68vh;
-      display:flex;
-      align-items:center;
-      position:relative;
-      overflow:hidden;
-      padding-top:calc(var(--marquee-height) + var(--navbar-height) + 28px);
+    .btn-secondary:hover {
+      background: var(--bg-secondary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      color: var(--text-primary);
+    }
+
+    /* Scroll Animations */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s var(--transition-base), transform 0.85s var(--transition-base);
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-on-scroll { transition: none; opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero + Cards */
+    .page-hero {
+      min-height: 68vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: calc(var(--marquee-height) + var(--navbar-height) + 28px);
       background:
-        radial-gradient(1100px 560px at 18% 10%, rgba(37,99,235,0.12), transparent 55%),
-        radial-gradient(900px 460px at 86% 25%, rgba(96,165,250,0.10), transparent 60%),
+        radial-gradient(1200px 600px at 15% 10%, rgba(37,99,235,0.12), transparent 55%),
+        radial-gradient(900px 450px at 85% 25%, rgba(96,165,250,0.10), transparent 60%),
         linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-      border-bottom:1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
     }
-    .page-hero::before{
+
+    .page-hero::after {
       content:"";
-      position:absolute;inset:0;
-      opacity:0.04;
-      background-image:
-        radial-gradient(circle at 25% 75%, var(--primary-500) 0%, transparent 50%),
-        radial-gradient(circle at 75% 25%, var(--primary-500) 0%, transparent 50%),
-        radial-gradient(circle at 45% 45%, var(--primary-500) 0%, transparent 50%);
-      pointer-events:none;
-    }
-    .page-hero::after{
-      content:"";
-      position:absolute;left:50%;bottom:-1px;
-      width:min(1200px,92vw);height:1px;
-      background:linear-gradient(90deg, transparent, var(--primary-500), transparent);
-      opacity:0.5;
-      transform:translateX(-50%);
-      pointer-events:none;
+      position:absolute;
+      left: 50%;
+      bottom: -1px;
+      transform: translateX(-50%);
+      width: min(1200px, 92vw);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(37,99,235,0.22), transparent);
+      opacity: 0.9;
     }
 
-    .hero-breadcrumb{
-      display:inline-flex;align-items:center;gap:0.5rem;
-      font-weight:900;
-      padding:0.5rem 1rem;
-      border-radius:999px;
-      border:1px solid rgba(37,99,235,0.22);
-      background:rgba(37,99,235,0.10);
-      color:var(--primary-700);
-      text-decoration:none;
-    }
-    .hero-breadcrumb:hover{color:var(--primary-800);background:rgba(37,99,235,0.14);}
-
-    .hero-media-card{
-      background:var(--bg-card);
-      border:1px solid var(--border-color);
-      border-radius:var(--radius-xl);
-      overflow:hidden;
-      box-shadow:var(--shadow-2xl);
-    }
-    [data-theme="dark"] .hero-media-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.10);}
-    .hero-media-img{
-      width:100%;
-      height:360px;
-      object-fit:cover;
-      display:block;
-      background:linear-gradient(135deg,var(--primary-600),var(--primary-800));
-    }
-    @media (max-width:768px){.hero-media-img{height:240px;}}
-    .hero-media-body{padding:1.25rem;}
-
-    .pill{
-      display:inline-flex;align-items:center;gap:0.5rem;
-      font-size:0.9rem;font-weight:900;
-      padding:0.55rem 0.95rem;
-      border-radius:999px;
-      border:1px solid var(--border-color);
-      background:var(--bg-surface);
-      color:var(--text-secondary);
-      box-shadow:var(--shadow-sm);
-      white-space:nowrap;
-    }
-    [data-theme="dark"] .pill{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.10);}
-    .pill.primary{
-      background:linear-gradient(135deg, rgba(37,99,235,0.14), rgba(96,165,250,0.12));
-      border-color:rgba(37,99,235,0.20);
-      color:var(--text-primary);
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(37, 99, 235, 0.10);
+      color: var(--primary-600);
+      padding: 0.52rem 1rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.875rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(37, 99, 235, 0.20);
     }
 
-    .content-card{
-      background:var(--bg-card);
-      border:1px solid var(--border-color);
-      border-radius:var(--radius-xl);
-      padding:1.75rem;
-      box-shadow:var(--shadow-xl);
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
     }
-    [data-theme="dark"] .content-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.10);}
-    .divider-soft{border-color:var(--border-color);opacity:0.55;}
 
-    .kpi-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem;margin-top:1rem;}
-    .kpi{
-      grid-column:span 3;
-      border-radius:var(--radius-xl);
-      border:1px solid var(--border-color);
-      background:var(--bg-surface);
-      box-shadow:var(--shadow-sm);
-      padding:1rem;
-      height:100%;
+    .pill.primary {
+      background: rgba(37, 99, 235, 0.1);
+      border-color: rgba(37, 99, 235, 0.2);
+      color: var(--primary-700);
     }
-    [data-theme="dark"] .kpi{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.10);}
-    .kpi .num{font-weight:900;font-size:1.35rem;line-height:1.15;color:var(--text-primary);}
-    .kpi .label{color:var(--text-tertiary);font-weight:900;font-size:0.9rem;margin-top:0.25rem;}
-    @media (max-width:1200px){.kpi{grid-column:span 6;}}
-    @media (max-width:768px){.kpi{grid-column:span 12;}}
 
-    .list-check{list-style:none;padding-left:0;margin:0;}
-    .list-check li{display:flex;gap:0.75rem;align-items:flex-start;padding:0.6rem 0;color:var(--text-secondary);}
-    .list-check i{margin-top:0.2rem;color:var(--success);}
+    .hero-media-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: var(--shadow-2xl);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
 
-    .next-prev{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem;margin-top:1.25rem;}
-    .nav-card{
-      grid-column:span 6;
-      border-radius:var(--radius-xl);
-      border:1px solid var(--border-color);
-      background:var(--bg-card);
-      box-shadow:var(--shadow-lg);
-      padding:1.25rem;
-      text-decoration:none;
-      color:inherit;
-      transition:var(--transition-base);
-      overflow:hidden;
-      height:100%;
+    [data-theme="light"] .hero-media-card {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(15,23,42,0.08);
     }
-    [data-theme="dark"] .nav-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.10);}
-    .nav-card:hover{transform:translateY(-4px);border-color:rgba(37,99,235,0.35);box-shadow:var(--shadow-2xl);}
-    .nav-card .small-label{color:var(--text-tertiary);font-weight:900;font-size:0.9rem;margin-bottom:0.4rem;display:flex;align-items:center;gap:0.5rem;}
-    .nav-card .title{font-weight:900;margin:0;font-size:1.1rem;color:var(--text-primary);}
-    .nav-card .desc{margin-top:0.35rem;color:var(--text-secondary);font-size:0.95rem;}
-    @media (max-width:992px){.nav-card{grid-column:span 12;}}
 
-    /* CTA */
-    .cta{
-      padding:6rem 0;
-      background:linear-gradient(135deg, var(--primary-600), var(--primary-800));
-      color:white;
-      position:relative;
-      overflow:hidden;
+    .hero-media-img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
     }
-    .cta::before{
-      content:'';
-      position:absolute;top:0;left:0;width:100%;height:100%;
-      background-image:url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
-      opacity:0.12;
-    }
-    .cta-content{position:relative;z-index:1;text-align:center;max-width:860px;margin:0 auto;}
-    .cta-title{font-size:3rem;margin-bottom:1.25rem;color:#fff;}
-    .cta-subtitle{font-size:1.2rem;color:rgba(255,255,255,0.86);margin-bottom:2.75rem;line-height:1.7;}
-    .cta-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
-    .btn-light{background:white;color:var(--primary-700);font-weight:900;}
-    .btn-light:hover{background:var(--neutral-100);color:var(--primary-800);transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,255,255,0.2);}
-    .btn-outline-light{background:transparent;color:white;border:1px solid rgba(255,255,255,0.3);}
-    .btn-outline-light:hover{background:rgba(255,255,255,0.1);border-color:white;transform:translateY(-2px);}
 
-    /* Footer */
-    footer{
-      background:var(--bg-surface);
-      padding-top:6rem;
-      padding-bottom:3rem;
-      border-top:1px solid var(--border-color);
+    @media (max-width: 768px) {
+      .hero-media-img { height: 240px; }
     }
-    .footer-description{color:var(--text-secondary);margin-bottom:2rem;line-height:1.7;}
-    .footer-heading{font-size:1.125rem;margin-bottom:1.5rem;color:var(--text-primary);font-weight:900;}
-    .footer-link{color:var(--text-secondary);margin-bottom:0.75rem;display:block;transition:var(--transition-fast);text-decoration:none;}
-    .footer-link:hover{color:var(--primary-600);transform:translateX(4px);}
-    .social-links{display:flex;gap:0.75rem;margin-top:1.5rem;}
-    .social-link{
-      width:40px;height:40px;border-radius:var(--radius-md);
-      background:var(--bg-secondary);
-      display:flex;align-items:center;justify-content:center;
-      color:var(--text-secondary);
-      transition:var(--transition-fast);
-      text-decoration:none;
-    }
-    .social-link:hover{background:linear-gradient(135deg,var(--primary-600),var(--primary-400));color:white;transform:translateY(-2px);}
-    .footer-bottom{
-      margin-top:4rem;
-      padding-top:2rem;
-      border-top:1px solid var(--border-color);
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      gap:1rem;
-      text-align:center;
-      color:var(--text-tertiary);
-      font-size:0.875rem;
-    }
-    .footer-legal{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;}
-    .footer-legal a{color:var(--text-tertiary);transition:var(--transition-fast);text-decoration:none;}
-    .footer-legal a:hover{color:var(--primary-600);}
 
-    /* Back-to-top */
-    .back-top{
-      position:fixed;right:18px;bottom:18px;
-      width:46px;height:46px;border-radius:14px;
-      background:linear-gradient(135deg,var(--primary-600),var(--primary-400));
-      color:#fff;display:flex;align-items:center;justify-content:center;
-      box-shadow:var(--shadow-xl);
-      border:0;cursor:pointer;
-      opacity:0;transform:translateY(10px);
-      transition:opacity 300ms cubic-bezier(0.4,0,0.2,1), transform 300ms cubic-bezier(0.4,0,0.2,1);
-      z-index:1500;
-      pointer-events:none;
+    .content-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition-base);
+      height: 100%;
     }
-    .back-top.show{opacity:1;transform:translateY(0);pointer-events:auto;}
-    .back-top:hover{background:linear-gradient(135deg,var(--primary-700),var(--primary-500));transform:translateY(-4px);}
 
-    a:focus-visible,button:focus-visible,input:focus-visible{
-      outline:none;
-      box-shadow:0 0 0 0.25rem var(--ring);
-      border-radius:10px;
+    .content-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-xl);
     }
+
+    .divider-soft {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, rgba(37,99,235,0.22), transparent);
+      opacity: 0.85;
+    }
+
+    .list-check { list-style: none; padding-left: 0; margin: 0; }
+
+    .list-check li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      padding: 0.6rem 0;
+      color: var(--text-secondary);
+    }
+
+    .list-check i { margin-top: 0.2rem; color: var(--success); }
+
+    /* What We Delivered */
+    .delivered-section {
+      padding: 6rem 0;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .delivered-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .delivered-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      text-align: center;
+      transition: var(--transition-base);
+      box-shadow: var(--shadow-md);
+    }
+
+    .delivered-item:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-2xl);
+      border-color: var(--primary-300);
+    }
+
+    .delivered-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-lg);
+      background: rgba(37, 99, 235, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      color: var(--primary-600);
+      font-size: 1.5rem;
+    }
+
+    .delivered-item h4 { font-size: 1.25rem; margin-bottom: 1rem; color: var(--text-primary); }
+    .delivered-item p { color: var(--text-secondary); line-height: 1.7; margin: 0; }
+
+    /* Services marquee */
+    .services-marquee {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      margin-top: 3rem;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+
+    .services-track {
+      display: flex;
+      gap: 2rem;
+      width: max-content;
+      animation: servicesScroll 30s linear infinite;
+    }
+
+    .services-marquee:hover .services-track { animation-play-state: paused; }
+
+    .service-item {
+      flex: 0 0 320px;
+      height: 420px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: #0b1220;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .service-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .service-img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+
+    .service-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(to top, rgba(8, 12, 28, 0.92) 0%, rgba(8, 12, 28, 0.6) 45%, rgba(8, 12, 28, 0.1) 75%);
+    }
+
+    .service-overlay h4 { font-size: 1rem; font-weight: 600; line-height: 1.3; margin-bottom: 0.35rem; color: #ffffff; }
+    .service-overlay p { font-size: 0.85rem; line-height: 1.45; color: rgba(255, 255, 255, 0.72); margin-bottom: 1rem; }
+
+    .service-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition-fast);
+    }
+
+    .service-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+      color: white;
+    }
+
+    @keyframes servicesScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 768px) {
+      .service-item { flex: 0 0 280px; height: 380px; }
+      .services-track { animation-duration: 45s; }
+      .delivered-grid { grid-template-columns: 1fr; }
+    }
+
+    /* CTA + Footer */
+    .cta {
+      padding: 6rem 0;
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+      opacity: 0.1;
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .cta-title { font-size: 3rem; margin-bottom: 1.5rem; color: white; }
+    .cta-subtitle { font-size: 1.25rem; color: rgba(255, 255, 255, 0.85); margin-bottom: 3rem; line-height: 1.7; }
+    .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn-light { background: white; color: var(--primary-700); font-weight: 600; }
+    .btn-light:hover { background: var(--neutral-100); color: var(--primary-800); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2); }
+
+    .btn-outline-light { background: transparent; color: white; border: 1px solid rgba(255, 255, 255, 0.3); }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.1); border-color: white; transform: translateY(-2px); }
+
+    footer {
+      background: var(--bg-surface);
+      padding-top: 6rem;
+      padding-bottom: 3rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-description { color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.7; }
+    .footer-heading { font-size: 1.125rem; margin-bottom: 1.5rem; color: var(--text-primary); font-weight: 700; }
+
+    .footer-link {
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+      display: block;
+      transition: var(--transition-fast);
+      text-decoration: none;
+    }
+
+    .footer-link:hover { color: var(--primary-600); transform: translateX(4px); }
+
+    .social-links { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: var(--transition-fast);
+      text-decoration: none;
+    }
+
+    .social-link:hover {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      text-align: center;
+      color: var(--text-tertiary);
+      font-size: 0.875rem;
+    }
+
+    .footer-legal { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .footer-legal a { color: var(--text-tertiary); transition: var(--transition-fast); text-decoration: none; }
+    .footer-legal a:hover { color: var(--primary-600); }
+
+    /* Back to top */
+    .back-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-xl);
+      border: 0;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1), transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1500;
+      pointer-events: none;
+    }
+
+    .back-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .back-top:hover { background: linear-gradient(135deg, var(--primary-700), var(--primary-500)); transform: translateY(-4px); }
+
+    [data-theme="dark"] .back-top {
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25), 0 10px 10px -5px rgba(0, 0, 0, 0.15);
+    }
+
+    .page-section { padding: 6rem 0; }
   </style>
 </head>
 
@@ -564,37 +870,36 @@
   <!-- Page Hero -->
   <section class="page-hero" id="top">
     <div class="container">
-
-      <div class="row align-items-center g-4">
+      <div class="row align-items-center">
         <div class="col-lg-7">
           <div class="animate-on-scroll">
-            <a class="hero-breadcrumb mb-3" href="portfolio.html" aria-label="Back to Portfolio">
+            <a class="hero-badge mb-4" href="portfolio.html" aria-label="Back to Portfolio">
               <i class="fas fa-arrow-left"></i>
               <span>Back to Portfolio</span>
             </a>
 
-            <h1 class="display-2 mb-3">
+            <h1 class="display-2 mb-4">
               Paid Ads <span class="text-gradient">Creative System</span>
             </h1>
 
             <p class="section-subtitle" style="margin-left: 0; margin-right: 0;">
-              A repeatable creative framework designed for fast testing, consistent branding, and stronger conversions across platforms.
-              Built to reduce guesswork and scale what wins.
+              A scalable creative kit for performance marketing: consistent visuals, fast iteration formats,
+              and conversion-first ad assets that work across Meta, Google, and TikTok.
             </p>
 
             <div class="d-flex flex-wrap gap-2 mb-4">
-              <span class="pill primary"><i class="fas fa-bullhorn"></i> Ads</span>
-              <span class="pill"><i class="fas fa-clapperboard"></i> Creative</span>
-              <span class="pill"><i class="fas fa-vial"></i> Testing</span>
-              <span class="pill"><i class="fas fa-chart-line"></i> Performance</span>
+              <span class="pill primary"><i class="fas fa-bullseye"></i> Performance</span>
+              <span class="pill"><i class="fas fa-wand-magic-sparkles"></i> Creative Kit</span>
+              <span class="pill"><i class="fas fa-layer-group"></i> Templates</span>
+              <span class="pill"><i class="fas fa-arrow-trend-up"></i> Iteration</span>
             </div>
 
-            <div class="d-flex flex-wrap gap-3">
+            <div class="d-flex flex-wrap gap-3 mb-5">
               <a href="#case" class="btn btn-primary">
                 <i class="fas fa-circle-info me-2"></i> View Case Breakdown
               </a>
               <a href="contact.html" class="btn btn-secondary">
-                <i class="fas fa-paper-plane me-2"></i> Build a Creative System
+                <i class="fas fa-paper-plane me-2"></i> Build My Ads System
               </a>
             </div>
           </div>
@@ -602,112 +907,30 @@
 
         <div class="col-lg-5">
           <div class="hero-media-card animate-on-scroll" style="animation-delay: 0.12s;">
-            <img src="portfolio-8.jpg" alt="Paid Ads Creative System preview" class="hero-media-img">
-            <div class="hero-media-body">
+            <img src="portfolio-8.jpg" alt="Paid ads creative system preview" class="hero-media-img">
+            <div class="p-4">
               <div class="d-flex align-items-center justify-content-between mb-2">
                 <div class="fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif;">Snapshot</div>
-                <span class="pill primary"><i class="fas fa-layer-group"></i> Modular creatives</span>
+                <span class="pill primary"><i class="fas fa-rocket"></i> Test Faster</span>
               </div>
               <p class="mb-0" style="color: var(--text-secondary);">
-                A structured set of ad templates, hooks, and visuals that speeds up production and supports rapid iteration.
+                A modular ad system with reusable templates, hook libraries, and sizing rules for rapid A B testing across platforms.
               </p>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- Hero Part 2 -->
-      <div class="row g-4 mt-4">
-        <div class="col-lg-7">
-          <div class="content-card animate-on-scroll" style="animation-delay: 0.08s;">
-            <div class="row g-3">
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold d-flex align-items-center gap-2" style="margin-bottom: 0.35rem;">
-                    <i class="fas fa-bullseye" style="color: var(--primary-600);"></i> Goal
-                  </div>
-                  <p class="mb-0" style="color: var(--text-secondary); line-height: 1.65;">
-                    Create a creative system that produces high-quality ads faster, improves consistency, and supports performance testing at scale.
-                  </p>
-                </div>
-              </div>
-
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold d-flex align-items-center gap-2" style="margin-bottom: 0.35rem;">
-                    <i class="fas fa-user-check" style="color: var(--primary-600);"></i> Audience
-                  </div>
-                  <p class="mb-0" style="color: var(--text-secondary); line-height: 1.65;">
-                    Performance marketers, ecommerce teams, and SaaS founders who need steady testing without creative bottlenecks.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <hr class="divider-soft my-4">
-
-            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-              <div class="fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem;">
-                System Highlights
-              </div>
-              <span class="pill primary"><i class="fas fa-sparkles"></i> Built for iteration</span>
-            </div>
-
-            <div class="kpi-grid" style="margin-top: 0.75rem;">
-              <div class="kpi">
-                <div class="num">Hooks</div>
-                <div class="label">Scroll-stopping openers</div>
-              </div>
-              <div class="kpi">
-                <div class="num">Templates</div>
-                <div class="label">Repeatable layouts</div>
-              </div>
-              <div class="kpi">
-                <div class="num">Variants</div>
-                <div class="label">Fast testing sets</div>
-              </div>
-              <div class="kpi">
-                <div class="num">Consistency</div>
-                <div class="label">Brand safe across ads</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-5">
-          <div class="content-card animate-on-scroll" style="animation-delay: 0.12s;">
-            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-              <div class="fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem;">
-                What Makes It Standard
-              </div>
-              <span class="pill"><i class="fas fa-shield-halved"></i> Process driven</span>
-            </div>
-
-            <p class="mb-3" style="color: var(--text-secondary);">
-              A structured approach that keeps creative production consistent while enabling rapid testing and improvement.
-            </p>
-
-            <ul class="list-check">
-              <li><i class="fas fa-circle-check"></i> Clear messaging layers: hook, proof, benefit, CTA</li>
-              <li><i class="fas fa-circle-check"></i> Template library for video, static, carousel, and UGC style</li>
-              <li><i class="fas fa-circle-check"></i> Variant rules to test one variable at a time</li>
-              <li><i class="fas fa-circle-check"></i> Fast handoff for editors and designers with brand rules included</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
-  <!-- Case Content -->
+  <!-- Case Breakdown -->
   <section class="page-section" id="case" style="background: var(--bg-primary);">
     <div class="container">
-      <div class="row mb-4">
+      <div class="row mb-5">
         <div class="col-lg-10 mx-auto text-center">
           <h2 class="display-3 section-title animate-on-scroll">Case Breakdown</h2>
           <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.08s;">
-            A structured overview of how the creative system was built to increase speed, consistency, and performance.
+            A structured overview of how we built a repeatable creative system designed for speed, consistency, and performance.
           </p>
         </div>
       </div>
@@ -717,62 +940,25 @@
           <div class="content-card animate-on-scroll">
             <h3 class="mb-3" style="font-size: 1.55rem;">Challenge</h3>
             <p style="color: var(--text-secondary); margin-bottom: 1.2rem;">
-              Paid ads fail when creative production is slow or inconsistent. Teams often recycle the same ideas,
-              test too many things at once, and lose brand consistency across formats.
+              Paid ads fail when creative production becomes slow and inconsistent. Teams struggle with random designs,
+              unclear messaging hierarchy, and formats that do not adapt to multiple placements. The goal was to build a system
+              that makes testing fast while keeping the brand premium and recognizable.
             </p>
 
             <hr class="divider-soft my-4">
 
             <h3 class="mb-3" style="font-size: 1.55rem;">Solution</h3>
             <p style="color: var(--text-secondary); margin-bottom: 1rem;">
-              We built a repeatable system with creative templates, hook frameworks, and testing rules.
-              The output supports fast iteration while maintaining a consistent brand look and message.
+              We created a modular creative system: template packs, hook structures, and asset rules that support rapid iteration.
+              Every format is designed to be conversion-first, placement-aware, and brand-consistent across campaigns.
             </p>
 
             <ul class="list-check mt-3">
-              <li><i class="fas fa-circle-check"></i> Hook library with problem, benefit, proof, and curiosity angles</li>
-              <li><i class="fas fa-circle-check"></i> Modular templates for multiple placements and aspect ratios</li>
-              <li><i class="fas fa-circle-check"></i> Creative testing plan that isolates variables for clean results</li>
-              <li><i class="fas fa-circle-check"></i> Brand-safe guardrails for typography, pacing, and visual tone</li>
+              <li><i class="fas fa-circle-check"></i> Modular templates for static, carousel, story, reel, and YouTube placements</li>
+              <li><i class="fas fa-circle-check"></i> Message hierarchy rules for hook, proof, offer, and CTA</li>
+              <li><i class="fas fa-circle-check"></i> Creative versioning built for A B testing at scale</li>
+              <li><i class="fas fa-circle-check"></i> Brand safety and consistency guidelines across all ads</li>
             </ul>
-
-            <hr class="divider-soft my-4">
-
-            <h3 class="mb-3" style="font-size: 1.55rem;">What We Delivered</h3>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold mb-1">Template Packs</div>
-                  <div style="color: var(--text-secondary);">Short-form video, static, carousel, story, and UGC layouts.</div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold mb-1">Messaging Framework</div>
-                  <div style="color: var(--text-secondary);">Hooks, proof blocks, offers, and CTA patterns to rotate.</div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold mb-1">Testing Rules</div>
-                  <div style="color: var(--text-secondary);">Variant naming, variables, and weekly iteration workflow.</div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold mb-1">Production SOP</div>
-                  <div style="color: var(--text-secondary);">Editor handoff checklist and QA process to keep output consistent.</div>
-                </div>
-              </div>
-            </div>
-
-            <hr class="divider-soft my-4">
-
-            <h3 class="mb-3" style="font-size: 1.55rem;">Outcome Focus</h3>
-            <p style="color: var(--text-secondary); margin-bottom: 0;">
-              The system improves creative speed and consistency while enabling cleaner performance insights.
-              Winning angles can be scaled faster, and underperforming creatives can be replaced without friction.
-            </p>
           </div>
         </div>
 
@@ -781,27 +967,27 @@
             <h3 class="mb-3" style="font-size: 1.35rem;">Project Summary</h3>
 
             <div class="d-flex flex-wrap gap-2 mb-3">
-              <span class="pill primary"><i class="fas fa-bullhorn"></i> Paid Ads</span>
-              <span class="pill"><i class="fas fa-vial"></i> Testing</span>
-              <span class="pill"><i class="fas fa-layer-group"></i> Templates</span>
+              <span class="pill primary"><i class="fas fa-stopwatch"></i> Faster Production</span>
+              <span class="pill"><i class="fas fa-clone"></i> Variations</span>
+              <span class="pill"><i class="fas fa-chart-line"></i> Performance</span>
             </div>
 
             <div class="mb-3">
               <div class="fw-bold mb-1">Category</div>
-              <div style="color: var(--text-secondary);">Ads Creative, Performance Systems, Production Workflow</div>
+              <div style="color: var(--text-secondary);">Performance Ads, Creative System, Template Kit</div>
             </div>
 
             <div class="mb-3">
-              <div class="fw-bold mb-1">Core Features</div>
+              <div class="fw-bold mb-1">Core Deliverables</div>
               <div style="color: var(--text-secondary);">
-                Hook library, template packs, testing rules, naming system, production SOP.
+                Template pack, creative rules, hook library, sizing matrix, export presets.
               </div>
             </div>
 
             <div class="mb-3">
               <div class="fw-bold mb-1">Best For</div>
               <div style="color: var(--text-secondary);">
-                Ecommerce offers, SaaS trials, lead gen funnels, retargeting, and creative scale teams.
+                Ecommerce, lead gen, SaaS trials, retargeting, and scaling ad accounts.
               </div>
             </div>
 
@@ -809,32 +995,179 @@
 
             <div class="d-grid gap-2">
               <a class="btn btn-primary justify-content-center" href="contact.html">
-                <i class="fas fa-paper-plane"></i> Build a Creative System
+                <i class="fas fa-paper-plane"></i> Start an Ads System
               </a>
               <a class="btn btn-secondary justify-content-center" href="portfolio.html">
                 <i class="fas fa-grid-2"></i> Back to All Projects
               </a>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            <div class="mt-3" style="color: var(--text-tertiary); font-size: 0.95rem;">
-              Want weekly creative drops with consistent quality? We can build a system around your offer and audience.
+  <!-- What We Delivered -->
+  <section class="delivered-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="display-3 section-title animate-on-scroll">What We Delivered</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+            A complete creative engine for paid ads, built to test faster, scale cleaner, and keep brand consistency.
+          </p>
+        </div>
+      </div>
+
+      <div class="delivered-grid">
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.1s;">
+          <div class="delivered-icon"><i class="fas fa-layer-group"></i></div>
+          <h4>Template Pack</h4>
+          <p>
+            Modular designs for static, carousel, story, and short-form placements with consistent typography and spacing rules.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.2s;">
+          <div class="delivered-icon"><i class="fas fa-magnet"></i></div>
+          <h4>Hook Library</h4>
+          <p>
+            Repeatable hook structures and headline patterns designed to stop scroll and drive clicks across audiences.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.3s;">
+          <div class="delivered-icon"><i class="fas fa-sitemap"></i></div>
+          <h4>Messaging Hierarchy</h4>
+          <p>
+            Clear rules for proof, offer, and CTA so every creative communicates fast and converts with less friction.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.4s;">
+          <div class="delivered-icon"><i class="fas fa-crop-simple"></i></div>
+          <h4>Placement Sizing Matrix</h4>
+          <p>
+            Export sizes and safe zones for Meta, Google, TikTok, and YouTube formats to reduce cropping issues.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.5s;">
+          <div class="delivered-icon"><i class="fas fa-repeat"></i></div>
+          <h4>Testing Workflow</h4>
+          <p>
+            A simple versioning method for rapid A B testing, winner scaling, and creative refresh cycles.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.6s;">
+          <div class="delivered-icon"><i class="fas fa-file-export"></i></div>
+          <h4>Export Presets</h4>
+          <p>
+            Delivery-ready exports optimized for ad platforms: crisp text, correct bitrate, and platform-friendly compression.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Services -->
+  <section class="page-section" style="background: var(--bg-primary);">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="display-3 section-title animate-on-scroll">Related Services</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+            Explore premium services that support campaign creative, conversion assets, and scalable growth systems.
+          </p>
+        </div>
+      </div>
+
+      <div class="services-marquee animate-on-scroll" style="animation-delay: 0.2s;">
+        <div class="services-track">
+          <div class="service-item">
+            <img src="service-card-04.jpg" alt="Digital Marketing" class="service-img">
+            <div class="service-overlay">
+              <h4>Digital Marketing</h4>
+              <p>Campaign strategy, creative systems, content planning, and conversion-first delivery.</p>
+              <a class="service-btn" href="service-04-digital-marketing.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="service-card-01.jpg" alt="Video Editing and Production" class="service-img">
+            <div class="service-overlay">
+              <h4>Video Editing & Production</h4>
+              <p>High-retention edits, clean pacing, premium motion, and delivery-ready exports.</p>
+              <a class="service-btn" href="service-01-video-production.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="service-card-02.jpg" alt="Photo Editing and Retouching" class="service-img">
+            <div class="service-overlay">
+              <h4>Photo Editing & Retouching</h4>
+              <p>Clean retouching, product polish, and brand-consistent visuals for campaigns.</p>
+              <a class="service-btn" href="service-02-photo-editing.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="service-card-03.jpg" alt="Web Design and Development" class="service-img">
+            <div class="service-overlay">
+              <h4>Web Design & Development</h4>
+              <p>Premium UI, fast pages, clean systems, and scalable front-end structures.</p>
+              <a class="service-btn" href="service-03-web-design.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <!-- Duplicate set -->
+          <div class="service-item">
+            <img src="service-card-04.jpg" alt="Digital Marketing" class="service-img">
+            <div class="service-overlay">
+              <h4>Digital Marketing</h4>
+              <p>Campaign strategy, creative systems, content planning, and conversion-first delivery.</p>
+              <a class="service-btn" href="service-04-digital-marketing.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="service-card-01.jpg" alt="Video Editing and Production" class="service-img">
+            <div class="service-overlay">
+              <h4>Video Editing & Production</h4>
+              <p>High-retention edits, clean pacing, premium motion, and delivery-ready exports.</p>
+              <a class="service-btn" href="service-01-video-production.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="service-card-02.jpg" alt="Photo Editing and Retouching" class="service-img">
+            <div class="service-overlay">
+              <h4>Photo Editing & Retouching</h4>
+              <p>Clean retouching, product polish, and brand-consistent visuals for campaigns.</p>
+              <a class="service-btn" href="service-02-photo-editing.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Prev/Next -->
-      <div class="next-prev">
-        <a class="nav-card animate-on-scroll" href="project-07-ecommerc-brand-launch.html" aria-label="Previous project: Ecommerce Brand Launch">
-          <div class="small-label"><i class="fas fa-arrow-left"></i> Previous Project</div>
-          <p class="title">Ecommerce Brand Launch</p>
-          <div class="desc">A trust-first storefront and launch structure built for strong first-purchase conversions.</div>
-        </a>
-
-        <a class="nav-card animate-on-scroll" href="portfolio.html" aria-label="Next: Back to portfolio" style="animation-delay: 0.05s;">
-          <div class="small-label"><i class="fas fa-layer-group"></i> Portfolio</div>
-          <p class="title">View All Case Highlights</p>
-          <div class="desc">Browse the full grid and filter by web, branding, video, marketing, and ads.</div>
+      <div class="text-center mt-5 animate-on-scroll" style="animation-delay: 0.3s;">
+        <a href="services.html" class="btn btn-primary px-5 py-3">
+          <i class="fas fa-cogs me-2"></i> View All Services
         </a>
       </div>
     </div>
@@ -844,10 +1177,10 @@
   <section class="cta" id="contact">
     <div class="container">
       <div class="cta-content animate-on-scroll">
-        <h2 class="cta-title">Want Better Ads Without Creative Bottlenecks?</h2>
+        <h2 class="cta-title">Want Ads Creatives That Scale?</h2>
         <p class="cta-subtitle">
-          Tell us your offer, audience, and platforms and we will build a creative system that produces better ads faster.
-          Clean structure, brand consistency, and performance testing built in.
+          We build paid ads creative systems that make testing faster and scaling cleaner.
+          Consistent visuals, clear messaging, and delivery-ready exports for every platform.
         </p>
 
         <div class="cta-buttons">

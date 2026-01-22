@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -5,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <title>Corporate Training Series | Portfolio | Nas Digital by Creative Studio</title>
-  <meta name="description" content="Corporate Training Series case highlight by Nas Digital: structured learning videos with brand-safe motion graphics, clear chapters, and consistent delivery." />
+  <meta name="description" content="Corporate Training Series case highlight by Nas Digital: structured training videos built for clarity, retention, and brand consistency." />
   <meta name="theme-color" content="#0b1220" />
 
   <link rel="icon" type="image/png" href="fav.png" />
@@ -20,7 +21,7 @@
     /* =========================================================
       Nas Digital by Creative Studio
       Project Detail Page: Corporate Training Series
-      Clean version without prev/next navigation
+      Same system as project-01 (exact structure + sections)
     ========================================================= */
 
     :root {
@@ -79,11 +80,10 @@
 
       --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
       --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
 
       --marquee-height: 40px;
       --navbar-height: 92px;
-
-      --ring: rgba(37, 99, 235, 0.45);
     }
 
     [data-theme="dark"] {
@@ -124,15 +124,17 @@
 
     h1, h2, h3, h4, h5, h6 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 900;
+      font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.02em;
     }
 
-    .display-2 { font-size: 3.75rem; line-height: 1.1; font-weight: 900; letter-spacing: -0.02em; }
-    .display-3 { font-size: 2.5rem; line-height: 1.2; font-weight: 900; letter-spacing: -0.01em; }
+    .display-1 { font-size: 5rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
+    .display-2 { font-size: 3.75rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+    .display-3 { font-size: 2.5rem; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; }
 
     @media (max-width: 768px) {
+      .display-1 { font-size: 3.25rem; }
       .display-2 { font-size: 2.6rem; }
       .display-3 { font-size: 2rem; }
     }
@@ -174,7 +176,9 @@
     ::-webkit-scrollbar-thumb { background: var(--primary-600); border-radius: 5px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--primary-700); }
 
-    /* Top Marquee */
+    /* =========================
+      Top Marquee (same as index.html)
+    ========================= */
     .top-marquee {
       position: fixed;
       top: 0;
@@ -192,7 +196,7 @@
     .top-marquee a {
       color: #fff;
       text-decoration: none;
-      font-weight: 900;
+      font-weight: 800;
       letter-spacing: 0.01em;
       white-space: nowrap;
       display: inline-flex;
@@ -236,7 +240,9 @@
       .marquee-track { animation: none; padding-left: 0; }
     }
 
-    /* Navbar */
+    /* =========================
+      Navbar (same as index.html)
+    ========================= */
     .navbar {
       background-color: var(--bg-overlay);
       backdrop-filter: blur(18px);
@@ -274,21 +280,11 @@
     }
 
     @media (max-width: 768px) {
-      :root { --navbar-height: 78px; }
       .brand-logo-img { width: 130px; max-height: 40px; }
-
-      .navbar-collapse {
-        background: var(--bg-surface);
-        border-radius: var(--radius-lg);
-        padding: 1rem;
-        margin-top: 1rem;
-        box-shadow: var(--shadow-xl);
-        border: 1px solid var(--border-color);
-      }
     }
 
     .nav-link {
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-secondary) !important;
       padding: 0.5rem 1rem !important;
       border-radius: var(--radius-md);
@@ -306,7 +302,7 @@
       color: white !important;
       padding: 0.5rem 1.5rem !important;
       border-radius: var(--radius-md);
-      font-weight: 900;
+      font-weight: 700;
       transition: var(--transition-base);
       box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22);
     }
@@ -317,7 +313,6 @@
       color: white !important;
     }
 
-    .mobile-controls { display: flex; align-items: center; }
     .theme-toggle {
       width: 44px;
       height: 44px;
@@ -338,8 +333,10 @@
       color: var(--primary-600);
     }
 
-    .theme-toggle:focus-visible { outline: none; box-shadow: 0 0 0 0.25rem var(--ring); }
+    .theme-toggle:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.18); }
+
     .theme-toggle-mobile { margin-right: 8px; }
+    .mobile-controls { display: flex; align-items: center; }
 
     .navbar-toggler {
       border: none;
@@ -356,25 +353,36 @@
       color: var(--primary-600);
     }
 
-    .navbar-toggler:focus-visible { outline: none; box-shadow: 0 0 0 0.25rem var(--ring); }
+    @media (max-width: 768px) {
+      :root { --navbar-height: 78px; }
 
-    /* Buttons */
-    @keyframes btn-shine {
-      0% { opacity: 1; }
-      100% { opacity: 0; }
+      .navbar-collapse {
+        background: var(--bg-surface);
+        border-radius: var(--radius-lg);
+        padding: 1rem;
+        margin-top: 1rem;
+        box-shadow: var(--shadow-xl);
+      }
+
+      .mobile-controls { gap: 4px; }
+      .theme-toggle { width: 40px; height: 40px; }
+      .navbar-toggler { padding: 6px 10px; }
     }
 
+    /* =========================
+      Buttons (same as index.html)
+    ========================= */
     .btn {
-      padding: 0.875rem 2rem;
+      padding: 0.9rem 2rem;
       border-radius: var(--radius-md);
-      font-weight: 900;
+      font-weight: 700;
       font-size: 1rem;
       transition: var(--transition-base);
       border: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       text-decoration: none;
       position: relative;
       overflow: hidden;
@@ -384,28 +392,27 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
       color: white;
-      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.30);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.22);
     }
 
     .btn-primary::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(240px 120px at center, rgba(255, 255, 255, 0.3), transparent 70%);
-      opacity: 0;
-      animation: btn-shine 0.6s ease-out;
+      content:"";
+      position:absolute;
+      inset: -2px;
+      background: radial-gradient(240px 120px at 30% 20%, rgba(255,255,255,0.35), transparent 60%);
+      opacity: 0.85;
+      z-index: -1;
+      transform: translateX(-20%);
+      transition: var(--transition-base);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 22px 46px rgba(37, 99, 235, 0.40);
+      box-shadow: 0 22px 46px rgba(37, 99, 235, 0.28);
       color: white;
     }
 
-    .btn-primary:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 0.25rem var(--ring), 0 22px 46px rgba(37, 99, 235, 0.40);
-    }
+    .btn-primary:hover::after { transform: translateX(0%); opacity: 1; }
 
     .btn-secondary {
       background: var(--bg-surface);
@@ -421,30 +428,27 @@
       color: var(--text-primary);
     }
 
-    .btn-secondary:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 0.25rem var(--ring);
-    }
-
-    /* Scroll animations */
+    /* =========================
+      Scroll Animations
+    ========================= */
     .animate-on-scroll {
       opacity: 0;
       transform: translateY(26px);
       transition: opacity 0.85s var(--transition-base), transform 0.85s var(--transition-base);
     }
+
     .animate-on-scroll.visible {
       opacity: 1;
       transform: translateY(0);
     }
+
     @media (prefers-reduced-motion: reduce) {
       .animate-on-scroll { transition: none; opacity: 1; transform: translateY(0); }
     }
 
-    /* Shared spacing */
-    .page-hero,
-    .page-section { padding: 6rem 0; }
-
-    /* Hero */
+    /* =========================
+      Project Detail Styles
+    ========================= */
     .page-hero {
       min-height: 68vh;
       display: flex;
@@ -453,66 +457,63 @@
       overflow: hidden;
       padding-top: calc(var(--marquee-height) + var(--navbar-height) + 28px);
       background:
-        radial-gradient(1100px 560px at 18% 10%, rgba(37,99,235,0.12), transparent 55%),
-        radial-gradient(900px 460px at 86% 25%, rgba(96,165,250,0.10), transparent 60%),
+        radial-gradient(1200px 600px at 15% 10%, rgba(37,99,235,0.12), transparent 55%),
+        radial-gradient(900px 450px at 85% 25%, rgba(96,165,250,0.10), transparent 60%),
         linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
       border-bottom: 1px solid var(--border-color);
     }
 
-    .page-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      opacity: 0.04;
-      background-image:
-        radial-gradient(circle at 25% 75%, var(--primary-500) 0%, transparent 50%),
-        radial-gradient(circle at 75% 25%, var(--primary-500) 0%, transparent 50%),
-        radial-gradient(circle at 45% 45%, var(--primary-500) 0%, transparent 50%);
-      pointer-events: none;
-    }
-
     .page-hero::after {
-      content: "";
-      position: absolute;
+      content:"";
+      position:absolute;
       left: 50%;
       bottom: -1px;
+      transform: translateX(-50%);
       width: min(1200px, 92vw);
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--primary-500), transparent);
-      opacity: 0.5;
-      transform: translateX(-50%);
-      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(37,99,235,0.22), transparent);
+      opacity: 0.9;
     }
 
-    .hero-breadcrumb {
+    .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      font-weight: 900;
-      padding: 0.5rem 1rem;
+      gap: 0.55rem;
+      background: rgba(37, 99, 235, 0.10);
+      color: var(--primary-600);
+      padding: 0.52rem 1rem;
       border-radius: 999px;
-      border: 1px solid rgba(37,99,235,0.22);
-      background: rgba(37,99,235,0.10);
-      color: var(--primary-700);
-      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.875rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(37, 99, 235, 0.20);
     }
 
-    .hero-breadcrumb:hover {
-      color: var(--primary-800);
-      background: rgba(37,99,235,0.14);
+    .hero-badge .dot {
+      width: 9px;
+      height: 9px;
+      background: var(--primary-500);
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px rgba(37,99,235,0.12);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .55; }
     }
 
     .hero-media-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: var(--shadow-2xl);
       border-radius: var(--radius-xl);
       overflow: hidden;
-      box-shadow: var(--shadow-2xl);
     }
 
-    [data-theme="dark"] .hero-media-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.10);
+    [data-theme="light"] .hero-media-card {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(15,23,42,0.08);
     }
 
     .hero-media-img {
@@ -523,88 +524,50 @@
       background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
     }
 
-    @media (max-width: 768px) { .hero-media-img { height: 240px; } }
-
-    .hero-media-body { padding: 1.25rem; }
+    @media (max-width: 768px) {
+      .hero-media-img { height: 240px; }
+    }
 
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       font-size: 0.9rem;
-      font-weight: 900;
-      padding: 0.55rem 0.95rem;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
       border-radius: 999px;
       border: 1px solid var(--border-color);
       background: var(--bg-surface);
       color: var(--text-secondary);
-      box-shadow: var(--shadow-sm);
-      white-space: nowrap;
-    }
-
-    [data-theme="dark"] .pill {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.10);
     }
 
     .pill.primary {
-      background: linear-gradient(135deg, rgba(37,99,235,0.14), rgba(96,165,250,0.12));
-      border-color: rgba(37, 99, 235, 0.20);
-      color: var(--text-primary);
+      background: rgba(37, 99, 235, 0.1);
+      border-color: rgba(37, 99, 235, 0.2);
+      color: var(--primary-700);
     }
 
     .content-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: var(--radius-xl);
-      padding: 1.75rem;
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition-base);
+      height: 100%;
+    }
+
+    .content-card:hover {
+      transform: translateY(-4px);
       box-shadow: var(--shadow-xl);
     }
 
-    [data-theme="dark"] .content-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.10);
+    .divider-soft {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, rgba(37,99,235,0.22), transparent);
+      opacity: 0.85;
     }
-
-    .divider-soft { border-color: var(--border-color); opacity: 0.55; }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    .kpi {
-      grid-column: span 3;
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-color);
-      background: var(--bg-surface);
-      box-shadow: var(--shadow-sm);
-      padding: 1rem;
-    }
-
-    [data-theme="dark"] .kpi {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.10);
-    }
-
-    .kpi .num {
-      font-weight: 900;
-      font-size: 1.35rem;
-      line-height: 1.15;
-      color: var(--text-primary);
-    }
-
-    .kpi .label {
-      color: var(--text-tertiary);
-      font-weight: 900;
-      font-size: 0.9rem;
-      margin-top: 0.25rem;
-    }
-
-    @media (max-width: 1200px) { .kpi { grid-column: span 6; } }
-    @media (max-width: 768px) { .kpi { grid-column: span 12; } }
 
     .list-check {
       list-style: none;
@@ -620,9 +583,178 @@
       color: var(--text-secondary);
     }
 
-    .list-check i { margin-top: 0.2rem; color: var(--success); }
+    .list-check i {
+      margin-top: 0.2rem;
+      color: var(--success);
+    }
 
-    /* CTA + Footer */
+    /* =========================
+      What We Delivered Section
+    ========================= */
+    .delivered-section {
+      padding: 6rem 0;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .delivered-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .delivered-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      text-align: center;
+      transition: var(--transition-base);
+      box-shadow: var(--shadow-md);
+    }
+
+    .delivered-item:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-2xl);
+      border-color: var(--primary-300);
+    }
+
+    .delivered-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-lg);
+      background: rgba(37, 99, 235, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      color: var(--primary-600);
+      font-size: 1.5rem;
+    }
+
+    .delivered-item h4 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .delivered-item p {
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* =========================
+      SERVICES MARQUEE (same system)
+    ========================= */
+    .services-marquee {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      margin-top: 3rem;
+
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+
+    .services-track {
+      display: flex;
+      gap: 2rem;
+      width: max-content;
+      animation: servicesScroll 30s linear infinite;
+    }
+
+    .services-marquee:hover .services-track { animation-play-state: paused; }
+
+    .service-item {
+      flex: 0 0 320px;
+      height: 420px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: #0b1220;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .service-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .service-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .service-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(
+        to top,
+        rgba(8, 12, 28, 0.92) 0%,
+        rgba(8, 12, 28, 0.6) 45%,
+        rgba(8, 12, 28, 0.1) 75%
+      );
+    }
+
+    .service-overlay h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 0.35rem;
+      color: #ffffff;
+    }
+
+    .service-overlay p {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 1rem;
+    }
+
+    .service-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition-fast);
+    }
+
+    .service-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+      color: white;
+    }
+
+    @keyframes servicesScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 768px) {
+      .service-item { flex: 0 0 280px; height: 380px; }
+      .services-track { animation-duration: 45s; }
+      .delivered-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =========================
+      CTA + Footer (same as index.html)
+    ========================= */
     .cta {
       padding: 6rem 0;
       background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
@@ -639,7 +771,7 @@
       width: 100%;
       height: 100%;
       background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
-      opacity: 0.12;
+      opacity: 0.1;
     }
 
     .cta-content {
@@ -650,11 +782,11 @@
       margin: 0 auto;
     }
 
-    .cta-title { font-size: 3rem; margin-bottom: 1.25rem; color: #fff; }
-    .cta-subtitle { font-size: 1.2rem; color: rgba(255, 255, 255, 0.86); margin-bottom: 2.75rem; line-height: 1.7; }
+    .cta-title { font-size: 3rem; margin-bottom: 1.5rem; color: white; }
+    .cta-subtitle { font-size: 1.25rem; color: rgba(255, 255, 255, 0.85); margin-bottom: 3rem; line-height: 1.7; }
     .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
-    .btn-light { background: white; color: var(--primary-700); font-weight: 900; }
+    .btn-light { background: white; color: var(--primary-700); font-weight: 600; }
     .btn-light:hover { background: var(--neutral-100); color: var(--primary-800); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2); }
 
     .btn-outline-light { background: transparent; color: white; border: 1px solid rgba(255, 255, 255, 0.3); }
@@ -668,7 +800,7 @@
     }
 
     .footer-description { color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.7; }
-    .footer-heading { font-size: 1.125rem; margin-bottom: 1.5rem; color: var(--text-primary); font-weight: 900; }
+    .footer-heading { font-size: 1.125rem; margin-bottom: 1.5rem; color: var(--text-primary); font-weight: 700; }
 
     .footer-link {
       color: var(--text-secondary);
@@ -718,7 +850,9 @@
     .footer-legal a { color: var(--text-tertiary); transition: var(--transition-fast); text-decoration: none; }
     .footer-legal a:hover { color: var(--primary-600); }
 
-    /* Back-to-top */
+    /* =========================
+      Back to top (same as index.html)
+    ========================= */
     .back-top {
       position: fixed;
       right: 18px;
@@ -741,25 +875,28 @@
       pointer-events: none;
     }
 
-    .back-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .back-top.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
 
     .back-top:hover {
       background: linear-gradient(135deg, var(--primary-700), var(--primary-500));
       transform: translateY(-4px);
     }
 
-    a:focus-visible, button:focus-visible, input:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 0.25rem var(--ring);
-      border-radius: 10px;
+    [data-theme="dark"] .back-top {
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25), 0 10px 10px -5px rgba(0, 0, 0, 0.15);
     }
 
-    /* Portfolio Navigation Removed - Clean Single Project View */
+    /* Shared spacing */
+    .page-section { padding: 6rem 0; }
   </style>
 </head>
 
 <body>
-  <!-- Top Running Marquee -->
+  <!-- Top Running Marquee (same as index.html) -->
   <div class="top-marquee" aria-label="Nas Digital announcement">
     <div class="container-fluid px-0">
       <a href="contact.html" title="Start with Nas Digital">
@@ -777,7 +914,7 @@
     </div>
   </div>
 
-  <!-- Navigation -->
+  <!-- Navigation (same as index.html) -->
   <nav class="navbar navbar-expand-lg">
     <div class="container">
       <a class="navbar-brand" href="index.html" aria-label="Nas Digital Home">
@@ -816,22 +953,21 @@
   <!-- Page Hero -->
   <section class="page-hero" id="top">
     <div class="container">
-
-      <div class="row align-items-center g-4">
+      <div class="row align-items-center">
         <div class="col-lg-7">
           <div class="animate-on-scroll">
-            <a class="hero-breadcrumb mb-3" href="portfolio.html" aria-label="Back to Portfolio">
+            <a class="hero-badge mb-4" href="portfolio.html" aria-label="Back to Portfolio">
               <i class="fas fa-arrow-left"></i>
               <span>Back to Portfolio</span>
             </a>
 
-            <h1 class="display-2 mb-3">
-              Corporate <span class="text-gradient">Training Series</span>
+            <h1 class="display-2 mb-4">
+              Corporate Training <span class="text-gradient">Series</span>
             </h1>
 
             <p class="section-subtitle" style="margin-left: 0; margin-right: 0;">
-              A structured learning video system built to educate teams quickly, keep brand consistency, and reduce
-              production friction across multiple modules.
+              A structured training series designed for clarity, retention, and internal adoption.
+              Clean pacing, brand-safe motion graphics, and consistent lesson flow for faster learning outcomes.
             </p>
 
             <div class="d-flex flex-wrap gap-2 mb-4">
@@ -841,12 +977,12 @@
               <span class="pill"><i class="fas fa-shield-halved"></i> Brand Safe</span>
             </div>
 
-            <div class="d-flex flex-wrap gap-3">
+            <div class="d-flex flex-wrap gap-3 mb-5">
               <a href="#case" class="btn btn-primary">
                 <i class="fas fa-circle-info me-2"></i> View Case Breakdown
               </a>
               <a href="contact.html" class="btn btn-secondary">
-                <i class="fas fa-paper-plane me-2"></i> Build a Training System
+                <i class="fas fa-paper-plane me-2"></i> Build Something Similar
               </a>
             </div>
           </div>
@@ -855,111 +991,29 @@
         <div class="col-lg-5">
           <div class="hero-media-card animate-on-scroll" style="animation-delay: 0.12s;">
             <img src="portfolio-2.jpg" alt="Corporate Training Series preview" class="hero-media-img">
-            <div class="hero-media-body">
+            <div class="p-4">
               <div class="d-flex align-items-center justify-content-between mb-2">
                 <div class="fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif;">Snapshot</div>
-                <span class="pill primary"><i class="fas fa-clapperboard"></i> Polished Delivery</span>
+                <span class="pill primary"><i class="fas fa-check-double"></i> Clarity + Consistency</span>
               </div>
               <p class="mb-0" style="color: var(--text-secondary);">
-                Clean structure, consistent titles, chapter markers, and motion templates that scale across lessons.
+                A repeatable episode format with chapter markers, clear on-screen guidance, and audio polish for comfortable learning.
               </p>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- Hero Part 2 -->
-      <div class="row g-4 mt-4">
-        <div class="col-lg-7">
-          <div class="content-card animate-on-scroll" style="animation-delay: 0.08s;">
-            <div class="row g-3">
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold d-flex align-items-center gap-2" style="margin-bottom: 0.35rem;">
-                    <i class="fas fa-bullseye" style="color: var(--primary-600);"></i> Goal
-                  </div>
-                  <p class="mb-0" style="color: var(--text-secondary); line-height: 1.65;">
-                    Build training videos that are easy to follow, consistent across modules, and fast to produce at scale.
-                  </p>
-                </div>
-              </div>
-
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold d-flex align-items-center gap-2" style="margin-bottom: 0.35rem;">
-                    <i class="fas fa-user-check" style="color: var(--primary-600);"></i> Audience
-                  </div>
-                  <p class="mb-0" style="color: var(--text-secondary); line-height: 1.65;">
-                    New hires, internal teams, customer success groups, and learners who need clarity without distractions.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <hr class="divider-soft my-4">
-
-            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-              <div class="fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem;">
-                Training Highlights
-              </div>
-              <span class="pill primary"><i class="fas fa-sparkles"></i> Repeatable system</span>
-            </div>
-
-            <div class="kpi-grid" style="margin-top: 0.75rem;">
-              <div class="kpi">
-                <div class="num">Chapters</div>
-                <div class="label">Clear module structure</div>
-              </div>
-              <div class="kpi">
-                <div class="num">Templates</div>
-                <div class="label">Consistent motion pack</div>
-              </div>
-              <div class="kpi">
-                <div class="num">Captions</div>
-                <div class="label">Readable, accurate text</div>
-              </div>
-              <div class="kpi">
-                <div class="num">Delivery</div>
-                <div class="label">Brand-safe polish</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-5">
-          <div class="content-card animate-on-scroll" style="animation-delay: 0.12s;">
-            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-              <div class="fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem;">
-                What Makes It Standard
-              </div>
-              <span class="pill"><i class="fas fa-shield-halved"></i> Consistency</span>
-            </div>
-
-            <p class="mb-3" style="color: var(--text-secondary);">
-              Each lesson follows the same structure so learners understand faster, and production stays smooth as content grows.
-            </p>
-
-            <ul class="list-check">
-              <li><i class="fas fa-circle-check"></i> Strong opening, agenda, and chapter markers</li>
-              <li><i class="fas fa-circle-check"></i> Same lower-thirds, callouts, and transitions</li>
-              <li><i class="fas fa-circle-check"></i> Clean audio, pacing, and readability checks</li>
-              <li><i class="fas fa-circle-check"></i> Easy to update slides or replace segments later</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
-  <!-- Case Content -->
+  <!-- Project Details -->
   <section class="page-section" id="case" style="background: var(--bg-primary);">
     <div class="container">
-      <div class="row mb-4">
+      <div class="row mb-5">
         <div class="col-lg-10 mx-auto text-center">
           <h2 class="display-3 section-title animate-on-scroll">Case Breakdown</h2>
           <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.08s;">
-            How we designed a training workflow that stays consistent, looks premium, and scales across modules.
+            A structured overview of how the training series was edited for clarity, engagement, and consistent delivery.
           </p>
         </div>
       </div>
@@ -969,62 +1023,25 @@
           <div class="content-card animate-on-scroll">
             <h3 class="mb-3" style="font-size: 1.55rem;">Challenge</h3>
             <p style="color: var(--text-secondary); margin-bottom: 1.2rem;">
-              Training content often becomes inconsistent as teams create lessons at different times. Visual styles drift, pacing varies,
-              and learners lose focus. The goal was to build a clean system that looks unified across an entire series.
+              Training content often becomes hard to follow when lessons vary in pacing, visuals, and audio quality.
+              The goal was to create a consistent structure that helps learners understand faster and retain more,
+              without distracting graphics or unnecessary noise.
             </p>
 
             <hr class="divider-soft my-4">
 
             <h3 class="mb-3" style="font-size: 1.55rem;">Solution</h3>
             <p style="color: var(--text-secondary); margin-bottom: 1rem;">
-              We built a repeatable training format with a motion template pack, clear chapter flow, and consistent text rules.
-              Every lesson follows the same patterns so learners stay oriented and production stays fast.
+              We built a repeatable training format with clean chapter flow, brand-aligned lower thirds, and subtle callouts.
+              Audio was cleaned and leveled for consistent loudness. Visual pacing was tuned for comprehension first.
             </p>
 
             <ul class="list-check mt-3">
-              <li><i class="fas fa-circle-check"></i> Branded intro, module title, and outcomes preview</li>
-              <li><i class="fas fa-circle-check"></i> Chapter markers and callouts for key points</li>
-              <li><i class="fas fa-circle-check"></i> On-screen text rules for readability and accessibility</li>
-              <li><i class="fas fa-circle-check"></i> Audio cleanup and pacing control for retention</li>
+              <li><i class="fas fa-circle-check"></i> Standard lesson structure: intro, chapters, recap, next steps</li>
+              <li><i class="fas fa-circle-check"></i> Brand-safe motion graphics with clear hierarchy</li>
+              <li><i class="fas fa-circle-check"></i> Audio cleanup, leveling, and consistent loudness</li>
+              <li><i class="fas fa-circle-check"></i> Optional captions and on-screen highlights for key points</li>
             </ul>
-
-            <hr class="divider-soft my-4">
-
-            <h3 class="mb-3" style="font-size: 1.55rem;">What We Delivered</h3>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold mb-1">Motion Template Pack</div>
-                  <div style="color: var(--text-secondary);">Lower-thirds, callouts, titles, transitions.</div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold mb-1">Chapter System</div>
-                  <div style="color: var(--text-secondary);">Agenda, sections, recap, next steps.</div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold mb-1">Caption Ready</div>
-                  <div style="color: var(--text-secondary);">Clean captions with timing and readability.</div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold mb-1">Production Workflow</div>
-                  <div style="color: var(--text-secondary);">Quality checks and fast turnaround delivery.</div>
-                </div>
-              </div>
-            </div>
-
-            <hr class="divider-soft my-4">
-
-            <h3 class="mb-3" style="font-size: 1.55rem;">Outcome Focus</h3>
-            <p style="color: var(--text-secondary); margin-bottom: 0;">
-              The series becomes easier to maintain, faster to expand, and clearer for learners. Teams can add modules without style drift,
-              and managers can trust the videos to match brand standards.
-            </p>
           </div>
         </div>
 
@@ -1033,27 +1050,27 @@
             <h3 class="mb-3" style="font-size: 1.35rem;">Project Summary</h3>
 
             <div class="d-flex flex-wrap gap-2 mb-3">
-              <span class="pill primary"><i class="fas fa-clock"></i> Clear Flow</span>
+              <span class="pill primary"><i class="fas fa-clock"></i> Retention Focused</span>
               <span class="pill"><i class="fas fa-closed-captioning"></i> Captions</span>
-              <span class="pill"><i class="fas fa-film"></i> Motion</span>
+              <span class="pill"><i class="fas fa-clapperboard"></i> Series</span>
             </div>
 
             <div class="mb-3">
               <div class="fw-bold mb-1">Category</div>
-              <div style="color: var(--text-secondary);">Video, Training, Motion Graphics</div>
+              <div style="color: var(--text-secondary);">Video Editing, Corporate Training</div>
             </div>
 
             <div class="mb-3">
               <div class="fw-bold mb-1">Core Features</div>
               <div style="color: var(--text-secondary);">
-                Titles, chapters, callouts, captions, branded template system.
+                Chapter markers, lower thirds, callouts, motion graphics, audio polish, export presets.
               </div>
             </div>
 
             <div class="mb-3">
               <div class="fw-bold mb-1">Best For</div>
               <div style="color: var(--text-secondary);">
-                Internal training, onboarding, SOP education, customer enablement.
+                Onboarding, SOP training, compliance lessons, product training, HR education modules.
               </div>
             </div>
 
@@ -1067,24 +1084,203 @@
                 <i class="fas fa-grid-2"></i> Back to All Projects
               </a>
             </div>
-
-            <div class="mt-3" style="color: var(--text-tertiary); font-size: 0.95rem;">
-              Want consistent training content at scale? We can build the system and templates for your team.
-            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
+  <!-- What We Delivered -->
+  <section class="delivered-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="display-3 section-title animate-on-scroll">What We Delivered</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+            A complete training video system that improves learning clarity, keeps lessons consistent, and reduces production friction.
+          </p>
+        </div>
+      </div>
+
+      <div class="delivered-grid">
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.1s;">
+          <div class="delivered-icon">
+            <i class="fas fa-sitemap"></i>
+          </div>
+          <h4>Series Structure</h4>
+          <p>
+            Repeatable lesson framework with intros, chapters, recaps, and next steps for consistent learning flow.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.2s;">
+          <div class="delivered-icon">
+            <i class="fas fa-wand-magic-sparkles"></i>
+          </div>
+          <h4>Brand-Safe Motion</h4>
+          <p>
+            Lower thirds, title cards, and subtle transitions aligned with corporate standards and visual identity.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.3s;">
+          <div class="delivered-icon">
+            <i class="fas fa-closed-captioning"></i>
+          </div>
+          <h4>On-Screen Guidance</h4>
+          <p>
+            Clear callouts, highlights, and optional captions that make key points easier to scan and remember.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.4s;">
+          <div class="delivered-icon">
+            <i class="fas fa-volume-high"></i>
+          </div>
+          <h4>Audio Polish</h4>
+          <p>
+            Noise reduction, leveling, and consistent loudness so lessons are comfortable across devices.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.5s;">
+          <div class="delivered-icon">
+            <i class="fas fa-file-export"></i>
+          </div>
+          <h4>Delivery Exports</h4>
+          <p>
+            Platform-ready exports optimized for LMS, internal portals, unlisted hosting, and presentations.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.6s;">
+          <div class="delivered-icon">
+            <i class="fas fa-repeat"></i>
+          </div>
+          <h4>Template System</h4>
+          <p>
+            Editable project templates that speed up future episodes while maintaining the same premium quality.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Services Section -->
+  <section class="page-section" style="background: var(--bg-primary);">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="display-3 section-title animate-on-scroll">Related Services</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+            Explore our premium services that can help you build similar content systems and training solutions.
+          </p>
+        </div>
+      </div>
+
+      <div class="services-marquee animate-on-scroll" style="animation-delay: 0.2s;">
+        <div class="services-track">
+          <!-- Service 1 -->
+          <div class="service-item">
+            <img src="service-card-01.jpg" alt="Video Editing and Production" class="service-img">
+            <div class="service-overlay">
+              <h4>Video Editing & Production</h4>
+              <p>High-retention edits, clean pacing, premium motion, and delivery-ready exports.</p>
+              <a class="service-btn" href="service-01-video-production.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="service-item">
+            <img src="service-card-03.jpg" alt="Web Design and Development" class="service-img">
+            <div class="service-overlay">
+              <h4>Web Design & Development</h4>
+              <p>Premium UI, fast pages, clean systems, and scalable front-end structures.</p>
+              <a class="service-btn" href="service-03-web-design.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="service-item">
+            <img src="service-card-05.jpg" alt="Mobile App Development" class="service-img">
+            <div class="service-overlay">
+              <h4>Mobile App Development</h4>
+              <p>Modern UI patterns, stable builds, and smooth user flows that scale with growth.</p>
+              <a class="service-btn" href="service-05-mobile-apps.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="service-item">
+            <img src="service-card-04.jpg" alt="Digital Marketing" class="service-img">
+            <div class="service-overlay">
+              <h4>Digital Marketing</h4>
+              <p>Campaign strategy, creative systems, content planning, and conversion-first delivery.</p>
+              <a class="service-btn" href="service-04-digital-marketing.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <!-- Duplicate set for seamless loop -->
+          <div class="service-item">
+            <img src="service-card-01.jpg" alt="Video Editing and Production" class="service-img">
+            <div class="service-overlay">
+              <h4>Video Editing & Production</h4>
+              <p>High-retention edits, clean pacing, premium motion, and delivery-ready exports.</p>
+              <a class="service-btn" href="service-01-video-production.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="service-card-03.jpg" alt="Web Design and Development" class="service-img">
+            <div class="service-overlay">
+              <h4>Web Design & Development</h4>
+              <p>Premium UI, fast pages, clean systems, and scalable front-end structures.</p>
+              <a class="service-btn" href="service-03-web-design.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="service-card-05.jpg" alt="Mobile App Development" class="service-img">
+            <div class="service-overlay">
+              <h4>Mobile App Development</h4>
+              <p>Modern UI patterns, stable builds, and smooth user flows that scale with growth.</p>
+              <a class="service-btn" href="service-05-mobile-apps.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View all services button -->
+      <div class="text-center mt-5 animate-on-scroll" style="animation-delay: 0.3s;">
+        <a href="services.html" class="btn btn-primary px-5 py-3">
+          <i class="fas fa-cogs me-2"></i> View All Services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA (same as index.html) -->
   <section class="cta" id="contact">
     <div class="container">
       <div class="cta-content animate-on-scroll">
-        <h2 class="cta-title">Need Training Videos That Stay Consistent?</h2>
+        <h2 class="cta-title">Ready to Build a Training System That Works?</h2>
         <p class="cta-subtitle">
-          Share your modules and brand guidelines and we will build a training system that looks premium and scales smoothly.
-          Clean motion, clear structure, and fast delivery.
+          Share your training topics and we will turn them into a clean, repeatable video series your team can follow.
+          Brand-safe delivery, consistent structure, and premium editing quality.
         </p>
 
         <div class="cta-buttons">
@@ -1099,7 +1295,7 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- Footer (same as index.html) -->
   <footer>
     <div class="container">
       <div class="row">
@@ -1191,7 +1387,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
-    // Theme Toggle
+    // Theme Toggle (same as index.html)
     const themeToggleMobile = document.getElementById('themeToggleMobile');
     const themeToggleDesktop = document.getElementById('themeToggleDesktop');
     const html = document.documentElement;

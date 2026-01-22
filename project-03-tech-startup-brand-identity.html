@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -5,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <title>Tech Startup Brand Identity | Portfolio | Nas Digital by Creative Studio</title>
-  <meta name="description" content="Tech Startup Brand Identity case highlight by Nas Digital: a modern identity system built for credibility, consistency, and fast launch execution." />
+  <meta name="description" content="Tech Startup Brand Identity case highlight by Nas Digital: modern identity system built for clarity, consistency, and scalable brand growth." />
   <meta name="theme-color" content="#0b1220" />
 
   <link rel="icon" type="image/png" href="fav.png" />
@@ -20,7 +21,7 @@
     /* =========================================================
       Nas Digital by Creative Studio
       Project Detail Page: Tech Startup Brand Identity
-      Standardized system: marquee + navbar + theme + animations
+      Same system as project-01 (exact structure + sections)
     ========================================================= */
 
     :root {
@@ -79,11 +80,10 @@
 
       --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
       --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
 
       --marquee-height: 40px;
       --navbar-height: 92px;
-
-      --ring: rgba(37, 99, 235, 0.45);
     }
 
     [data-theme="dark"] {
@@ -124,15 +124,17 @@
 
     h1, h2, h3, h4, h5, h6 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 900;
+      font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.02em;
     }
 
-    .display-2 { font-size: 3.75rem; line-height: 1.1; font-weight: 900; letter-spacing: -0.02em; }
-    .display-3 { font-size: 2.5rem; line-height: 1.2; font-weight: 900; letter-spacing: -0.01em; }
+    .display-1 { font-size: 5rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
+    .display-2 { font-size: 3.75rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+    .display-3 { font-size: 2.5rem; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; }
 
     @media (max-width: 768px) {
+      .display-1 { font-size: 3.25rem; }
       .display-2 { font-size: 2.6rem; }
       .display-3 { font-size: 2rem; }
     }
@@ -174,7 +176,9 @@
     ::-webkit-scrollbar-thumb { background: var(--primary-600); border-radius: 5px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--primary-700); }
 
-    /* Top Marquee */
+    /* =========================
+      Top Marquee (same as index.html)
+    ========================= */
     .top-marquee {
       position: fixed;
       top: 0;
@@ -192,7 +196,7 @@
     .top-marquee a {
       color: #fff;
       text-decoration: none;
-      font-weight: 900;
+      font-weight: 800;
       letter-spacing: 0.01em;
       white-space: nowrap;
       display: inline-flex;
@@ -236,7 +240,9 @@
       .marquee-track { animation: none; padding-left: 0; }
     }
 
-    /* Navbar */
+    /* =========================
+      Navbar (same as index.html)
+    ========================= */
     .navbar {
       background-color: var(--bg-overlay);
       backdrop-filter: blur(18px);
@@ -254,7 +260,12 @@
       box-shadow: var(--shadow-lg);
     }
 
-    .navbar-brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
 
     .brand-logo-img {
       width: 150px;
@@ -269,25 +280,16 @@
     }
 
     @media (max-width: 768px) {
-      :root { --navbar-height: 78px; }
       .brand-logo-img { width: 130px; max-height: 40px; }
-
-      .navbar-collapse {
-        background: var(--bg-surface);
-        border-radius: var(--radius-lg);
-        padding: 1rem;
-        margin-top: 1rem;
-        box-shadow: var(--shadow-xl);
-        border: 1px solid var(--border-color);
-      }
     }
 
     .nav-link {
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-secondary) !important;
       padding: 0.5rem 1rem !important;
       border-radius: var(--radius-md);
       transition: var(--transition-fast);
+      position: relative;
     }
 
     .nav-link:hover, .nav-link.active {
@@ -300,7 +302,7 @@
       color: white !important;
       padding: 0.5rem 1.5rem !important;
       border-radius: var(--radius-md);
-      font-weight: 900;
+      font-weight: 700;
       transition: var(--transition-base);
       box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22);
     }
@@ -310,8 +312,6 @@
       box-shadow: 0 18px 36px rgba(37, 99, 235, 0.28);
       color: white !important;
     }
-
-    .mobile-controls { display: flex; align-items: center; }
 
     .theme-toggle {
       width: 44px;
@@ -328,9 +328,15 @@
       flex-shrink: 0;
     }
 
-    .theme-toggle:hover { background-color: rgba(37, 99, 235, 0.08); color: var(--primary-600); }
-    .theme-toggle:focus-visible { outline: none; box-shadow: 0 0 0 0.25rem var(--ring); }
+    .theme-toggle:hover {
+      background-color: rgba(37, 99, 235, 0.08);
+      color: var(--primary-600);
+    }
+
+    .theme-toggle:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.18); }
+
     .theme-toggle-mobile { margin-right: 8px; }
+    .mobile-controls { display: flex; align-items: center; }
 
     .navbar-toggler {
       border: none;
@@ -342,23 +348,41 @@
       transition: var(--transition-fast);
     }
 
-    .navbar-toggler:hover { background-color: rgba(37, 99, 235, 0.08); color: var(--primary-600); }
-    .navbar-toggler:focus-visible { outline: none; box-shadow: 0 0 0 0.25rem var(--ring); }
+    .navbar-toggler:hover {
+      background-color: rgba(37, 99, 235, 0.08);
+      color: var(--primary-600);
+    }
 
-    /* Buttons */
-    @keyframes btn-shine { 0% { opacity: 1; } 100% { opacity: 0; } }
+    @media (max-width: 768px) {
+      :root { --navbar-height: 78px; }
 
+      .navbar-collapse {
+        background: var(--bg-surface);
+        border-radius: var(--radius-lg);
+        padding: 1rem;
+        margin-top: 1rem;
+        box-shadow: var(--shadow-xl);
+      }
+
+      .mobile-controls { gap: 4px; }
+      .theme-toggle { width: 40px; height: 40px; }
+      .navbar-toggler { padding: 6px 10px; }
+    }
+
+    /* =========================
+      Buttons (same as index.html)
+    ========================= */
     .btn {
-      padding: 0.875rem 2rem;
+      padding: 0.9rem 2rem;
       border-radius: var(--radius-md);
-      font-weight: 900;
+      font-weight: 700;
       font-size: 1rem;
       transition: var(--transition-base);
       border: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       text-decoration: none;
       position: relative;
       overflow: hidden;
@@ -368,28 +392,27 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
       color: white;
-      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.30);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.22);
     }
 
     .btn-primary::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(240px 120px at center, rgba(255, 255, 255, 0.3), transparent 70%);
-      opacity: 0;
-      animation: btn-shine 0.6s ease-out;
+      content:"";
+      position:absolute;
+      inset: -2px;
+      background: radial-gradient(240px 120px at 30% 20%, rgba(255,255,255,0.35), transparent 60%);
+      opacity: 0.85;
+      z-index: -1;
+      transform: translateX(-20%);
+      transition: var(--transition-base);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 22px 46px rgba(37, 99, 235, 0.40);
+      box-shadow: 0 22px 46px rgba(37, 99, 235, 0.28);
       color: white;
     }
 
-    .btn-primary:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 0.25rem var(--ring), 0 22px 46px rgba(37, 99, 235, 0.40);
-    }
+    .btn-primary:hover::after { transform: translateX(0%); opacity: 1; }
 
     .btn-secondary {
       background: var(--bg-surface);
@@ -405,24 +428,27 @@
       color: var(--text-primary);
     }
 
-    .btn-secondary:focus-visible { outline: none; box-shadow: 0 0 0 0.25rem var(--ring); }
-
-    /* Scroll animations */
+    /* =========================
+      Scroll Animations
+    ========================= */
     .animate-on-scroll {
       opacity: 0;
       transform: translateY(26px);
       transition: opacity 0.85s var(--transition-base), transform 0.85s var(--transition-base);
     }
-    .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .animate-on-scroll { transition: none; opacity: 1; transform: translateY(0); }
     }
 
-    /* Shared spacing */
-    .page-hero,
-    .page-section { padding: 6rem 0; }
-
-    /* Hero */
+    /* =========================
+      Project Detail Styles
+    ========================= */
     .page-hero {
       min-height: 68vh;
       display: flex;
@@ -431,63 +457,49 @@
       overflow: hidden;
       padding-top: calc(var(--marquee-height) + var(--navbar-height) + 28px);
       background:
-        radial-gradient(1100px 560px at 18% 10%, rgba(37,99,235,0.12), transparent 55%),
-        radial-gradient(900px 460px at 86% 25%, rgba(96,165,250,0.10), transparent 60%),
+        radial-gradient(1200px 600px at 15% 10%, rgba(37,99,235,0.12), transparent 55%),
+        radial-gradient(900px 450px at 85% 25%, rgba(96,165,250,0.10), transparent 60%),
         linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
       border-bottom: 1px solid var(--border-color);
     }
 
-    .page-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      opacity: 0.04;
-      background-image:
-        radial-gradient(circle at 25% 75%, var(--primary-500) 0%, transparent 50%),
-        radial-gradient(circle at 75% 25%, var(--primary-500) 0%, transparent 50%),
-        radial-gradient(circle at 45% 45%, var(--primary-500) 0%, transparent 50%);
-      pointer-events: none;
-    }
-
     .page-hero::after {
-      content: "";
-      position: absolute;
+      content:"";
+      position:absolute;
       left: 50%;
       bottom: -1px;
+      transform: translateX(-50%);
       width: min(1200px, 92vw);
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--primary-500), transparent);
-      opacity: 0.5;
-      transform: translateX(-50%);
-      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(37,99,235,0.22), transparent);
+      opacity: 0.9;
     }
 
-    .hero-breadcrumb {
+    .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      font-weight: 900;
-      padding: 0.5rem 1rem;
+      gap: 0.55rem;
+      background: rgba(37, 99, 235, 0.10);
+      color: var(--primary-600);
+      padding: 0.52rem 1rem;
       border-radius: 999px;
-      border: 1px solid rgba(37,99,235,0.22);
-      background: rgba(37,99,235,0.10);
-      color: var(--primary-700);
-      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.875rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(37, 99, 235, 0.20);
     }
-
-    .hero-breadcrumb:hover { color: var(--primary-800); background: rgba(37,99,235,0.14); }
 
     .hero-media-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: var(--shadow-2xl);
       border-radius: var(--radius-xl);
       overflow: hidden;
-      box-shadow: var(--shadow-2xl);
     }
 
-    [data-theme="dark"] .hero-media-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.10);
+    [data-theme="light"] .hero-media-card {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(15,23,42,0.08);
     }
 
     .hero-media-img {
@@ -498,90 +510,57 @@
       background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
     }
 
-    @media (max-width: 768px) { .hero-media-img { height: 240px; } }
-
-    .hero-media-body { padding: 1.25rem; }
+    @media (max-width: 768px) {
+      .hero-media-img { height: 240px; }
+    }
 
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       font-size: 0.9rem;
-      font-weight: 900;
-      padding: 0.55rem 0.95rem;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
       border-radius: 999px;
       border: 1px solid var(--border-color);
       background: var(--bg-surface);
       color: var(--text-secondary);
-      box-shadow: var(--shadow-sm);
-      white-space: nowrap;
-    }
-
-    [data-theme="dark"] .pill {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.10);
     }
 
     .pill.primary {
-      background: linear-gradient(135deg, rgba(37,99,235,0.14), rgba(96,165,250,0.12));
-      border-color: rgba(37, 99, 235, 0.20);
-      color: var(--text-primary);
+      background: rgba(37, 99, 235, 0.1);
+      border-color: rgba(37, 99, 235, 0.2);
+      color: var(--primary-700);
     }
 
     .content-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: var(--radius-xl);
-      padding: 1.75rem;
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition-base);
+      height: 100%;
+    }
+
+    .content-card:hover {
+      transform: translateY(-4px);
       box-shadow: var(--shadow-xl);
     }
 
-    [data-theme="dark"] .content-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.10);
+    .divider-soft {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, rgba(37,99,235,0.22), transparent);
+      opacity: 0.85;
     }
 
-    .divider-soft { border-color: var(--border-color); opacity: 0.55; }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1rem;
-      margin-top: 1rem;
+    .list-check {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
     }
 
-    .kpi {
-      grid-column: span 3;
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-color);
-      background: var(--bg-surface);
-      box-shadow: var(--shadow-sm);
-      padding: 1rem;
-    }
-
-    [data-theme="dark"] .kpi {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.10);
-    }
-
-    .kpi .num {
-      font-weight: 900;
-      font-size: 1.35rem;
-      line-height: 1.15;
-      color: var(--text-primary);
-    }
-
-    .kpi .label {
-      color: var(--text-tertiary);
-      font-weight: 900;
-      font-size: 0.9rem;
-      margin-top: 0.25rem;
-    }
-
-    @media (max-width: 1200px) { .kpi { grid-column: span 6; } }
-    @media (max-width: 768px) { .kpi { grid-column: span 12; } }
-
-    .list-check { list-style: none; padding-left: 0; margin: 0; }
     .list-check li {
       display: flex;
       gap: 0.75rem;
@@ -589,67 +568,173 @@
       padding: 0.6rem 0;
       color: var(--text-secondary);
     }
-    .list-check i { margin-top: 0.2rem; color: var(--success); }
 
-    .next-prev {
+    .list-check i {
+      margin-top: 0.2rem;
+      color: var(--success);
+    }
+
+    /* =========================
+      What We Delivered Section
+    ========================= */
+    .delivered-section {
+      padding: 6rem 0;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .delivered-grid {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1rem;
-      margin-top: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
     }
 
-    .nav-card {
-      grid-column: span 6;
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-color);
+    .delivered-item {
       background: var(--bg-card);
-      box-shadow: var(--shadow-lg);
-      padding: 1.25rem;
-      text-decoration: none;
-      color: inherit;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      text-align: center;
       transition: var(--transition-base);
-      position: relative;
-      overflow: hidden;
-      height: 100%;
+      box-shadow: var(--shadow-md);
     }
 
-    [data-theme="dark"] .nav-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.10);
-    }
-
-    .nav-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(37, 99, 235, 0.35);
+    .delivered-item:hover {
+      transform: translateY(-8px);
       box-shadow: var(--shadow-2xl);
+      border-color: var(--primary-300);
     }
 
-    .nav-card .small-label {
-      color: var(--text-tertiary);
-      font-weight: 900;
-      font-size: 0.9rem;
-      margin-bottom: 0.4rem;
+    .delivered-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-lg);
+      background: rgba(37, 99, 235, 0.1);
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      color: var(--primary-600);
+      font-size: 1.5rem;
     }
 
-    .nav-card .title {
-      font-weight: 900;
-      margin: 0;
-      font-size: 1.1rem;
+    .delivered-item h4 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
       color: var(--text-primary);
     }
 
-    .nav-card .desc {
-      margin-top: 0.35rem;
+    .delivered-item p {
       color: var(--text-secondary);
-      font-size: 0.95rem;
+      line-height: 1.7;
+      margin: 0;
     }
 
-    @media (max-width: 992px) { .nav-card { grid-column: span 12; } }
+    /* =========================
+      SERVICES MARQUEE
+    ========================= */
+    .services-marquee {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      margin-top: 3rem;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
 
-    /* CTA + Footer */
+    .services-track {
+      display: flex;
+      gap: 2rem;
+      width: max-content;
+      animation: servicesScroll 30s linear infinite;
+    }
+
+    .services-marquee:hover .services-track { animation-play-state: paused; }
+
+    .service-item {
+      flex: 0 0 320px;
+      height: 420px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: #0b1220;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .service-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .service-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .service-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(to top, rgba(8, 12, 28, 0.92) 0%, rgba(8, 12, 28, 0.6) 45%, rgba(8, 12, 28, 0.1) 75%);
+    }
+
+    .service-overlay h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 0.35rem;
+      color: #ffffff;
+    }
+
+    .service-overlay p {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 1rem;
+    }
+
+    .service-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition-fast);
+    }
+
+    .service-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+      color: white;
+    }
+
+    @keyframes servicesScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 768px) {
+      .service-item { flex: 0 0 280px; height: 380px; }
+      .services-track { animation-duration: 45s; }
+      .delivered-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =========================
+      CTA + Footer
+    ========================= */
     .cta {
       padding: 6rem 0;
       background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
@@ -665,8 +750,8 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
-      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+      opacity: 0.1;
     }
 
     .cta-content {
@@ -677,11 +762,11 @@
       margin: 0 auto;
     }
 
-    .cta-title { font-size: 3rem; margin-bottom: 1.25rem; color: #fff; }
-    .cta-subtitle { font-size: 1.2rem; color: rgba(255, 255, 255, 0.86); margin-bottom: 2.75rem; line-height: 1.7; }
+    .cta-title { font-size: 3rem; margin-bottom: 1.5rem; color: white; }
+    .cta-subtitle { font-size: 1.25rem; color: rgba(255, 255, 255, 0.85); margin-bottom: 3rem; line-height: 1.7; }
     .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
-    .btn-light { background: white; color: var(--primary-700); font-weight: 900; }
+    .btn-light { background: white; color: var(--primary-700); font-weight: 600; }
     .btn-light:hover { background: var(--neutral-100); color: var(--primary-800); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2); }
 
     .btn-outline-light { background: transparent; color: white; border: 1px solid rgba(255, 255, 255, 0.3); }
@@ -695,7 +780,7 @@
     }
 
     .footer-description { color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.7; }
-    .footer-heading { font-size: 1.125rem; margin-bottom: 1.5rem; color: var(--text-primary); font-weight: 900; }
+    .footer-heading { font-size: 1.125rem; margin-bottom: 1.5rem; color: var(--text-primary); font-weight: 700; }
 
     .footer-link {
       color: var(--text-secondary);
@@ -708,15 +793,20 @@
     .footer-link:hover { color: var(--primary-600); transform: translateX(4px); }
 
     .social-links { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+
     .social-link {
-      width: 40px; height: 40px;
+      width: 40px;
+      height: 40px;
       border-radius: var(--radius-md);
       background: var(--bg-secondary);
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: var(--text-secondary);
       transition: var(--transition-fast);
       text-decoration: none;
     }
+
     .social-link:hover {
       background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
       color: white;
@@ -740,7 +830,9 @@
     .footer-legal a { color: var(--text-tertiary); transition: var(--transition-fast); text-decoration: none; }
     .footer-legal a:hover { color: var(--primary-600); }
 
-    /* Back-to-top */
+    /* =========================
+      Back to top
+    ========================= */
     .back-top {
       position: fixed;
       right: 18px;
@@ -763,19 +855,27 @@
       pointer-events: none;
     }
 
-    .back-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
-    .back-top:hover { background: linear-gradient(135deg, var(--primary-700), var(--primary-500)); transform: translateY(-4px); }
-
-    a:focus-visible, button:focus-visible, input:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 0.25rem var(--ring);
-      border-radius: 10px;
+    .back-top.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
     }
+
+    .back-top:hover {
+      background: linear-gradient(135deg, var(--primary-700), var(--primary-500));
+      transform: translateY(-4px);
+    }
+
+    [data-theme="dark"] .back-top {
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25), 0 10px 10px -5px rgba(0, 0, 0, 0.15);
+    }
+
+    .page-section { padding: 6rem 0; }
   </style>
 </head>
 
 <body>
-  <!-- Top Running Marquee -->
+  <!-- Top Running Marquee (same as index.html) -->
   <div class="top-marquee" aria-label="Nas Digital announcement">
     <div class="container-fluid px-0">
       <a href="contact.html" title="Start with Nas Digital">
@@ -793,7 +893,7 @@
     </div>
   </div>
 
-  <!-- Navigation -->
+  <!-- Navigation (same as index.html) -->
   <nav class="navbar navbar-expand-lg">
     <div class="container">
       <a class="navbar-brand" href="index.html" aria-label="Nas Digital Home">
@@ -832,37 +932,36 @@
   <!-- Page Hero -->
   <section class="page-hero" id="top">
     <div class="container">
-
-      <div class="row align-items-center g-4">
+      <div class="row align-items-center">
         <div class="col-lg-7">
           <div class="animate-on-scroll">
-            <a class="hero-breadcrumb mb-3" href="portfolio.html" aria-label="Back to Portfolio">
+            <a class="hero-badge mb-4" href="portfolio.html" aria-label="Back to Portfolio">
               <i class="fas fa-arrow-left"></i>
               <span>Back to Portfolio</span>
             </a>
 
-            <h1 class="display-2 mb-3">
+            <h1 class="display-2 mb-4">
               Tech Startup <span class="text-gradient">Brand Identity</span>
             </h1>
 
             <p class="section-subtitle" style="margin-left: 0; margin-right: 0;">
-              A modern identity system designed to build trust fast. Built for product launches, investor decks, websites,
-              and consistent marketing across every touchpoint.
+              A modern identity system built for fast-growing startups.
+              Clear brand rules, scalable design assets, and consistent visuals across web, product, and marketing.
             </p>
 
             <div class="d-flex flex-wrap gap-2 mb-4">
               <span class="pill primary"><i class="fas fa-pen-nib"></i> Branding</span>
-              <span class="pill"><i class="fas fa-shapes"></i> Identity System</span>
-              <span class="pill"><i class="fas fa-palette"></i> Visual Kit</span>
-              <span class="pill"><i class="fas fa-layer-group"></i> Templates</span>
+              <span class="pill"><i class="fas fa-palette"></i> Visual System</span>
+              <span class="pill"><i class="fas fa-object-group"></i> Design Kit</span>
+              <span class="pill"><i class="fas fa-shield-halved"></i> Consistency</span>
             </div>
 
-            <div class="d-flex flex-wrap gap-3">
+            <div class="d-flex flex-wrap gap-3 mb-5">
               <a href="#case" class="btn btn-primary">
                 <i class="fas fa-circle-info me-2"></i> View Case Breakdown
               </a>
               <a href="contact.html" class="btn btn-secondary">
-                <i class="fas fa-paper-plane me-2"></i> Build a Brand System
+                <i class="fas fa-paper-plane me-2"></i> Build Something Similar
               </a>
             </div>
           </div>
@@ -871,111 +970,29 @@
         <div class="col-lg-5">
           <div class="hero-media-card animate-on-scroll" style="animation-delay: 0.12s;">
             <img src="portfolio-3.jpg" alt="Tech Startup Brand Identity preview" class="hero-media-img">
-            <div class="hero-media-body">
+            <div class="p-4">
               <div class="d-flex align-items-center justify-content-between mb-2">
                 <div class="fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif;">Snapshot</div>
-                <span class="pill primary"><i class="fas fa-bolt"></i> Launch-ready</span>
+                <span class="pill primary"><i class="fas fa-bolt"></i> Startup Ready</span>
               </div>
               <p class="mb-0" style="color: var(--text-secondary);">
-                A clean logo system, scalable typography, and reusable templates designed to stay consistent across teams.
+                A clean, adaptable identity kit with logo rules, typography hierarchy, and UI-friendly color tokens.
               </p>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- Hero Part 2 -->
-      <div class="row g-4 mt-4">
-        <div class="col-lg-7">
-          <div class="content-card animate-on-scroll" style="animation-delay: 0.08s;">
-            <div class="row g-3">
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold d-flex align-items-center gap-2" style="margin-bottom: 0.35rem;">
-                    <i class="fas fa-bullseye" style="color: var(--primary-600);"></i> Goal
-                  </div>
-                  <p class="mb-0" style="color: var(--text-secondary); line-height: 1.65;">
-                    Create a brand identity that feels credible, modern, and consistent across product, pitch, and marketing.
-                  </p>
-                </div>
-              </div>
-
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold d-flex align-items-center gap-2" style="margin-bottom: 0.35rem;">
-                    <i class="fas fa-user-check" style="color: var(--primary-600);"></i> Audience
-                  </div>
-                  <p class="mb-0" style="color: var(--text-secondary); line-height: 1.65;">
-                    Founders, early adopters, investors, and teams who need a clear identity that scales quickly.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <hr class="divider-soft my-4">
-
-            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-              <div class="fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem;">
-                Identity Highlights
-              </div>
-              <span class="pill primary"><i class="fas fa-sparkles"></i> Brand consistency</span>
-            </div>
-
-            <div class="kpi-grid" style="margin-top: 0.75rem;">
-              <div class="kpi">
-                <div class="num">Logo Set</div>
-                <div class="label">Primary, icon, lockups</div>
-              </div>
-              <div class="kpi">
-                <div class="num">Typography</div>
-                <div class="label">Readable hierarchy</div>
-              </div>
-              <div class="kpi">
-                <div class="num">Colors</div>
-                <div class="label">Scalable palette</div>
-              </div>
-              <div class="kpi">
-                <div class="num">Templates</div>
-                <div class="label">Pitch and socials</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-5">
-          <div class="content-card animate-on-scroll" style="animation-delay: 0.12s;">
-            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-              <div class="fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem;">
-                What Makes It Standard
-              </div>
-              <span class="pill"><i class="fas fa-shield-halved"></i> Clear rules</span>
-            </div>
-
-            <p class="mb-3" style="color: var(--text-secondary);">
-              Built with practical rules so the brand stays consistent across designers, marketers, and product teams.
-            </p>
-
-            <ul class="list-check">
-              <li><i class="fas fa-circle-check"></i> Clear logo spacing and usage guidelines</li>
-              <li><i class="fas fa-circle-check"></i> Typography hierarchy that works for web and decks</li>
-              <li><i class="fas fa-circle-check"></i> Color rules for accessibility and contrast</li>
-              <li><i class="fas fa-circle-check"></i> Template system for fast launch content</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
-  <!-- Case Content -->
+  <!-- Project Details -->
   <section class="page-section" id="case" style="background: var(--bg-primary);">
     <div class="container">
-      <div class="row mb-4">
+      <div class="row mb-5">
         <div class="col-lg-10 mx-auto text-center">
           <h2 class="display-3 section-title animate-on-scroll">Case Breakdown</h2>
           <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.08s;">
-            How we created a launch-ready identity system that keeps every touchpoint consistent.
+            A structured overview of how the identity system was designed for clarity, differentiation, and scalability.
           </p>
         </div>
       </div>
@@ -985,62 +1002,25 @@
           <div class="content-card animate-on-scroll">
             <h3 class="mb-3" style="font-size: 1.55rem;">Challenge</h3>
             <p style="color: var(--text-secondary); margin-bottom: 1.2rem;">
-              Early-stage startups move fast. Without a strong identity system, visuals drift across pitch decks, websites,
-              and social posts. The goal was to create a clear set of brand rules and assets that a team can use immediately.
+              Early-stage startups often ship quickly and end up with inconsistent visuals across product, website, and marketing.
+              The goal was to create a brand identity that feels premium and modern, while staying easy to apply across teams.
             </p>
 
             <hr class="divider-soft my-4">
 
             <h3 class="mb-3" style="font-size: 1.55rem;">Solution</h3>
             <p style="color: var(--text-secondary); margin-bottom: 1rem;">
-              We built a practical identity toolkit: logo variants, typography hierarchy, color palette with contrast guidance,
-              and reusable templates for launch and marketing. The system stays consistent even when multiple people create content.
+              We designed a cohesive identity system with clear rules and ready-to-use assets.
+              The system includes logo usage guidance, typography hierarchy, color tokens, and flexible templates that
+              keep the brand consistent while supporting rapid growth.
             </p>
 
             <ul class="list-check mt-3">
-              <li><i class="fas fa-circle-check"></i> Logo system with lockups and icon usage for different contexts</li>
-              <li><i class="fas fa-circle-check"></i> Typography scale for web, decks, and product UI</li>
-              <li><i class="fas fa-circle-check"></i> Color palette with accessibility and contrast checks</li>
-              <li><i class="fas fa-circle-check"></i> Templates for pitch slides, social posts, and basic brand visuals</li>
+              <li><i class="fas fa-circle-check"></i> Logo system with clear spacing, lockups, and background rules</li>
+              <li><i class="fas fa-circle-check"></i> Typography hierarchy optimized for web and product UI</li>
+              <li><i class="fas fa-circle-check"></i> Color palette with accessible contrast and token naming</li>
+              <li><i class="fas fa-circle-check"></i> Social, pitch, and marketing templates for fast production</li>
             </ul>
-
-            <hr class="divider-soft my-4">
-
-            <h3 class="mb-3" style="font-size: 1.55rem;">What We Delivered</h3>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold mb-1">Logo & Icon Pack</div>
-                  <div style="color: var(--text-secondary);">Primary mark, icon set, spacing rules, export formats.</div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold mb-1">Brand Guidelines</div>
-                  <div style="color: var(--text-secondary);">Usage rules, do and do not examples, brand direction.</div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold mb-1">Typography System</div>
-                  <div style="color: var(--text-secondary);">Readable hierarchy for product, web, and deck use.</div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold mb-1">Template Kit</div>
-                  <div style="color: var(--text-secondary);">Pitch slides, social layouts, basic marketing visuals.</div>
-                </div>
-              </div>
-            </div>
-
-            <hr class="divider-soft my-4">
-
-            <h3 class="mb-3" style="font-size: 1.55rem;">Outcome Focus</h3>
-            <p style="color: var(--text-secondary); margin-bottom: 0;">
-              The startup gets a consistent brand foundation that can be used immediately across product and marketing.
-              The system reduces rework, speeds up launch execution, and builds credibility with investors and customers.
-            </p>
           </div>
         </div>
 
@@ -1049,27 +1029,27 @@
             <h3 class="mb-3" style="font-size: 1.35rem;">Project Summary</h3>
 
             <div class="d-flex flex-wrap gap-2 mb-3">
-              <span class="pill primary"><i class="fas fa-bolt"></i> Launch Ready</span>
-              <span class="pill"><i class="fas fa-file-lines"></i> Guidelines</span>
-              <span class="pill"><i class="fas fa-border-all"></i> Templates</span>
+              <span class="pill primary"><i class="fas fa-layer-group"></i> System First</span>
+              <span class="pill"><i class="fas fa-mobile-screen"></i> UI Friendly</span>
+              <span class="pill"><i class="fas fa-bullseye"></i> Positioning</span>
             </div>
 
             <div class="mb-3">
               <div class="fw-bold mb-1">Category</div>
-              <div style="color: var(--text-secondary);">Branding, Identity, Visual System</div>
+              <div style="color: var(--text-secondary);">Brand Identity, Design System</div>
             </div>
 
             <div class="mb-3">
-              <div class="fw-bold mb-1">Core Features</div>
+              <div class="fw-bold mb-1">Core Assets</div>
               <div style="color: var(--text-secondary);">
-                Logo system, typography scale, color palette, template kit, usage rules.
+                Logo kit, color tokens, typography rules, icon direction, templates, brand guidelines.
               </div>
             </div>
 
             <div class="mb-3">
               <div class="fw-bold mb-1">Best For</div>
               <div style="color: var(--text-secondary);">
-                Tech startups, new product launches, investor decks, SaaS websites, brand consistency.
+                SaaS startups, apps, tech products, product-led growth brands, new launches and rebrands.
               </div>
             </div>
 
@@ -1083,26 +1063,173 @@
                 <i class="fas fa-grid-2"></i> Back to All Projects
               </a>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            <div class="mt-3" style="color: var(--text-tertiary); font-size: 0.95rem;">
-              Want an identity that works across product, web, and marketing? We can build the full system for you.
+  <!-- What We Delivered -->
+  <section class="delivered-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="display-3 section-title animate-on-scroll">What We Delivered</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+            A complete identity package built to stay consistent across product, web, and marketing as the startup scales.
+          </p>
+        </div>
+      </div>
+
+      <div class="delivered-grid">
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.1s;">
+          <div class="delivered-icon"><i class="fas fa-cube"></i></div>
+          <h4>Logo System</h4>
+          <p>
+            Primary mark, secondary lockups, safe-space rules, and background usage guidance for clean consistency.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.2s;">
+          <div class="delivered-icon"><i class="fas fa-swatchbook"></i></div>
+          <h4>Color Tokens</h4>
+          <p>
+            Scalable palette with naming rules, UI-ready tokens, and accessibility-first contrast planning.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.3s;">
+          <div class="delivered-icon"><i class="fas fa-font"></i></div>
+          <h4>Typography Hierarchy</h4>
+          <p>
+            Clean heading and body scale with usage rules to keep product UI and marketing aligned.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.4s;">
+          <div class="delivered-icon"><i class="fas fa-icons"></i></div>
+          <h4>Icon Direction</h4>
+          <p>
+            Style rules for icon weight, corner radius, and usage that matches the brand tone and UI system.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.5s;">
+          <div class="delivered-icon"><i class="fas fa-pen-ruler"></i></div>
+          <h4>Template Kit</h4>
+          <p>
+            Social posts, pitch slides, and marketing layouts designed for fast production without design drift.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.6s;">
+          <div class="delivered-icon"><i class="fas fa-book"></i></div>
+          <h4>Brand Guidelines</h4>
+          <p>
+            Practical rules and examples that teams can follow to keep everything consistent as they scale.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Services Section -->
+  <section class="page-section" style="background: var(--bg-primary);">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="display-3 section-title animate-on-scroll">Related Services</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+            Explore our premium services that support brand launches, product growth, and consistent execution.
+          </p>
+        </div>
+      </div>
+
+      <div class="services-marquee animate-on-scroll" style="animation-delay: 0.2s;">
+        <div class="services-track">
+          <div class="service-item">
+            <img src="service-card-03.jpg" alt="Web Design and Development" class="service-img">
+            <div class="service-overlay">
+              <h4>Web Design & Development</h4>
+              <p>Premium UI, fast pages, clean systems, and scalable front-end structures.</p>
+              <a class="service-btn" href="service-03-web-design.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="service-card-04.jpg" alt="Digital Marketing" class="service-img">
+            <div class="service-overlay">
+              <h4>Digital Marketing</h4>
+              <p>Campaign strategy, creative systems, content planning, and conversion-first delivery.</p>
+              <a class="service-btn" href="service-04-digital-marketing.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="service-card-05.jpg" alt="Mobile App Development" class="service-img">
+            <div class="service-overlay">
+              <h4>Mobile App Development</h4>
+              <p>Modern UI patterns, stable builds, and smooth user flows that scale with growth.</p>
+              <a class="service-btn" href="service-05-mobile-apps.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="service-card-01.jpg" alt="Video Editing and Production" class="service-img">
+            <div class="service-overlay">
+              <h4>Video Editing & Production</h4>
+              <p>High-retention edits, clean pacing, premium motion, and delivery-ready exports.</p>
+              <a class="service-btn" href="service-01-video-production.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <!-- Duplicate set for seamless loop -->
+          <div class="service-item">
+            <img src="service-card-03.jpg" alt="Web Design and Development" class="service-img">
+            <div class="service-overlay">
+              <h4>Web Design & Development</h4>
+              <p>Premium UI, fast pages, clean systems, and scalable front-end structures.</p>
+              <a class="service-btn" href="service-03-web-design.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="service-card-04.jpg" alt="Digital Marketing" class="service-img">
+            <div class="service-overlay">
+              <h4>Digital Marketing</h4>
+              <p>Campaign strategy, creative systems, content planning, and conversion-first delivery.</p>
+              <a class="service-btn" href="service-04-digital-marketing.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="service-card-05.jpg" alt="Mobile App Development" class="service-img">
+            <div class="service-overlay">
+              <h4>Mobile App Development</h4>
+              <p>Modern UI patterns, stable builds, and smooth user flows that scale with growth.</p>
+              <a class="service-btn" href="service-05-mobile-apps.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Prev/Next -->
-      <div class="next-prev">
-        <a class="nav-card animate-on-scroll" href="project-02-corporate-training-series.html" aria-label="Previous project: Corporate Training Series">
-          <div class="small-label"><i class="fas fa-arrow-left"></i> Previous Project</div>
-          <p class="title">Corporate Training Series</p>
-          <div class="desc">Structured learning videos with brand-safe motion graphics and consistent chapters.</div>
-        </a>
-
-        <a class="nav-card animate-on-scroll" href="project-04-social-media-growth-campaign.html" aria-label="Next project: Social Media Growth Campaign" style="animation-delay: 0.05s;">
-          <div class="small-label"><i class="fas fa-arrow-right"></i> Next Project</div>
-          <p class="title">Social Media Growth Campaign</p>
-          <div class="desc">Performance-driven content and creative systems designed to boost reach and conversions.</div>
+      <div class="text-center mt-5 animate-on-scroll" style="animation-delay: 0.3s;">
+        <a href="services.html" class="btn btn-primary px-5 py-3">
+          <i class="fas fa-cogs me-2"></i> View All Services
         </a>
       </div>
     </div>
@@ -1112,10 +1239,10 @@
   <section class="cta" id="contact">
     <div class="container">
       <div class="cta-content animate-on-scroll">
-        <h2 class="cta-title">Want a Brand That Looks Trustworthy Fast?</h2>
+        <h2 class="cta-title">Need a Brand That Scales With Growth?</h2>
         <p class="cta-subtitle">
-          Tell us what you are building and we will craft an identity system that stays consistent across product, web, and marketing.
-          Premium design, clear rules, and launch-ready templates.
+          Share your startup vision and we will build a modern identity system that stays consistent across product, web, and marketing.
+          Clear rules, premium execution, and scalable assets.
         </p>
 
         <div class="cta-buttons">
@@ -1222,7 +1349,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
-    // Theme Toggle (saved)
+    // Theme Toggle (same as index.html)
     const themeToggleMobile = document.getElementById('themeToggleMobile');
     const themeToggleDesktop = document.getElementById('themeToggleDesktop');
     const html = document.documentElement;

@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -5,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <title>YouTube Content Production | Portfolio | Nas Digital by Creative Studio</title>
-  <meta name="description" content="YouTube Content Production case highlight by Nas Digital: a repeatable production system for consistent publishing, retention, and brand-safe storytelling." />
+  <meta name="description" content="YouTube Content Production case highlight by Nas Digital: a repeatable content system for high-retention videos, consistent publishing, and brand-ready visuals." />
   <meta name="theme-color" content="#0b1220" />
 
   <link rel="icon" type="image/png" href="fav.png" />
@@ -20,10 +21,7 @@
     /* =========================================================
       Nas Digital by Creative Studio
       Project Detail Page: YouTube Content Production
-      Standard system: marquee + navbar + theme + animations
-      Required images:
-        fav.png, logo.png
-        portfolio-6.jpg (recommended)
+      Same system as project-01 (exact structure + sections)
     ========================================================= */
 
     :root {
@@ -82,11 +80,10 @@
 
       --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
       --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
 
       --marquee-height: 40px;
       --navbar-height: 92px;
-
-      --ring: rgba(37, 99, 235, 0.45);
     }
 
     [data-theme="dark"] {
@@ -127,15 +124,17 @@
 
     h1, h2, h3, h4, h5, h6 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 900;
+      font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.02em;
     }
 
-    .display-2 { font-size: 3.75rem; line-height: 1.1; font-weight: 900; letter-spacing: -0.02em; }
-    .display-3 { font-size: 2.5rem; line-height: 1.2; font-weight: 900; letter-spacing: -0.01em; }
+    .display-1 { font-size: 5rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
+    .display-2 { font-size: 3.75rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+    .display-3 { font-size: 2.5rem; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; }
 
     @media (max-width: 768px) {
+      .display-1 { font-size: 3.25rem; }
       .display-2 { font-size: 2.6rem; }
       .display-3 { font-size: 2rem; }
     }
@@ -147,7 +146,12 @@
       color: transparent;
     }
 
-    .section-title { position: relative; display: inline-block; margin-bottom: 3rem; }
+    .section-title {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 3rem;
+    }
+
     .section-title::after {
       content: '';
       position: absolute;
@@ -172,7 +176,9 @@
     ::-webkit-scrollbar-thumb { background: var(--primary-600); border-radius: 5px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--primary-700); }
 
-    /* Top Marquee */
+    /* =========================
+      Top Marquee
+    ========================= */
     .top-marquee {
       position: fixed;
       top: 0;
@@ -190,7 +196,7 @@
     .top-marquee a {
       color: #fff;
       text-decoration: none;
-      font-weight: 900;
+      font-weight: 800;
       letter-spacing: 0.01em;
       white-space: nowrap;
       display: inline-flex;
@@ -234,7 +240,9 @@
       .marquee-track { animation: none; padding-left: 0; }
     }
 
-    /* Navbar */
+    /* =========================
+      Navbar
+    ========================= */
     .navbar {
       background-color: var(--bg-overlay);
       backdrop-filter: blur(18px);
@@ -247,24 +255,41 @@
       z-index: 1100;
     }
 
-    .navbar.scrolled { padding: 0.75rem 0; box-shadow: var(--shadow-lg); }
-    .navbar-brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .navbar.scrolled {
+      padding: 0.75rem 0;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
 
     .brand-logo-img {
       width: 150px;
       height: auto;
       max-height: 44px;
       object-fit: contain;
+      border-radius: 0;
+      box-shadow: none;
+      border: 0;
       background: transparent;
       display: block;
     }
 
+    @media (max-width: 768px) {
+      .brand-logo-img { width: 130px; max-height: 40px; }
+    }
+
     .nav-link {
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-secondary) !important;
       padding: 0.5rem 1rem !important;
       border-radius: var(--radius-md);
       transition: var(--transition-fast);
+      position: relative;
     }
 
     .nav-link:hover, .nav-link.active {
@@ -277,14 +302,16 @@
       color: white !important;
       padding: 0.5rem 1.5rem !important;
       border-radius: var(--radius-md);
-      font-weight: 900;
+      font-weight: 700;
       transition: var(--transition-base);
       box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22);
     }
 
-    .nav-highlight:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(37, 99, 235, 0.28); color: white !important; }
-
-    .mobile-controls { display: flex; align-items: center; }
+    .nav-highlight:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(37, 99, 235, 0.28);
+      color: white !important;
+    }
 
     .theme-toggle {
       width: 44px;
@@ -301,9 +328,15 @@
       flex-shrink: 0;
     }
 
-    .theme-toggle:hover { background-color: rgba(37, 99, 235, 0.08); color: var(--primary-600); }
-    .theme-toggle:focus-visible { outline: none; box-shadow: 0 0 0 0.25rem var(--ring); }
+    .theme-toggle:hover {
+      background-color: rgba(37, 99, 235, 0.08);
+      color: var(--primary-600);
+    }
+
+    .theme-toggle:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.18); }
+
     .theme-toggle-mobile { margin-right: 8px; }
+    .mobile-controls { display: flex; align-items: center; }
 
     .navbar-toggler {
       border: none;
@@ -315,12 +348,13 @@
       transition: var(--transition-fast);
     }
 
-    .navbar-toggler:hover { background-color: rgba(37, 99, 235, 0.08); color: var(--primary-600); }
-    .navbar-toggler:focus-visible { outline: none; box-shadow: 0 0 0 0.25rem var(--ring); }
+    .navbar-toggler:hover {
+      background-color: rgba(37, 99, 235, 0.08);
+      color: var(--primary-600);
+    }
 
     @media (max-width: 768px) {
       :root { --navbar-height: 78px; }
-      .brand-logo-img { width: 130px; max-height: 40px; }
 
       .navbar-collapse {
         background: var(--bg-surface);
@@ -328,24 +362,27 @@
         padding: 1rem;
         margin-top: 1rem;
         box-shadow: var(--shadow-xl);
-        border: 1px solid var(--border-color);
       }
+
+      .mobile-controls { gap: 4px; }
+      .theme-toggle { width: 40px; height: 40px; }
+      .navbar-toggler { padding: 6px 10px; }
     }
 
-    /* Buttons */
-    @keyframes btn-shine { 0% { opacity: 1; } 100% { opacity: 0; } }
-
+    /* =========================
+      Buttons
+    ========================= */
     .btn {
-      padding: 0.875rem 2rem;
+      padding: 0.9rem 2rem;
       border-radius: var(--radius-md);
-      font-weight: 900;
+      font-weight: 700;
       font-size: 1rem;
       transition: var(--transition-base);
       border: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       text-decoration: none;
       position: relative;
       overflow: hidden;
@@ -355,20 +392,27 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
       color: white;
-      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.30);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.22);
     }
 
     .btn-primary::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(240px 120px at center, rgba(255, 255, 255, 0.3), transparent 70%);
-      opacity: 0;
-      animation: btn-shine 0.6s ease-out;
+      content:"";
+      position:absolute;
+      inset: -2px;
+      background: radial-gradient(240px 120px at 30% 20%, rgba(255,255,255,0.35), transparent 60%);
+      opacity: 0.85;
+      z-index: -1;
+      transform: translateX(-20%);
+      transition: var(--transition-base);
     }
 
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 22px 46px rgba(37, 99, 235, 0.40); color: white; }
-    .btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 0.25rem var(--ring), 0 22px 46px rgba(37, 99, 235, 0.40); }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 46px rgba(37, 99, 235, 0.28);
+      color: white;
+    }
+
+    .btn-primary:hover::after { transform: translateX(0%); opacity: 1; }
 
     .btn-secondary {
       background: var(--bg-surface);
@@ -377,25 +421,34 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .btn-secondary:hover { background: var(--bg-secondary); transform: translateY(-2px); box-shadow: var(--shadow-md); color: var(--text-primary); }
-    .btn-secondary:focus-visible { outline: none; box-shadow: 0 0 0 0.25rem var(--ring); }
+    .btn-secondary:hover {
+      background: var(--bg-secondary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      color: var(--text-primary);
+    }
 
-    /* Animations */
+    /* =========================
+      Scroll Animations
+    ========================= */
     .animate-on-scroll {
       opacity: 0;
       transform: translateY(26px);
       transition: opacity 0.85s var(--transition-base), transform 0.85s var(--transition-base);
     }
-    .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .animate-on-scroll { transition: none; opacity: 1; transform: translateY(0); }
     }
 
-    /* Shared spacing */
-    .page-hero, .page-section { padding: 6rem 0; }
-
-    /* Hero */
+    /* =========================
+      Project Detail Styles
+    ========================= */
     .page-hero {
       min-height: 68vh;
       display: flex;
@@ -404,63 +457,68 @@
       overflow: hidden;
       padding-top: calc(var(--marquee-height) + var(--navbar-height) + 28px);
       background:
-        radial-gradient(1100px 560px at 18% 10%, rgba(37,99,235,0.12), transparent 55%),
-        radial-gradient(900px 460px at 86% 25%, rgba(96,165,250,0.10), transparent 60%),
+        radial-gradient(1200px 600px at 15% 10%, rgba(37,99,235,0.12), transparent 55%),
+        radial-gradient(900px 450px at 85% 25%, rgba(96,165,250,0.10), transparent 60%),
         linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
       border-bottom: 1px solid var(--border-color);
     }
 
-    .page-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      opacity: 0.04;
-      background-image:
-        radial-gradient(circle at 25% 75%, var(--primary-500) 0%, transparent 50%),
-        radial-gradient(circle at 75% 25%, var(--primary-500) 0%, transparent 50%),
-        radial-gradient(circle at 45% 45%, var(--primary-500) 0%, transparent 50%);
-      pointer-events: none;
-    }
-
     .page-hero::after {
-      content: "";
-      position: absolute;
+      content:"";
+      position:absolute;
       left: 50%;
       bottom: -1px;
+      transform: translateX(-50%);
       width: min(1200px, 92vw);
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--primary-500), transparent);
-      opacity: 0.5;
-      transform: translateX(-50%);
-      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(37,99,235,0.22), transparent);
+      opacity: 0.9;
     }
 
-    .hero-breadcrumb {
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(37, 99, 235, 0.10);
+      color: var(--primary-600);
+      padding: 0.52rem 1rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.875rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(37, 99, 235, 0.20);
+    }
+
+    .pill {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-weight: 900;
+      font-size: 0.9rem;
+      font-weight: 700;
       padding: 0.5rem 1rem;
       border-radius: 999px;
-      border: 1px solid rgba(37,99,235,0.22);
-      background: rgba(37,99,235,0.10);
-      color: var(--primary-700);
-      text-decoration: none;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
     }
 
-    .hero-breadcrumb:hover { color: var(--primary-800); background: rgba(37,99,235,0.14); }
+    .pill.primary {
+      background: rgba(37, 99, 235, 0.1);
+      border-color: rgba(37, 99, 235, 0.2);
+      color: var(--primary-700);
+    }
 
     .hero-media-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: var(--shadow-2xl);
       border-radius: var(--radius-xl);
       overflow: hidden;
-      box-shadow: var(--shadow-2xl);
     }
 
-    [data-theme="dark"] .hero-media-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.10);
+    [data-theme="light"] .hero-media-card {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(15,23,42,0.08);
     }
 
     .hero-media-img {
@@ -471,114 +529,212 @@
       background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
     }
 
-    @media (max-width: 768px) { .hero-media-img { height: 240px; } }
-    .hero-media-body { padding: 1.25rem; }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.9rem;
-      font-weight: 900;
-      padding: 0.55rem 0.95rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-surface);
-      color: var(--text-secondary);
-      box-shadow: var(--shadow-sm);
-      white-space: nowrap;
-    }
-
-    [data-theme="dark"] .pill { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.10); }
-
-    .pill.primary {
-      background: linear-gradient(135deg, rgba(37,99,235,0.14), rgba(96,165,250,0.12));
-      border-color: rgba(37, 99, 235, 0.20);
-      color: var(--text-primary);
+    @media (max-width: 768px) {
+      .hero-media-img { height: 240px; }
     }
 
     .content-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: var(--radius-xl);
-      padding: 1.75rem;
-      box-shadow: var(--shadow-xl);
-    }
-
-    [data-theme="dark"] .content-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.10); }
-
-    .divider-soft { border-color: var(--border-color); opacity: 0.55; }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    .kpi {
-      grid-column: span 3;
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-color);
-      background: var(--bg-surface);
-      box-shadow: var(--shadow-sm);
-      padding: 1rem;
-    }
-
-    [data-theme="dark"] .kpi { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.10); }
-
-    .kpi .num { font-weight: 900; font-size: 1.35rem; line-height: 1.15; color: var(--text-primary); }
-    .kpi .label { color: var(--text-tertiary); font-weight: 900; font-size: 0.9rem; margin-top: 0.25rem; }
-
-    @media (max-width: 1200px) { .kpi { grid-column: span 6; } }
-    @media (max-width: 768px) { .kpi { grid-column: span 12; } }
-
-    .list-check { list-style: none; padding-left: 0; margin: 0; }
-    .list-check li { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.6rem 0; color: var(--text-secondary); }
-    .list-check i { margin-top: 0.2rem; color: var(--success); }
-
-    .next-prev {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1rem;
-      margin-top: 1.25rem;
-    }
-
-    .nav-card {
-      grid-column: span 6;
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
       box-shadow: var(--shadow-lg);
-      padding: 1.25rem;
-      text-decoration: none;
-      color: inherit;
       transition: var(--transition-base);
-      position: relative;
-      overflow: hidden;
       height: 100%;
     }
 
-    [data-theme="dark"] .nav-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.10); }
-
-    .nav-card:hover { transform: translateY(-4px); border-color: rgba(37, 99, 235, 0.35); box-shadow: var(--shadow-2xl); }
-
-    .nav-card .small-label {
-      color: var(--text-tertiary);
-      font-weight: 900;
-      font-size: 0.9rem;
-      margin-bottom: 0.4rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+    .content-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-xl);
     }
 
-    .nav-card .title { font-weight: 900; margin: 0; font-size: 1.1rem; color: var(--text-primary); }
-    .nav-card .desc { margin-top: 0.35rem; color: var(--text-secondary); font-size: 0.95rem; }
+    .divider-soft {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, rgba(37,99,235,0.22), transparent);
+      opacity: 0.85;
+    }
 
-    @media (max-width: 992px) { .nav-card { grid-column: span 12; } }
+    .list-check {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
 
-    /* CTA + Footer */
+    .list-check li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      padding: 0.6rem 0;
+      color: var(--text-secondary);
+    }
+
+    .list-check i {
+      margin-top: 0.2rem;
+      color: var(--success);
+    }
+
+    /* =========================
+      What We Delivered
+    ========================= */
+    .delivered-section {
+      padding: 6rem 0;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .delivered-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .delivered-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      text-align: center;
+      transition: var(--transition-base);
+      box-shadow: var(--shadow-md);
+    }
+
+    .delivered-item:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-2xl);
+      border-color: var(--primary-300);
+    }
+
+    .delivered-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-lg);
+      background: rgba(37, 99, 235, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      color: var(--primary-600);
+      font-size: 1.5rem;
+    }
+
+    .delivered-item h4 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .delivered-item p {
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* =========================
+      SERVICES MARQUEE
+    ========================= */
+    .services-marquee {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      margin-top: 3rem;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+
+    .services-track {
+      display: flex;
+      gap: 2rem;
+      width: max-content;
+      animation: servicesScroll 30s linear infinite;
+    }
+
+    .services-marquee:hover .services-track { animation-play-state: paused; }
+
+    .service-item {
+      flex: 0 0 320px;
+      height: 420px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: #0b1220;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .service-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .service-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .service-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(to top, rgba(8, 12, 28, 0.92) 0%, rgba(8, 12, 28, 0.6) 45%, rgba(8, 12, 28, 0.1) 75%);
+    }
+
+    .service-overlay h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 0.35rem;
+      color: #ffffff;
+    }
+
+    .service-overlay p {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 1rem;
+    }
+
+    .service-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition-fast);
+    }
+
+    .service-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+      color: white;
+    }
+
+    @keyframes servicesScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 768px) {
+      .service-item { flex: 0 0 280px; height: 380px; }
+      .services-track { animation-duration: 45s; }
+      .delivered-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =========================
+      CTA + Footer
+    ========================= */
     .cta {
       padding: 6rem 0;
       background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
@@ -595,15 +751,22 @@
       width: 100%;
       height: 100%;
       background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
-      opacity: 0.12;
+      opacity: 0.1;
     }
 
-    .cta-content { position: relative; z-index: 1; text-align: center; max-width: 860px; margin: 0 auto; }
-    .cta-title { font-size: 3rem; margin-bottom: 1.25rem; color: #fff; }
-    .cta-subtitle { font-size: 1.2rem; color: rgba(255, 255, 255, 0.86); margin-bottom: 2.75rem; line-height: 1.7; }
+    .cta-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .cta-title { font-size: 3rem; margin-bottom: 1.5rem; color: white; }
+    .cta-subtitle { font-size: 1.25rem; color: rgba(255, 255, 255, 0.85); margin-bottom: 3rem; line-height: 1.7; }
     .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
-    .btn-light { background: white; color: var(--primary-700); font-weight: 900; }
+    .btn-light { background: white; color: var(--primary-700); font-weight: 600; }
     .btn-light:hover { background: var(--neutral-100); color: var(--primary-800); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2); }
 
     .btn-outline-light { background: transparent; color: white; border: 1px solid rgba(255, 255, 255, 0.3); }
@@ -617,7 +780,7 @@
     }
 
     .footer-description { color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.7; }
-    .footer-heading { font-size: 1.125rem; margin-bottom: 1.5rem; color: var(--text-primary); font-weight: 900; }
+    .footer-heading { font-size: 1.125rem; margin-bottom: 1.5rem; color: var(--text-primary); font-weight: 700; }
 
     .footer-link {
       color: var(--text-secondary);
@@ -630,15 +793,20 @@
     .footer-link:hover { color: var(--primary-600); transform: translateX(4px); }
 
     .social-links { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+
     .social-link {
-      width: 40px; height: 40px;
+      width: 40px;
+      height: 40px;
       border-radius: var(--radius-md);
       background: var(--bg-secondary);
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: var(--text-secondary);
       transition: var(--transition-fast);
       text-decoration: none;
     }
+
     .social-link:hover {
       background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
       color: white;
@@ -662,7 +830,9 @@
     .footer-legal a { color: var(--text-tertiary); transition: var(--transition-fast); text-decoration: none; }
     .footer-legal a:hover { color: var(--primary-600); }
 
-    /* Back-to-top */
+    /* =========================
+      Back to top
+    ========================= */
     .back-top {
       position: fixed;
       right: 18px;
@@ -685,14 +855,22 @@
       pointer-events: none;
     }
 
-    .back-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
-    .back-top:hover { background: linear-gradient(135deg, var(--primary-700), var(--primary-500)); transform: translateY(-4px); }
-
-    a:focus-visible, button:focus-visible, input:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 0.25rem var(--ring);
-      border-radius: 10px;
+    .back-top.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
     }
+
+    .back-top:hover {
+      background: linear-gradient(135deg, var(--primary-700), var(--primary-500));
+      transform: translateY(-4px);
+    }
+
+    [data-theme="dark"] .back-top {
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25), 0 10px 10px -5px rgba(0, 0, 0, 0.15);
+    }
+
+    .page-section { padding: 6rem 0; }
   </style>
 </head>
 
@@ -754,37 +932,36 @@
   <!-- Page Hero -->
   <section class="page-hero" id="top">
     <div class="container">
-
-      <div class="row align-items-center g-4">
+      <div class="row align-items-center">
         <div class="col-lg-7">
           <div class="animate-on-scroll">
-            <a class="hero-breadcrumb mb-3" href="portfolio.html" aria-label="Back to Portfolio">
+            <a class="hero-badge mb-4" href="portfolio.html" aria-label="Back to Portfolio">
               <i class="fas fa-arrow-left"></i>
               <span>Back to Portfolio</span>
             </a>
 
-            <h1 class="display-2 mb-3">
+            <h1 class="display-2 mb-4">
               YouTube Content <span class="text-gradient">Production</span>
             </h1>
 
             <p class="section-subtitle" style="margin-left: 0; margin-right: 0;">
-              A repeatable production system designed for consistent publishing, stronger retention, and brand-safe storytelling.
-              Built to scale from single videos to full weekly schedules.
+              A complete production workflow built to ship consistently: high-retention edits, branded motion, clean audio,
+              thumbnail-ready visuals, and a repeatable structure that grows a channel over time.
             </p>
 
             <div class="d-flex flex-wrap gap-2 mb-4">
-              <span class="pill primary"><i class="fas fa-video"></i> Video</span>
+              <span class="pill primary"><i class="fab fa-youtube"></i> YouTube</span>
               <span class="pill"><i class="fas fa-scissors"></i> Editing</span>
-              <span class="pill"><i class="fas fa-bolt"></i> Retention</span>
-              <span class="pill"><i class="fas fa-layer-group"></i> System</span>
+              <span class="pill"><i class="fas fa-wand-magic-sparkles"></i> Motion</span>
+              <span class="pill"><i class="fas fa-chart-line"></i> Retention</span>
             </div>
 
-            <div class="d-flex flex-wrap gap-3">
+            <div class="d-flex flex-wrap gap-3 mb-5">
               <a href="#case" class="btn btn-primary">
                 <i class="fas fa-circle-info me-2"></i> View Case Breakdown
               </a>
               <a href="contact.html" class="btn btn-secondary">
-                <i class="fas fa-paper-plane me-2"></i> Build a Production System
+                <i class="fas fa-paper-plane me-2"></i> Build a Content System
               </a>
             </div>
           </div>
@@ -793,111 +970,29 @@
         <div class="col-lg-5">
           <div class="hero-media-card animate-on-scroll" style="animation-delay: 0.12s;">
             <img src="portfolio-6.jpg" alt="YouTube Content Production preview" class="hero-media-img">
-            <div class="hero-media-body">
+            <div class="p-4">
               <div class="d-flex align-items-center justify-content-between mb-2">
                 <div class="fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif;">Snapshot</div>
-                <span class="pill primary"><i class="fas fa-stopwatch"></i> Faster delivery</span>
+                <span class="pill primary"><i class="fas fa-film"></i> Retention Edit</span>
               </div>
               <p class="mb-0" style="color: var(--text-secondary);">
-                A clean workflow from raw footage to polished edits with consistent pacing, graphics, and brand-safe visuals.
+                A production-ready workflow for long-form videos, Shorts cutdowns, thumbnail frames, and brand-consistent delivery.
               </p>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- Hero Part 2 -->
-      <div class="row g-4 mt-4">
-        <div class="col-lg-7">
-          <div class="content-card animate-on-scroll" style="animation-delay: 0.08s;">
-            <div class="row g-3">
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold d-flex align-items-center gap-2" style="margin-bottom: 0.35rem;">
-                    <i class="fas fa-bullseye" style="color: var(--primary-600);"></i> Goal
-                  </div>
-                  <p class="mb-0" style="color: var(--text-secondary); line-height: 1.65;">
-                    Build a production pipeline that keeps quality consistent while increasing publishing speed and output.
-                  </p>
-                </div>
-              </div>
-
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold d-flex align-items-center gap-2" style="margin-bottom: 0.35rem;">
-                    <i class="fas fa-user-check" style="color: var(--primary-600);"></i> Audience
-                  </div>
-                  <p class="mb-0" style="color: var(--text-secondary); line-height: 1.65;">
-                    Creators, founders, and brands who need reliable video production without chaos and delays.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <hr class="divider-soft my-4">
-
-            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-              <div class="fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem;">
-                Production Highlights
-              </div>
-              <span class="pill primary"><i class="fas fa-sparkles"></i> Repeatable system</span>
-            </div>
-
-            <div class="kpi-grid" style="margin-top: 0.75rem;">
-              <div class="kpi">
-                <div class="num">Hook</div>
-                <div class="label">Stronger openings</div>
-              </div>
-              <div class="kpi">
-                <div class="num">Pacing</div>
-                <div class="label">Retention edits</div>
-              </div>
-              <div class="kpi">
-                <div class="num">Brand</div>
-                <div class="label">Consistent graphics</div>
-              </div>
-              <div class="kpi">
-                <div class="num">Delivery</div>
-                <div class="label">Faster turnaround</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-5">
-          <div class="content-card animate-on-scroll" style="animation-delay: 0.12s;">
-            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-              <div class="fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem;">
-                What Makes It Standard
-              </div>
-              <span class="pill"><i class="fas fa-shield-halved"></i> Brand-safe</span>
-            </div>
-
-            <p class="mb-3" style="color: var(--text-secondary);">
-              A structure-first production system that reduces mistakes, improves consistency, and keeps publishing predictable.
-            </p>
-
-            <ul class="list-check">
-              <li><i class="fas fa-circle-check"></i> Clear workflow: ingest, cut, polish, publish</li>
-              <li><i class="fas fa-circle-check"></i> Retention-driven edits: pacing, pattern interrupts, clarity</li>
-              <li><i class="fas fa-circle-check"></i> Consistent graphics pack for titles, lower-thirds, callouts</li>
-              <li><i class="fas fa-circle-check"></i> Quality checkpoints before final export</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
-  <!-- Case Content -->
+  <!-- Project Details -->
   <section class="page-section" id="case" style="background: var(--bg-primary);">
     <div class="container">
-      <div class="row mb-4">
+      <div class="row mb-5">
         <div class="col-lg-10 mx-auto text-center">
           <h2 class="display-3 section-title animate-on-scroll">Case Breakdown</h2>
           <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.08s;">
-            A structured overview of how the production system was built to deliver consistent quality at scale.
+            A structured overview of how the content system was designed for speed, retention, and consistent publishing.
           </p>
         </div>
       </div>
@@ -907,62 +1002,25 @@
           <div class="content-card animate-on-scroll">
             <h3 class="mb-3" style="font-size: 1.55rem;">Challenge</h3>
             <p style="color: var(--text-secondary); margin-bottom: 1.2rem;">
-              Consistent YouTube publishing gets difficult when workflows are not standardized.
-              Common issues include inconsistent pacing, messy files, unclear direction, and slow turnaround.
+              Many creators struggle with inconsistency: edits take too long, visuals change every video, and retention drops
+              when pacing is not controlled. The goal was to create a repeatable workflow that keeps quality high while reducing
+              turnaround time.
             </p>
 
             <hr class="divider-soft my-4">
 
             <h3 class="mb-3" style="font-size: 1.55rem;">Solution</h3>
             <p style="color: var(--text-secondary); margin-bottom: 1rem;">
-              We built a production pipeline with clear steps, reusable templates, and retention-focused editing rules.
-              This creates predictable delivery while keeping visuals consistent and brand-safe.
+              We built a production pipeline with clear templates, branded motion, and retention-focused editing rules.
+              Each video follows a consistent structure: hook, value blocks, pattern interrupts, and a clean CTA.
             </p>
 
             <ul class="list-check mt-3">
-              <li><i class="fas fa-circle-check"></i> Folder system + naming rules for fast collaboration</li>
-              <li><i class="fas fa-circle-check"></i> Editing rhythm: hook, clarity cuts, pacing, and polish</li>
-              <li><i class="fas fa-circle-check"></i> Reusable motion graphics pack (titles, lower-thirds, callouts)</li>
-              <li><i class="fas fa-circle-check"></i> Final review checklist for sound, color, and on-screen text</li>
+              <li><i class="fas fa-circle-check"></i> Hook-first editing with faster cuts and attention resets</li>
+              <li><i class="fas fa-circle-check"></i> Branded lower-thirds, titles, and motion transitions</li>
+              <li><i class="fas fa-circle-check"></i> Audio cleanup, leveling, and noise control for clarity</li>
+              <li><i class="fas fa-circle-check"></i> Shorts cutdowns and thumbnail-ready frame selection</li>
             </ul>
-
-            <hr class="divider-soft my-4">
-
-            <h3 class="mb-3" style="font-size: 1.55rem;">What We Delivered</h3>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold mb-1">Editing System</div>
-                  <div style="color: var(--text-secondary);">Retention pacing, clarity cuts, and polish rules.</div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold mb-1">Graphics Pack</div>
-                  <div style="color: var(--text-secondary);">Lower-thirds, titles, callouts, and transitions.</div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold mb-1">Workflow SOP</div>
-                  <div style="color: var(--text-secondary);">Process steps that reduce errors and delays.</div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="p-3" style="border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--bg-surface); box-shadow: var(--shadow-sm); height: 100%;">
-                  <div class="fw-bold mb-1">Publishing Ready</div>
-                  <div style="color: var(--text-secondary);">Exports for YouTube, Shorts, and social cutdowns.</div>
-                </div>
-              </div>
-            </div>
-
-            <hr class="divider-soft my-4">
-
-            <h3 class="mb-3" style="font-size: 1.55rem;">Outcome Focus</h3>
-            <p style="color: var(--text-secondary); margin-bottom: 0;">
-              The system improves consistency and reduces production friction. Teams can publish more reliably,
-              maintain brand quality, and iterate faster based on performance and retention.
-            </p>
           </div>
         </div>
 
@@ -971,27 +1029,27 @@
             <h3 class="mb-3" style="font-size: 1.35rem;">Project Summary</h3>
 
             <div class="d-flex flex-wrap gap-2 mb-3">
-              <span class="pill primary"><i class="fas fa-video"></i> Production</span>
-              <span class="pill"><i class="fas fa-scissors"></i> Editing</span>
-              <span class="pill"><i class="fas fa-bolt"></i> Retention</span>
+              <span class="pill primary"><i class="fas fa-stopwatch"></i> Fast Turnaround</span>
+              <span class="pill"><i class="fas fa-clapperboard"></i> Long-Form</span>
+              <span class="pill"><i class="fas fa-mobile-screen"></i> Shorts</span>
             </div>
 
             <div class="mb-3">
               <div class="fw-bold mb-1">Category</div>
-              <div style="color: var(--text-secondary);">Video Production, YouTube, Editing System</div>
+              <div style="color: var(--text-secondary);">Video Editing, YouTube Production, Content System</div>
             </div>
 
             <div class="mb-3">
-              <div class="fw-bold mb-1">Core Features</div>
+              <div class="fw-bold mb-1">Core Outputs</div>
               <div style="color: var(--text-secondary);">
-                SOP workflow, retention edits, graphics pack, multi-format exports, quality checkpoints.
+                Long-form edit, Shorts cutdowns, motion pack, thumbnails frames, delivery presets.
               </div>
             </div>
 
             <div class="mb-3">
               <div class="fw-bold mb-1">Best For</div>
               <div style="color: var(--text-secondary);">
-                Weekly publishing, founder-led channels, brand content, high-volume editing pipelines.
+                Creators, coaches, agencies, founders, and brands publishing weekly.
               </div>
             </div>
 
@@ -999,32 +1057,179 @@
 
             <div class="d-grid gap-2">
               <a class="btn btn-primary justify-content-center" href="contact.html">
-                <i class="fas fa-paper-plane"></i> Start a Production System
+                <i class="fas fa-paper-plane"></i> Start a YouTube System
               </a>
               <a class="btn btn-secondary justify-content-center" href="portfolio.html">
                 <i class="fas fa-grid-2"></i> Back to All Projects
               </a>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            <div class="mt-3" style="color: var(--text-tertiary); font-size: 0.95rem;">
-              Want consistent YouTube production with premium quality? We can build your full workflow.
+  <!-- What We Delivered -->
+  <section class="delivered-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="display-3 section-title animate-on-scroll">What We Delivered</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+            A complete content production system designed to publish faster without sacrificing quality or brand consistency.
+          </p>
+        </div>
+      </div>
+
+      <div class="delivered-grid">
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.1s;">
+          <div class="delivered-icon"><i class="fas fa-scissors"></i></div>
+          <h4>Long-Form Editing</h4>
+          <p>
+            Clean pacing, strong structure, and retention-friendly cuts built for viewers to stay longer and watch deeper.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.2s;">
+          <div class="delivered-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+          <h4>Motion Pack</h4>
+          <p>
+            Branded titles, lower-thirds, callouts, and transitions designed to look premium and stay consistent across videos.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.3s;">
+          <div class="delivered-icon"><i class="fas fa-volume-high"></i></div>
+          <h4>Audio Cleanup</h4>
+          <p>
+            Noise reduction, leveling, and clarity tuning so voice remains crisp even on mobile and noisy environments.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.4s;">
+          <div class="delivered-icon"><i class="fas fa-mobile-screen-button"></i></div>
+          <h4>Shorts Cutdowns</h4>
+          <p>
+            Multiple vertical clips from each long-form video with hooks, captions guidance, and fast pacing for social feeds.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.5s;">
+          <div class="delivered-icon"><i class="fas fa-image"></i></div>
+          <h4>Thumbnail Frames</h4>
+          <p>
+            Thumbnail-ready frames, key moments, and composition suggestions to help increase CTR and click intent.
+          </p>
+        </div>
+
+        <div class="delivered-item animate-on-scroll" style="animation-delay: 0.6s;">
+          <div class="delivered-icon"><i class="fas fa-file-export"></i></div>
+          <h4>Delivery Presets</h4>
+          <p>
+            Export presets for YouTube and social platforms ensuring consistent bitrate, sharpness, and color profile handling.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Services -->
+  <section class="page-section" style="background: var(--bg-primary);">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="display-3 section-title animate-on-scroll">Related Services</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+            Explore premium services that support content systems, brand visuals, and growth-focused campaigns.
+          </p>
+        </div>
+      </div>
+
+      <div class="services-marquee animate-on-scroll" style="animation-delay: 0.2s;">
+        <div class="services-track">
+          <div class="service-item">
+            <img src="service-card-01.jpg" alt="Video Editing and Production" class="service-img">
+            <div class="service-overlay">
+              <h4>Video Editing & Production</h4>
+              <p>High-retention edits, clean pacing, premium motion, and delivery-ready exports.</p>
+              <a class="service-btn" href="service-01-video-production.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="service-card-04.jpg" alt="Digital Marketing" class="service-img">
+            <div class="service-overlay">
+              <h4>Digital Marketing</h4>
+              <p>Campaign strategy, creative systems, content planning, and conversion-first delivery.</p>
+              <a class="service-btn" href="service-04-digital-marketing.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="service-card-03.jpg" alt="Web Design and Development" class="service-img">
+            <div class="service-overlay">
+              <h4>Web Design & Development</h4>
+              <p>Premium UI, fast pages, clean systems, and scalable front-end structures.</p>
+              <a class="service-btn" href="service-03-web-design.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="service-card-02.jpg" alt="Photo Editing and Retouching" class="service-img">
+            <div class="service-overlay">
+              <h4>Photo Editing & Retouching</h4>
+              <p>Clean retouching, product polish, and brand-consistent visuals for campaigns.</p>
+              <a class="service-btn" href="service-02-photo-editing.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <!-- Duplicate set -->
+          <div class="service-item">
+            <img src="service-card-01.jpg" alt="Video Editing and Production" class="service-img">
+            <div class="service-overlay">
+              <h4>Video Editing & Production</h4>
+              <p>High-retention edits, clean pacing, premium motion, and delivery-ready exports.</p>
+              <a class="service-btn" href="service-01-video-production.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="service-card-04.jpg" alt="Digital Marketing" class="service-img">
+            <div class="service-overlay">
+              <h4>Digital Marketing</h4>
+              <p>Campaign strategy, creative systems, content planning, and conversion-first delivery.</p>
+              <a class="service-btn" href="service-04-digital-marketing.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <img src="service-card-03.jpg" alt="Web Design and Development" class="service-img">
+            <div class="service-overlay">
+              <h4>Web Design & Development</h4>
+              <p>Premium UI, fast pages, clean systems, and scalable front-end structures.</p>
+              <a class="service-btn" href="service-03-web-design.html">
+                <i class="fas fa-arrow-right"></i> Explore Service
+              </a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Prev/Next -->
-      <div class="next-prev">
-        <a class="nav-card animate-on-scroll" href="project-05-saas-website-redesign.html" aria-label="Previous project: SaaS Website Redesign">
-          <div class="small-label"><i class="fas fa-arrow-left"></i> Previous Project</div>
-          <p class="title">SaaS Website Redesign</p>
-          <div class="desc">A conversion-focused redesign built for clarity, trust, and faster sign-ups.</div>
-        </a>
-
-        <a class="nav-card animate-on-scroll" href="portfolio.html" aria-label="Next: Back to portfolio" style="animation-delay: 0.05s;">
-          <div class="small-label"><i class="fas fa-layer-group"></i> Portfolio</div>
-          <p class="title">View All Case Highlights</p>
-          <div class="desc">Browse the full grid and filter by web, branding, video, marketing, and ads.</div>
+      <div class="text-center mt-5 animate-on-scroll" style="animation-delay: 0.3s;">
+        <a href="services.html" class="btn btn-primary px-5 py-3">
+          <i class="fas fa-cogs me-2"></i> View All Services
         </a>
       </div>
     </div>
@@ -1034,10 +1239,10 @@
   <section class="cta" id="contact">
     <div class="container">
       <div class="cta-content animate-on-scroll">
-        <h2 class="cta-title">Want Consistent YouTube Publishing?</h2>
+        <h2 class="cta-title">Want Consistent YouTube Output?</h2>
         <p class="cta-subtitle">
-          Tell us your niche, style, and posting goals and we will build a production system that stays consistent.
-          Premium edits, brand-safe visuals, predictable turnaround.
+          Tell us your niche and goals and we will build a production workflow that ships weekly with premium edits, branded motion, and retention-first structure.
+          Built to scale.
         </p>
 
         <div class="cta-buttons">
