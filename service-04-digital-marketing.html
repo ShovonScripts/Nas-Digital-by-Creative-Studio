@@ -1,0 +1,1954 @@
+<!doctype html>
+<!--
+  service-04-digital-marketing.html
+  Nas Digital by Creative Studio
+
+  Matches the same system as services.html / index.html:
+  - Top marquee + fixed navbar + theme toggle (saved)
+  - Same CSS variables, typography, buttons, animations
+  - Service detail hero + overview + deliverables + process + packages + FAQs
+  - Related services section + CTA + footer + back-to-top
+-->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Digital Marketing Strategy | Nas Digital by Creative Studio</title>
+  <meta name="description" content="Campaign strategy, creative systems, content planning, and conversion-first execution. Explore Nas Digital's Digital Marketing service deliverables, process, packages, and FAQs." />
+  <meta name="theme-color" content="#0b1220" />
+
+  <link rel="icon" type="image/png" href="fav.png" />
+  <link rel="apple-touch-icon" href="fav.png" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Digital Marketing Strategy | Nas Digital by Creative Studio" />
+  <meta property="og:description" content="Campaign strategy, creative systems, content planning, and conversion-first execution. Deliverables, process, packages, and FAQs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="service-04-og.jpg" />
+
+  <style>
+    :root {
+      /* Primary */
+      --primary-50: #eff6ff;
+      --primary-100: #dbeafe;
+      --primary-200: #bfdbfe;
+      --primary-300: #93c5fd;
+      --primary-400: #60a5fa;
+      --primary-500: #3b82f6;
+      --primary-600: #2563eb;
+      --primary-700: #1d4ed8;
+      --primary-800: #1e40af;
+      --primary-900: #1e3a8a;
+      --primary-950: #172554;
+
+      /* Neutral */
+      --neutral-50: #f8fafc;
+      --neutral-100: #f1f5f9;
+      --neutral-200: #e2e8f0;
+      --neutral-300: #cbd5e1;
+      --neutral-400: #94a3b8;
+      --neutral-500: #64748b;
+      --neutral-600: #475569;
+      --neutral-700: #334155;
+      --neutral-800: #1e293b;
+      --neutral-900: #0f172a;
+      --neutral-950: #020617;
+
+      /* Semantic */
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+
+      /* Light theme */
+      --bg-primary: var(--neutral-50);
+      --bg-secondary: var(--neutral-100);
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-overlay: rgba(255, 255, 255, 0.9);
+      --text-primary: var(--neutral-900);
+      --text-secondary: var(--neutral-700);
+      --text-tertiary: var(--neutral-500);
+      --text-muted: var(--neutral-400);
+      --border-color: var(--neutral-200);
+      --border-light: var(--neutral-100);
+
+      /* Shadows */
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
+
+      /* Radius */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+
+      /* Timing */
+      --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+
+      /* Header sizes */
+      --marquee-height: 40px;
+      --navbar-height: 92px;
+
+      /* For sticky calculations */
+      --page-top-pad: calc(var(--marquee-height) + var(--navbar-height));
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: var(--neutral-950);
+      --bg-secondary: var(--neutral-900);
+      --bg-surface: rgba(255,255,255,0.03);
+      --bg-card: rgba(255,255,255,0.04);
+      --bg-overlay: rgba(2, 6, 23, 0.72);
+      --text-primary: var(--neutral-50);
+      --text-secondary: rgba(226, 232, 240, 0.86);
+      --text-tertiary: rgba(203, 213, 225, 0.75);
+      --text-muted: rgba(148, 163, 184, 0.65);
+      --border-color: rgba(148, 163, 184, 0.18);
+      --border-light: rgba(148, 163, 184, 0.12);
+
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 14px rgba(0,0,0,0.35);
+      --shadow-lg: 0 12px 28px rgba(0,0,0,0.45);
+      --shadow-xl: 0 18px 40px rgba(0,0,0,0.50);
+      --shadow-2xl: 0 28px 70px rgba(0,0,0,0.55);
+
+      --ring: 0 0 0 4px rgba(96, 165, 250, 0.18);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .display-1 { font-size: 5rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
+    .display-2 { font-size: 3.75rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+    .display-3 { font-size: 2.5rem; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; }
+
+    @media (max-width: 768px) {
+      .display-1 { font-size: 3.5rem; }
+      .display-2 { font-size: 2.75rem; }
+      .display-3 { font-size: 2rem; }
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-title {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 3rem;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-600), var(--primary-400));
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 900px;
+      margin: 0 auto 0;
+      line-height: 1.7;
+    }
+
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+    ::-webkit-scrollbar-thumb { background: var(--primary-600); border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--primary-700); }
+
+    /* Top marquee */
+    .top-marquee {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--marquee-height);
+      z-index: 1200;
+      background: linear-gradient(135deg, var(--primary-700), var(--primary-500));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .top-marquee a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      width: 100%;
+    }
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 30px;
+      padding-left: 100%;
+      animation: marqueeMove 38s linear infinite;
+      will-change: transform;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 10px;
+      font-size: 0.95rem;
+      opacity: 0.98;
+    }
+    .marquee-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+    }
+    @keyframes marqueeMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    .top-marquee:hover .marquee-track { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; padding-left: 0; }
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: var(--bg-overlay);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1.25rem 0;
+      transition: var(--transition-base);
+      position: fixed;
+      top: var(--marquee-height);
+      width: 100%;
+      z-index: 1100;
+    }
+    .navbar.scrolled {
+      padding: 0.75rem 0;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .brand-logo-img{
+      width: 150px;
+      height: auto;
+      max-height: 44px;
+      object-fit: contain;
+      border-radius: 0;
+      box-shadow: none;
+      border: 0;
+      background: transparent;
+      display: block;
+    }
+    @media (max-width: 768px){
+      .brand-logo-img{ width: 130px; max-height: 40px; }
+    }
+
+    .nav-link {
+      font-weight: 600;
+      color: var(--text-secondary) !important;
+      padding: 0.5rem 1rem !important;
+      border-radius: var(--radius-md);
+      transition: var(--transition-fast);
+      position: relative;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary-600) !important;
+      background-color: rgba(37, 99, 235, 0.08);
+    }
+    .nav-highlight {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: white !important;
+      padding: 0.5rem 1.5rem !important;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      transition: var(--transition-base);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22);
+    }
+    .nav-highlight:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(37, 99, 235, 0.28);
+      color: white !important;
+    }
+
+    .theme-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: var(--transition-fast);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .theme-toggle:hover {
+      background-color: rgba(37, 99, 235, 0.08);
+      color: var(--primary-600);
+    }
+    .theme-toggle:focus-visible { outline: none; box-shadow: var(--ring); }
+    .theme-toggle-mobile { margin-right: 8px; }
+    .mobile-controls { display: flex; align-items: center; }
+
+    .navbar-toggler {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 1.25rem;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      transition: var(--transition-fast);
+    }
+    .navbar-toggler:hover {
+      background-color: rgba(37, 99, 235, 0.08);
+      color: var(--primary-600);
+    }
+    .navbar-toggler:focus-visible { outline: none; box-shadow: var(--ring); }
+
+    /* Buttons */
+    .btn {
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 1rem;
+      transition: var(--transition-base);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .btn:focus-visible { outline: none; box-shadow: var(--ring); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: white;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.22);
+    }
+    .btn-primary::after{
+      content:"";
+      position:absolute;
+      inset: -2px;
+      background: radial-gradient(240px 120px at 30% 20%, rgba(255,255,255,0.35), transparent 60%);
+      opacity: 0.85;
+      z-index: -1;
+      transform: translateX(-20%);
+      transition: var(--transition-base);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 46px rgba(37, 99, 235, 0.28);
+      color: white;
+    }
+    .btn-primary:hover::after { transform: translateX(0%); opacity: 1; }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-secondary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      color: var(--text-primary);
+    }
+
+    .btn-soft {
+      background: rgba(37, 99, 235, 0.10);
+      color: var(--primary-600);
+      border: 1px solid rgba(37, 99, 235, 0.20);
+      box-shadow: none;
+    }
+    .btn-soft:hover{
+      background: rgba(37, 99, 235, 0.16);
+      color: var(--primary-700);
+      transform: translateY(-2px);
+    }
+
+    a:focus-visible { outline: none; box-shadow: var(--ring); border-radius: 10px; }
+
+    /* Animations */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s var(--transition-base), transform 0.85s var(--transition-base);
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-on-scroll { opacity: 1; transform: none; transition: none; }
+      .btn:hover { transform: none; }
+    }
+
+    .page-section { padding: 6rem 0; }
+
+    /* Hero */
+    .service-hero{
+      min-height: 62vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: calc(var(--page-top-pad) + 28px);
+      padding-bottom: 90px;
+      background:
+        radial-gradient(1200px 650px at 15% 12%, rgba(37,99,235,0.14), transparent 55%),
+        radial-gradient(900px 480px at 85% 28%, rgba(96,165,250,0.10), transparent 60%),
+        linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .service-hero::after {
+      content:"";
+      position:absolute;
+      left: 50%;
+      bottom: -1px;
+      transform: translateX(-50%);
+      width: min(1200px, 92vw);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(37,99,235,0.22), transparent);
+      opacity: 0.9;
+    }
+    .hero-bg-pattern {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      opacity: 0.03;
+      background-image:
+        radial-gradient(circle at 20% 80%, var(--primary-500) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, var(--primary-500) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, var(--primary-500) 0%, transparent 50%);
+      z-index: 0;
+    }
+    .service-hero .container,
+    .service-hero .row { position: relative; z-index: 2; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(37, 99, 235, 0.10);
+      color: var(--primary-600);
+      padding: 0.52rem 1rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(37, 99, 235, 0.20);
+    }
+    .hero-badge .dot {
+      width: 9px;
+      height: 9px;
+      background: var(--primary-500);
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px rgba(37,99,235,0.12);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .55; }
+    }
+    .hero-lead {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 820px;
+      line-height: 1.7;
+    }
+
+    /* Hero media card */
+    .hero-media {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-2xl);
+      overflow: hidden;
+      position: relative;
+      min-height: 360px;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transform: scale(1.02);
+    }
+    .hero-media::after{
+      content:"";
+      position:absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8,12,28,0.65) 0%, rgba(8,12,28,0.10) 55%, rgba(8,12,28,0.0) 100%);
+      pointer-events: none;
+    }
+    .hero-media-badge{
+      position:absolute;
+      left: 18px;
+      bottom: 18px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.92);
+      color: #0b1220;
+      border: 1px solid rgba(255,255,255,0.45);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+    .hero-media-badge i{ color: var(--primary-700); }
+    [data-theme="dark"] .hero-media-badge{
+      background: rgba(2, 6, 23, 0.65);
+      color: #fff;
+      border-color: rgba(148,163,184,0.22);
+    }
+    [data-theme="dark"] .hero-media-badge i{ color: var(--primary-300); }
+
+    /* Section cards */
+    .info-card{
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-2xl);
+      overflow: hidden;
+    }
+    .info-head{
+      padding: 2rem 2rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      background:
+        radial-gradient(700px 320px at 10% 0%, rgba(37,99,235,0.12), transparent 55%),
+        radial-gradient(500px 240px at 85% 10%, rgba(96,165,250,0.10), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0));
+    }
+    [data-theme="light"] .info-head{
+      background:
+        radial-gradient(700px 320px at 10% 0%, rgba(37,99,235,0.10), transparent 55%),
+        radial-gradient(500px 240px at 85% 10%, rgba(96,165,250,0.08), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.86));
+    }
+    .info-title-row{
+      display:flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .info-ico{
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(37, 99, 235, 0.10);
+      border: 1px solid rgba(37, 99, 235, 0.18);
+      color: var(--primary-600);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex: 0 0 auto;
+      margin-top: 0.2rem;
+    }
+    .info-head h2, .info-head h3{
+      margin: 0 0 0.4rem;
+    }
+    .info-head p{
+      margin: 0;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      max-width: 980px;
+    }
+    .info-body{
+      padding: 1.75rem 2rem 2rem;
+    }
+    @media (max-width: 768px){
+      .info-head, .info-body { padding-left: 1.35rem; padding-right: 1.35rem; }
+    }
+
+    /* Pills */
+    .pill-row{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+    .pill{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: rgba(255,255,255,0.02);
+      color: var(--text-secondary);
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    [data-theme="light"] .pill{ background: rgba(15,23,42,0.03); }
+
+    /* Feature grid */
+    .feature-grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    @media (max-width: 768px){
+      .feature-grid{ grid-template-columns: 1fr; }
+    }
+    .feature{
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.05rem 1.1rem;
+      display:flex;
+      gap: 0.85rem;
+      align-items:flex-start;
+      box-shadow: var(--shadow-md);
+    }
+    [data-theme="light"] .feature{ background: rgba(15,23,42,0.02); }
+    .feature .ico{
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: rgba(37, 99, 235, 0.10);
+      border: 1px solid rgba(37, 99, 235, 0.18);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: var(--primary-600);
+      flex: 0 0 auto;
+      margin-top: 0.1rem;
+    }
+    .feature h5{ font-size: 1rem; margin: 0 0 0.25rem; }
+    .feature p{ margin: 0; color: var(--text-tertiary); line-height: 1.55; font-size: 0.95rem; }
+
+    /* Checklist */
+    .checklist{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+    }
+    @media (max-width: 768px){
+      .checklist{ grid-template-columns: 1fr; }
+    }
+    .check-item{
+      display:flex;
+      gap: 0.75rem;
+      align-items:flex-start;
+      padding: 0.9rem 0.95rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+    }
+    .check-badge{
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(16,185,129,0.12);
+      border: 1px solid rgba(16,185,129,0.20);
+      color: var(--success);
+      flex: 0 0 auto;
+      margin-top: 0.05rem;
+    }
+    .check-item strong{ display:block; font-size: 0.98rem; margin-bottom: 0.15rem; }
+    .check-item span{ color: var(--text-tertiary); font-weight: 600; font-size: 0.92rem; line-height: 1.5; }
+
+    /* Process steps */
+    .steps{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    @media (max-width: 768px){
+      .steps{ grid-template-columns: 1fr; }
+    }
+    .step{
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-md);
+      padding: 1.2rem 1.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .step::before{
+      content:"";
+      position:absolute;
+      inset: -2px;
+      background: radial-gradient(320px 160px at 15% 15%, rgba(37,99,235,0.18), transparent 60%);
+      opacity: 0.6;
+      pointer-events:none;
+    }
+    .step-top{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.6rem;
+      position: relative;
+    }
+    .step-num{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: rgba(37,99,235,0.12);
+      border: 1px solid rgba(37,99,235,0.20);
+      color: var(--primary-700);
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+    [data-theme="dark"] .step-num{ color: var(--primary-300); }
+    .step h5{
+      margin: 0;
+      font-size: 1.05rem;
+      position: relative;
+    }
+    .step p{
+      margin: 0;
+      color: var(--text-tertiary);
+      line-height: 1.6;
+      font-weight: 600;
+      font-size: 0.95rem;
+      position: relative;
+    }
+
+    /* Packages */
+    .price-grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    @media (max-width: 992px){
+      .price-grid{ grid-template-columns: 1fr; }
+    }
+    .price-card{
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-2xl);
+      overflow: hidden;
+      position: relative;
+    }
+    .price-card.featured{
+      border-color: rgba(37,99,235,0.35);
+      box-shadow: 0 30px 70px rgba(37,99,235,0.16);
+      transform: translateY(-2px);
+    }
+    .price-head{
+      padding: 1.55rem 1.55rem 1.1rem;
+      border-bottom: 1px solid var(--border-color);
+      background: radial-gradient(700px 320px at 10% 0%, rgba(37,99,235,0.12), transparent 55%);
+    }
+    .price-tag{
+      display:inline-flex;
+      align-items:center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      color: var(--primary-700);
+      background: rgba(37,99,235,0.12);
+      border: 1px solid rgba(37,99,235,0.20);
+    }
+    [data-theme="dark"] .price-tag{ color: var(--primary-300); }
+
+    .price-name{
+      margin-top: 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+    .price-desc{
+      margin-top: 0.35rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      line-height: 1.55;
+    }
+    .price-body{
+      padding: 1.2rem 1.55rem 1.45rem;
+    }
+    .price-list{
+      list-style: none;
+      padding-left: 0;
+      margin: 0 0 1rem;
+      display:flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .price-list li{
+      display:flex;
+      gap: 0.65rem;
+      align-items:flex-start;
+      color: var(--text-tertiary);
+      font-weight: 700;
+      line-height: 1.45;
+      font-size: 0.95rem;
+    }
+    .price-list i{
+      color: var(--success);
+      margin-top: 0.2rem;
+    }
+    .price-actions{
+      padding: 0 1.55rem 1.55rem;
+      display:flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .price-actions .btn{
+      width: 100%;
+      justify-content: center;
+      padding: 0.85rem 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    /* FAQs */
+    .faq{
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-2xl);
+      overflow: hidden;
+    }
+    .accordion-button{
+      background: var(--bg-surface) !important;
+      color: var(--text-primary) !important;
+      font-weight: 900;
+      border: 0 !important;
+      box-shadow: none !important;
+      padding: 1.2rem 1.25rem;
+    }
+    .accordion-item{
+      border: 0;
+      border-top: 1px solid var(--border-color);
+      background: transparent;
+    }
+    .accordion-item:first-child{
+      border-top: 0;
+    }
+    .accordion-body{
+      background: transparent;
+      color: var(--text-tertiary);
+      font-weight: 600;
+      line-height: 1.7;
+      padding: 0 1.25rem 1.25rem;
+    }
+    .accordion-button::after{
+      filter: grayscale(1);
+      opacity: 0.85;
+    }
+
+    /* Related services cards */
+    .rel-grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 992px){
+      .rel-grid{ grid-template-columns: 1fr; }
+    }
+    .rel-card{
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-color);
+      background: #0b1220;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+      min-height: 320px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .rel-card:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 22px 52px rgba(0,0,0,0.45);
+    }
+    .rel-card img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      opacity: 0.95;
+    }
+    .rel-overlay{
+      position:absolute;
+      inset:0;
+      padding: 1.25rem;
+      display:flex;
+      flex-direction: column;
+      justify-content:flex-end;
+      background: linear-gradient(to top, rgba(8, 12, 28, 0.92) 0%, rgba(8, 12, 28, 0.55) 45%, rgba(8, 12, 28, 0.10) 75%);
+    }
+    .rel-overlay h4{
+      font-size: 1.05rem;
+      font-weight: 900;
+      margin-bottom: 0.35rem;
+      color: #fff;
+    }
+    .rel-overlay p{
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: rgba(255,255,255,0.72);
+      margin: 0 0 0.85rem;
+      font-weight: 600;
+      max-width: 36ch;
+    }
+    .rel-btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      width: fit-content;
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 900;
+      background: rgba(255,255,255,0.90);
+      color: #0b1220;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .rel-btn:hover{ transform: translateY(-2px); opacity: 0.95; color: #0b1220; }
+
+    /* Footer */
+    footer {
+      background: var(--bg-surface);
+      padding-top: 6rem;
+      padding-bottom: 3rem;
+      border-top: 1px solid var(--border-color);
+    }
+    .footer-description { color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.7; }
+    .footer-heading { font-size: 1.125rem; margin-bottom: 1.5rem; color: var(--text-primary); font-weight: 700; }
+    .footer-link {
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+      display: block;
+      transition: var(--transition-fast);
+      text-decoration: none;
+    }
+    .footer-link:hover { color: var(--primary-600); transform: translateX(4px); }
+
+    .social-links { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+    .social-link {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: var(--transition-fast);
+      text-decoration: none;
+    }
+    .social-link:hover {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      text-align: center;
+      color: var(--text-tertiary);
+      font-size: 0.875rem;
+    }
+    .footer-legal { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .footer-legal a { color: var(--text-tertiary); transition: var(--transition-fast); text-decoration: none; }
+    .footer-legal a:hover { color: var(--primary-600); }
+
+    /* Back-to-top */
+    .back-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-xl);
+      border: 0;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1), transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1500;
+      pointer-events: none;
+    }
+    .back-top.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .back-top:hover {
+      background: linear-gradient(135deg, var(--primary-700), var(--primary-500));
+      transform: translateY(-4px);
+    }
+    .back-top:focus-visible { outline: none; box-shadow: var(--ring); }
+    [data-theme="dark"] .back-top {
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25), 0 10px 10px -5px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Mobile nav panel */
+    @media (max-width: 768px) {
+      .navbar-collapse {
+        background: var(--bg-surface);
+        border-radius: var(--radius-lg);
+        padding: 1rem;
+        margin-top: 1rem;
+        box-shadow: var(--shadow-xl);
+      }
+      :root { --navbar-height: 78px; }
+      .marquee-item { font-size: 0.9rem; }
+      .mobile-controls { gap: 4px; }
+      .theme-toggle { width: 40px; height: 40px; }
+      .navbar-toggler { padding: 6px 10px; }
+      .section-subtitle { font-size: 1.125rem; }
+      .hero-media{ min-height: 300px; }
+    }
+  </style>
+
+  <!-- Structured data (basic) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Digital Marketing Strategy",
+    "provider": {
+      "@type": "Organization",
+      "name": "Nas Digital by Creative Studio"
+    },
+    "serviceType": "Digital Marketing",
+    "areaServed": "Worldwide",
+    "description": "Campaign strategy, creative systems, content planning, and conversion-first execution that supports growth and measurable results."
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Top Running Marquee -->
+  <div class="top-marquee" aria-label="Nas Digital announcement">
+    <div class="container-fluid px-0">
+      <a href="contact.html" title="Start with Nas Digital">
+        <div class="marquee-track">
+          <div class="marquee-item">
+            <span class="marquee-dot"></span>
+            Build premium content, scale your brand, grow faster with Nas Digital.
+          </div>
+          <div class="marquee-item">
+            <span class="marquee-dot"></span>
+            Build premium content, scale your brand, grow faster with Nas Digital.
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html" aria-label="Nas Digital Home">
+        <img src="logo.png" alt="Nas Digital Logo" class="brand-logo-img" />
+      </a>
+
+      <div class="mobile-controls d-lg-none">
+        <button class="theme-toggle theme-toggle-mobile" id="themeToggleMobile" type="button" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Open menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="process.html">Process</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="testimonials.html">Testimonials</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2 d-none d-lg-flex">
+          <button class="theme-toggle" id="themeToggleDesktop" type="button" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+          </button>
+          <a href="contact.html" class="nav-link nav-highlight">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="service-hero" id="top">
+    <div class="hero-bg-pattern"></div>
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7 animate-on-scroll">
+          <div class="hero-badge">
+            <span class="dot"></span>
+            <span>Service 04: Conversion First Marketing</span>
+          </div>
+
+          <h1 class="display-2 mb-3">
+            Digital <span class="text-gradient">Marketing</span> Strategy
+          </h1>
+
+          <p class="hero-lead mb-4">
+            Build a clear growth plan, a repeatable creative system, and campaigns designed to convert.
+            We focus on clarity, consistent execution, and measurable performance.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#overview" class="btn btn-primary">
+              <i class="fas fa-layer-group"></i> View Deliverables
+            </a>
+            <a href="contact.html" class="btn btn-secondary">
+              <i class="fas fa-paper-plane"></i> Request a Quote
+            </a>
+            <a href="services.html#digital-marketing" class="btn btn-soft">
+              <i class="fas fa-arrow-left"></i> Back to Services
+            </a>
+          </div>
+
+          <div class="pill-row">
+            <span class="pill"><i class="fas fa-check"></i> Positioning + offer</span>
+            <span class="pill"><i class="fas fa-check"></i> Content plan</span>
+            <span class="pill"><i class="fas fa-check"></i> Creative system</span>
+            <span class="pill"><i class="fas fa-check"></i> KPI tracking</span>
+          </div>
+        </div>
+
+        <div class="col-lg-5 animate-on-scroll" style="animation-delay: 0.1s;">
+          <!-- Image required:
+               service-04-hero.jpg
+               If you do not have it, use any placeholder image with same filename.
+          -->
+          <div class="hero-media">
+            <img src="service-04-hero.jpg" alt="Digital Marketing Strategy Visual" />
+            <div class="hero-media-badge">
+              <i class="fas fa-chart-line"></i>
+              Performance, clarity, consistency
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- OVERVIEW -->
+  <section class="page-section" id="overview" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-12">
+          <div class="info-card animate-on-scroll">
+            <div class="info-head">
+              <div class="info-title-row">
+                <div class="info-ico"><i class="fas fa-bullseye"></i></div>
+                <div>
+                  <h2 class="display-3 mb-2">What you get</h2>
+                  <p>
+                    A conversion-first marketing system that aligns your offer, content, and distribution.
+                    We turn ideas into a structured plan, then execute with clean creative and clear measurement.
+                  </p>
+                  <div class="pill-row">
+                    <span class="pill"><i class="fas fa-check"></i> Strategy map</span>
+                    <span class="pill"><i class="fas fa-check"></i> Creative templates</span>
+                    <span class="pill"><i class="fas fa-check"></i> Channel plan</span>
+                    <span class="pill"><i class="fas fa-check"></i> Reporting cadence</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-body">
+              <div class="feature-grid">
+                <div class="feature">
+                  <div class="ico"><i class="fas fa-compass"></i></div>
+                  <div>
+                    <h5>Clear direction</h5>
+                    <p>We define audience, positioning, and the offer path so your marketing stays consistent.</p>
+                  </div>
+                </div>
+
+                <div class="feature">
+                  <div class="ico"><i class="fas fa-rectangle-ad"></i></div>
+                  <div>
+                    <h5>Creative system</h5>
+                    <p>Repeatable creatives, hooks, and formats that scale without losing brand quality.</p>
+                  </div>
+                </div>
+
+                <div class="feature">
+                  <div class="ico"><i class="fas fa-calendar-days"></i></div>
+                  <div>
+                    <h5>Content planning</h5>
+                    <p>Monthly plan with topics, formats, and distribution so you can publish consistently.</p>
+                  </div>
+                </div>
+
+                <div class="feature">
+                  <div class="ico"><i class="fas fa-chart-simple"></i></div>
+                  <div>
+                    <h5>Tracking and improvement</h5>
+                    <p>KPIs, reporting, and iteration cycles built into the workflow.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="checklist">
+                <div class="check-item">
+                  <div class="check-badge"><i class="fas fa-check"></i></div>
+                  <div>
+                    <strong>Positioning and offer clarity</strong>
+                    <span>Message rules and decision path aligned to real customer intent.</span>
+                  </div>
+                </div>
+
+                <div class="check-item">
+                  <div class="check-badge"><i class="fas fa-check"></i></div>
+                  <div>
+                    <strong>Channel strategy</strong>
+                    <span>Choose the right channels and define what success looks like per channel.</span>
+                  </div>
+                </div>
+
+                <div class="check-item">
+                  <div class="check-badge"><i class="fas fa-check"></i></div>
+                  <div>
+                    <strong>Creative templates and guidelines</strong>
+                    <span>Reusable formats for ads, reels, carousels, and landing sections.</span>
+                  </div>
+                </div>
+
+                <div class="check-item">
+                  <div class="check-badge"><i class="fas fa-check"></i></div>
+                  <div>
+                    <strong>Reporting cadence</strong>
+                    <span>Weekly snapshot plus monthly deep review with next-step actions.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-3 mt-4">
+                <a href="#packages" class="btn btn-primary"><i class="fas fa-tags"></i> View Packages</a>
+                <a href="#process" class="btn btn-secondary"><i class="fas fa-diagram-project"></i> Our Process</a>
+                <a href="contact.html" class="btn btn-soft"><i class="fas fa-sparkles"></i> Get a Recommendation</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERABLES -->
+  <section class="page-section" id="deliverables" style="background: var(--bg-primary);">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="display-3 section-title animate-on-scroll">Core deliverables</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+            These are the building blocks we deliver so your marketing stays consistent, measurable, and scalable.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-12">
+          <div class="info-card animate-on-scroll" style="animation-delay: 0.2s;">
+            <div class="info-head">
+              <div class="info-title-row">
+                <div class="info-ico"><i class="fas fa-clipboard-list"></i></div>
+                <div>
+                  <h3 class="mb-2">Marketing system checklist</h3>
+                  <p>
+                    A structured set of assets and rules that keeps content aligned to conversion goals.
+                  </p>
+                  <div class="pill-row">
+                    <span class="pill"><i class="fas fa-check"></i> Messaging rules</span>
+                    <span class="pill"><i class="fas fa-check"></i> Content pillars</span>
+                    <span class="pill"><i class="fas fa-check"></i> Funnel path</span>
+                    <span class="pill"><i class="fas fa-check"></i> KPI list</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-body">
+              <div class="feature-grid">
+                <div class="feature">
+                  <div class="ico"><i class="fas fa-message"></i></div>
+                  <div>
+                    <h5>Messaging matrix</h5>
+                    <p>Offers, objections, outcomes, proof points, and hook angles documented.</p>
+                  </div>
+                </div>
+
+                <div class="feature">
+                  <div class="ico"><i class="fas fa-layer-group"></i></div>
+                  <div>
+                    <h5>Creative system pack</h5>
+                    <p>Templates for ads, short form, carousels, thumbnails, and landing sections.</p>
+                  </div>
+                </div>
+
+                <div class="feature">
+                  <div class="ico"><i class="fas fa-calendar-check"></i></div>
+                  <div>
+                    <h5>Content calendar</h5>
+                    <p>Plan that maps topics, formats, publishing cadence, and distribution steps.</p>
+                  </div>
+                </div>
+
+                <div class="feature">
+                  <div class="ico"><i class="fas fa-chart-line"></i></div>
+                  <div>
+                    <h5>Performance dashboard</h5>
+                    <p>Simple reporting with KPIs, trend notes, and action recommendations.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="checklist">
+                <div class="check-item">
+                  <div class="check-badge"><i class="fas fa-check"></i></div>
+                  <div>
+                    <strong>Offer flow and landing structure</strong>
+                    <span>Section order, content hierarchy, and conversion CTAs mapped.</span>
+                  </div>
+                </div>
+
+                <div class="check-item">
+                  <div class="check-badge"><i class="fas fa-check"></i></div>
+                  <div>
+                    <strong>Channel playbook</strong>
+                    <span>What to publish, where, how often, and how to measure.</span>
+                  </div>
+                </div>
+
+                <div class="check-item">
+                  <div class="check-badge"><i class="fas fa-check"></i></div>
+                  <div>
+                    <strong>Creative QA rules</strong>
+                    <span>Consistency checks for brand, clarity, hook strength, and formatting.</span>
+                  </div>
+                </div>
+
+                <div class="check-item">
+                  <div class="check-badge"><i class="fas fa-check"></i></div>
+                  <div>
+                    <strong>Iteration plan</strong>
+                    <span>What we test next and what we keep based on performance signals.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-3 mt-4">
+                <a href="portfolio.html" class="btn btn-secondary"><i class="fas fa-briefcase"></i> See Examples</a>
+                <a href="contact.html" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Request a Quote</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="page-section" id="process" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="display-3 section-title animate-on-scroll">How we deliver</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+            A clean, repeatable workflow designed for speed, clarity, and measurable progress.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-12">
+          <div class="info-card animate-on-scroll" style="animation-delay: 0.2s;">
+            <div class="info-head">
+              <div class="info-title-row">
+                <div class="info-ico"><i class="fas fa-diagram-project"></i></div>
+                <div>
+                  <h3 class="mb-2">Four step workflow</h3>
+                  <p>
+                    We align strategy, build creative systems, launch with discipline, and improve using performance signals.
+                  </p>
+                  <div class="pill-row">
+                    <span class="pill"><i class="fas fa-check"></i> Strategy</span>
+                    <span class="pill"><i class="fas fa-check"></i> Creative</span>
+                    <span class="pill"><i class="fas fa-check"></i> Launch</span>
+                    <span class="pill"><i class="fas fa-check"></i> Improve</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-body">
+              <div class="steps">
+                <div class="step">
+                  <div class="step-top">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="step-num">01</div>
+                      <h5>Discovery and strategy map</h5>
+                    </div>
+                    <i class="fas fa-compass" style="color: var(--primary-600); position: relative;"></i>
+                  </div>
+                  <p>Define your audience, offer, messaging rules, and the path to conversion.</p>
+                </div>
+
+                <div class="step">
+                  <div class="step-top">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="step-num">02</div>
+                      <h5>Creative system build</h5>
+                    </div>
+                    <i class="fas fa-layer-group" style="color: var(--primary-600); position: relative;"></i>
+                  </div>
+                  <p>Create reusable templates, hooks, and content formats for consistency.</p>
+                </div>
+
+                <div class="step">
+                  <div class="step-top">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="step-num">03</div>
+                      <h5>Execution and launch</h5>
+                    </div>
+                    <i class="fas fa-rocket" style="color: var(--primary-600); position: relative;"></i>
+                  </div>
+                  <p>Publish on schedule, run campaigns, and keep assets aligned to KPIs.</p>
+                </div>
+
+                <div class="step">
+                  <div class="step-top">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="step-num">04</div>
+                      <h5>Measure and improve</h5>
+                    </div>
+                    <i class="fas fa-chart-line" style="color: var(--primary-600); position: relative;"></i>
+                  </div>
+                  <p>Report results, identify what works, and iterate with focused tests.</p>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-3 mt-4">
+                <a href="#packages" class="btn btn-primary"><i class="fas fa-tags"></i> Choose a Package</a>
+                <a href="#faq" class="btn btn-secondary"><i class="fas fa-circle-question"></i> Read FAQs</a>
+                <a href="contact.html" class="btn btn-soft"><i class="fas fa-calendar-check"></i> Start Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="page-section" id="packages" style="background: var(--bg-primary);">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="display-3 section-title animate-on-scroll">Packages</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+            Choose a starting point. We can scale up based on your goals, timeline, and channels.
+          </p>
+        </div>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-card animate-on-scroll" style="animation-delay: 0.15s;">
+          <div class="price-head">
+            <span class="price-tag"><i class="fas fa-seedling"></i> Starter</span>
+            <div class="price-name">Foundation Setup</div>
+            <div class="price-desc">Best for new campaigns and teams that need clarity fast.</div>
+          </div>
+          <div class="price-body">
+            <ul class="price-list">
+              <li><i class="fas fa-check"></i> Audience, offer, messaging map</li>
+              <li><i class="fas fa-check"></i> 2 content pillars + weekly plan</li>
+              <li><i class="fas fa-check"></i> 6 creative templates</li>
+              <li><i class="fas fa-check"></i> KPI list + reporting format</li>
+              <li><i class="fas fa-check"></i> Setup call + delivery summary</li>
+            </ul>
+          </div>
+          <div class="price-actions">
+            <a href="contact.html" class="btn btn-secondary"><i class="fas fa-paper-plane"></i> Request Quote</a>
+            <a href="#faq" class="btn btn-soft"><i class="fas fa-circle-question"></i> Package FAQs</a>
+          </div>
+        </div>
+
+        <div class="price-card featured animate-on-scroll" style="animation-delay: 0.2s;">
+          <div class="price-head">
+            <span class="price-tag"><i class="fas fa-bolt"></i> Growth</span>
+            <div class="price-name">Strategy + Execution</div>
+            <div class="price-desc">Best for brands that want consistent publishing and performance checks.</div>
+          </div>
+          <div class="price-body">
+            <ul class="price-list">
+              <li><i class="fas fa-check"></i> Full content plan (monthly)</li>
+              <li><i class="fas fa-check"></i> Creative system pack (12 templates)</li>
+              <li><i class="fas fa-check"></i> Channel playbook (2 channels)</li>
+              <li><i class="fas fa-check"></i> Weekly performance snapshot</li>
+              <li><i class="fas fa-check"></i> Improvement plan with test list</li>
+            </ul>
+          </div>
+          <div class="price-actions">
+            <a href="contact.html" class="btn btn-primary"><i class="fas fa-sparkles"></i> Choose Growth</a>
+            <a href="portfolio.html" class="btn btn-secondary"><i class="fas fa-briefcase"></i> See Work</a>
+          </div>
+        </div>
+
+        <div class="price-card animate-on-scroll" style="animation-delay: 0.25s;">
+          <div class="price-head">
+            <span class="price-tag"><i class="fas fa-crown"></i> Scale</span>
+            <div class="price-name">Campaign System</div>
+            <div class="price-desc">Best for teams that run multiple creatives and need faster iteration.</div>
+          </div>
+          <div class="price-body">
+            <ul class="price-list">
+              <li><i class="fas fa-check"></i> Creative system + hook library</li>
+              <li><i class="fas fa-check"></i> Channel plan (3 channels)</li>
+              <li><i class="fas fa-check"></i> Funnel review + landing structure</li>
+              <li><i class="fas fa-check"></i> Reporting dashboard + insights</li>
+              <li><i class="fas fa-check"></i> Test plan and scale decisions</li>
+            </ul>
+          </div>
+          <div class="price-actions">
+            <a href="contact.html" class="btn btn-secondary"><i class="fas fa-paper-plane"></i> Request Quote</a>
+            <a href="#related" class="btn btn-soft"><i class="fas fa-arrow-right"></i> Related Services</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="page-section" id="faq" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="display-3 section-title animate-on-scroll">FAQs</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+            Common questions about scope, timelines, and how we work.
+          </p>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="faq animate-on-scroll" style="animation-delay: 0.2s;">
+            <div class="accordion" id="faqAcc">
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="q1">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#a1" aria-expanded="true" aria-controls="a1">
+                    What do you need from me to start?
+                  </button>
+                </h2>
+                <div id="a1" class="accordion-collapse collapse show" aria-labelledby="q1" data-bs-parent="#faqAcc">
+                  <div class="accordion-body">
+                    We start with your goal, target audience, current offers, and any existing assets.
+                    If you have past performance data, that helps, but it is not required.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="q2">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2" aria-expanded="false" aria-controls="a2">
+                    Do you handle ads or only strategy?
+                  </button>
+                </h2>
+                <div id="a2" class="accordion-collapse collapse" aria-labelledby="q2" data-bs-parent="#faqAcc">
+                  <div class="accordion-body">
+                    We can do strategy only, or strategy plus execution. Execution can include creative planning,
+                    content production coordination, and campaign structure. Specific ad account operations depend on scope.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="q3">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3" aria-expanded="false" aria-controls="a3">
+                    How long does it take to deliver the first version?
+                  </button>
+                </h2>
+                <div id="a3" class="accordion-collapse collapse" aria-labelledby="q3" data-bs-parent="#faqAcc">
+                  <div class="accordion-body">
+                    Most foundation systems are delivered in 5 to 10 business days after onboarding.
+                    Larger execution packages vary based on channels and content volume.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="q4">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a4" aria-expanded="false" aria-controls="a4">
+                    What results can you guarantee?
+                  </button>
+                </h2>
+                <div id="a4" class="accordion-collapse collapse" aria-labelledby="q4" data-bs-parent="#faqAcc">
+                  <div class="accordion-body">
+                    We do not guarantee specific revenue numbers because performance depends on budget, offer strength,
+                    market conditions, and consistency. What we do guarantee is a structured system, clean execution,
+                    and transparent reporting.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="q5">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a5" aria-expanded="false" aria-controls="a5">
+                    Can you work with my existing brand style?
+                  </button>
+                </h2>
+                <div id="a5" class="accordion-collapse collapse" aria-labelledby="q5" data-bs-parent="#faqAcc">
+                  <div class="accordion-body">
+                    Yes. We align templates and creative rules to your brand style and messaging.
+                    If you do not have a system yet, we can create a lightweight guideline for consistency.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-4 animate-on-scroll" style="animation-delay: 0.3s;">
+            <a href="contact.html" class="btn btn-primary px-5 py-3">
+              <i class="fas fa-paper-plane me-2"></i> Ask a Question
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="page-section" id="related" style="background: var(--bg-primary);">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="display-3 section-title animate-on-scroll">Related services</h2>
+          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+            Combine marketing strategy with production and web systems for stronger results.
+          </p>
+        </div>
+      </div>
+
+      <div class="rel-grid">
+        <div class="rel-card animate-on-scroll" style="animation-delay: 0.15s;">
+          <img src="service-card-01.jpg" alt="Video Editing and Production">
+          <div class="rel-overlay">
+            <h4>Video Editing and Production</h4>
+            <p>High-retention edits, clean pacing, premium motion, and delivery-ready exports.</p>
+            <a class="rel-btn" href="service-01-video-production.html">
+              <i class="fas fa-arrow-right"></i> Explore Service
+            </a>
+          </div>
+        </div>
+
+        <div class="rel-card animate-on-scroll" style="animation-delay: 0.2s;">
+          <img src="service-card-03.jpg" alt="Web Design and Development">
+          <div class="rel-overlay">
+            <h4>Web Design and Development</h4>
+            <p>Premium UI, fast pages, clean systems, and scalable front-end structures.</p>
+            <a class="rel-btn" href="service-03-web-design.html">
+              <i class="fas fa-arrow-right"></i> Explore Service
+            </a>
+          </div>
+        </div>
+
+        <div class="rel-card animate-on-scroll" style="animation-delay: 0.25s;">
+          <img src="service-card-05.jpg" alt="Mobile App Development">
+          <div class="rel-overlay">
+            <h4>Mobile App Development</h4>
+            <p>Modern UI patterns, stable builds, and smooth user flows designed to scale.</p>
+            <a class="rel-btn" href="service-05-mobile-apps.html">
+              <i class="fas fa-arrow-right"></i> Explore Service
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-5 animate-on-scroll" style="animation-delay: 0.3s;">
+        <a href="services.html" class="btn btn-primary px-5 py-3">
+          <i class="fas fa-cogs me-2"></i> View All Services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="page-section" style="background: linear-gradient(135deg, var(--primary-600), var(--primary-800)); color: #fff;">
+    <div class="container">
+      <div class="text-center animate-on-scroll" style="max-width: 900px; margin: 0 auto;">
+        <h2 class="display-3 mb-3" style="color:#fff;">Ready to launch your marketing system?</h2>
+        <p class="section-subtitle" style="color: rgba(255,255,255,0.85); margin-bottom: 2.25rem;">
+          Tell us your goal and timeline. We will reply with a clear plan, scope, and next steps.
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a href="contact.html" class="btn btn-primary" style="background:#fff; color: var(--primary-700);">
+            <i class="fas fa-calendar-check"></i> Schedule a Consultation
+          </a>
+          <a href="portfolio.html" class="btn btn-secondary" style="background: rgba(255,255,255,0.10); color:#fff; border-color: rgba(255,255,255,0.25);">
+            <i class="fas fa-briefcase"></i> View Portfolio
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-5 mb-lg-0 animate-on-scroll">
+          <div class="footer-logo">
+            <img src="logo.png" alt="Nas Digital Logo" class="brand-logo-img" />
+          </div>
+          <p class="footer-description">
+            We partner with forward-thinking businesses to build premium digital
+            experiences, structured workflows, and scalable solutions that deliver
+            measurable results and lasting impact.
+          </p>
+
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@Nasdigitalgrowth" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-4 mb-5 mb-md-0 animate-on-scroll" style="animation-delay: 0.1s;">
+          <h5 class="footer-heading">Company</h5>
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="services.html" class="footer-link">Services</a>
+          <a href="portfolio.html" class="footer-link">Portfolio</a>
+          <a href="process.html" class="footer-link">Our Process</a>
+          <a href="about.html" class="footer-link">About Us</a>
+          <a href="testimonials.html" class="footer-link">Testimonials</a>
+        </div>
+
+        <div class="col-lg-3 col-md-4 mb-5 mb-md-0 animate-on-scroll" style="animation-delay: 0.2s;">
+          <h5 class="footer-heading">Services</h5>
+          <a href="service-01-video-production.html" class="footer-link">Video Editing and Production</a>
+          <a href="service-02-photo-editing.html" class="footer-link">Photo Editing and Retouching</a>
+          <a href="service-03-web-design.html" class="footer-link">Web Design and Development</a>
+          <a href="service-04-digital-marketing.html" class="footer-link">Digital Marketing</a>
+          <a href="service-05-mobile-apps.html" class="footer-link">Mobile App Development</a>
+        </div>
+
+        <div class="col-lg-3 col-md-4 animate-on-scroll" style="animation-delay: 0.3s;">
+          <h5 class="footer-heading">Contact Information</h5>
+          <div class="mb-4">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-envelope mt-1 me-3" style="color: var(--primary-600);"></i>
+              <div>
+                <div class="fw-bold small">Email</div>
+                <a href="mailto:support@nasdigital.uk" class="footer-link">support@nasdigital.uk</a>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-phone mt-1 me-3" style="color: var(--primary-600);"></i>
+              <div>
+                <div class="fw-bold small">Phone</div>
+                <a href="tel:+447449728800" class="footer-link">+44 7449 728800</a>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start">
+              <i class="fas fa-clock mt-1 me-3" style="color: var(--primary-600);"></i>
+              <div>
+                <div class="fw-bold small">Business Hours</div>
+                <div class="text-tertiary small">Monday - Saturday: 9:00 AM - 8:00 PM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom animate-on-scroll" style="animation-delay: 0.4s;">
+        <p>© <span id="currentYear"></span> Nas Digital by Creative Studio. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="cookies.html">Cookie Policy</a>
+          <a href="sla.html">Service Level Agreement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Theme Toggle (saved)
+    const themeToggleMobile = document.getElementById('themeToggleMobile');
+    const themeToggleDesktop = document.getElementById('themeToggleDesktop');
+    const html = document.documentElement;
+
+    const setToggleIcon = (theme) => {
+      const icon = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+      const iconMobile = themeToggleMobile ? themeToggleMobile.querySelector('i') : null;
+      const iconDesktop = themeToggleDesktop ? themeToggleDesktop.querySelector('i') : null;
+      if (iconMobile) iconMobile.className = icon;
+      if (iconDesktop) iconDesktop.className = icon;
+    };
+
+    const applyTheme = (theme) => {
+      html.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      setToggleIcon(theme);
+    };
+
+    applyTheme(localStorage.getItem('theme') || 'light');
+
+    const handleThemeToggle = () => {
+      const currentTheme = html.getAttribute('data-theme') || 'light';
+      applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+    };
+
+    if (themeToggleMobile) themeToggleMobile.addEventListener('click', handleThemeToggle);
+    if (themeToggleDesktop) themeToggleDesktop.addEventListener('click', handleThemeToggle);
+
+    // Scroll animations
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, observerOptions);
+
+    const animateEls = document.querySelectorAll('.animate-on-scroll');
+    animateEls.forEach(el => observer.observe(el));
+
+    window.addEventListener('load', () => {
+      animateEls.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight - 20) el.classList.add('visible');
+      });
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      if (!navbar) return;
+      if (window.scrollY > 50) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+
+    // Current year
+    const yearEl = document.getElementById('currentYear');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    // Back to top
+    document.addEventListener('DOMContentLoaded', () => {
+      const backTopBtn = document.getElementById('backTop');
+      if (!backTopBtn) return;
+
+      const updateBackTopVisibility = () => {
+        if (window.scrollY > 300) backTopBtn.classList.add('show');
+        else backTopBtn.classList.remove('show');
+      };
+
+      updateBackTopVisibility();
+
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            updateBackTopVisibility();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+
+      backTopBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
