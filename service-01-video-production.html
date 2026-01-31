@@ -3,15 +3,11 @@
   service-01-video-production.html
   Nas Digital by Creative Studio
 
-  Matches services.html system:
-  - Top marquee + fixed navbar + theme toggle (saved)
-  - Same CSS variables, typography, buttons, animations
-  - Service hero + structured sections
-  - Portfolio showcase for Shorts/Reels + Long-form videos (cards with thumbnails + hover)
-  - CTA + footer + back-to-top
-
-  Video thumbnails use YouTube static thumbs:
-  https://i.ytimg.com/vi/<VIDEO_ID>/hqdefault.jpg
+  Videos now play on-site with embedded YouTube player in modal
+  - No redirect to YouTube
+  - Click any video to open modal with embedded player
+  - Responsive video player
+  - Mobile-friendly controls
 -->
 <html lang="en" data-theme="light">
 <head>
@@ -594,6 +590,7 @@
       background: #0b1220;
       box-shadow: var(--shadow-2xl);
       transform: translateZ(0);
+      cursor: pointer;
     }
 
     .video-media{
@@ -660,6 +657,7 @@
       border: 1px solid rgba(255,255,255,0.35);
       box-shadow: 0 18px 40px rgba(0,0,0,0.35);
       transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1), opacity 280ms cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
     }
 
     .video-bottom{
@@ -705,6 +703,7 @@
       color: #0b1220;
       transition: transform 0.25s ease, opacity 0.25s ease;
       border: 1px solid rgba(255,255,255,0.35);
+      cursor: pointer;
     }
     .video-btn:hover{ transform: translateY(-2px); opacity: 0.95; color: #0b1220; }
 
@@ -715,6 +714,151 @@
       .video-media img, .play-chip { transition: none; }
       .video-card:hover .video-media img { transform: none; }
       .video-card:hover .play-chip { transform: none; }
+    }
+
+    /* VIDEO MODAL */
+    .video-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .video-modal.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .video-modal-content {
+      position: relative;
+      width: 100%;
+      max-width: 1100px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+      transform: scale(0.95);
+      transition: transform 0.3s ease;
+    }
+
+    .video-modal.active .video-modal-content {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2rem;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-title {
+      font-weight: 800;
+      font-size: 1.35rem;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .close-modal {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: var(--radius-md);
+      transition: var(--transition-fast);
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-modal:hover {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--error);
+    }
+
+    .modal-body {
+      position: relative;
+      padding: 0;
+    }
+
+    .video-player-container {
+      position: relative;
+      width: 100%;
+      background: #000;
+    }
+
+    .video-player {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+      display: block;
+    }
+
+    .video-player.short {
+      aspect-ratio: 9 / 16;
+      max-height: 80vh;
+    }
+
+    .modal-footer {
+      padding: 1.5rem 2rem;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .modal-description {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 768px) {
+      .video-modal {
+        padding: 10px;
+      }
+      
+      .video-modal-content {
+        max-width: 100%;
+        border-radius: var(--radius-lg);
+      }
+      
+      .modal-header {
+        padding: 1rem;
+      }
+      
+      .modal-title {
+        font-size: 1.1rem;
+      }
+      
+      .modal-footer {
+        padding: 1rem;
+      }
+      
+      .video-player.short {
+        max-height: 70vh;
+      }
     }
 
     /* Footer */
@@ -872,6 +1016,39 @@
       </div>
     </div>
   </nav>
+
+  <!-- VIDEO MODAL -->
+  <div class="video-modal" id="videoModal">
+    <div class="video-modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalVideoTitle">Video Player</h3>
+        <button class="close-modal" id="closeModal" aria-label="Close video">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="video-player-container">
+          <iframe class="video-player" id="youtubePlayer" 
+                  frameborder="0" 
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                  allowfullscreen
+                  title="YouTube video player">
+          </iframe>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <p class="modal-description" id="modalVideoDescription">Video description will appear here.</p>
+        <div class="modal-actions">
+          <button class="btn btn-primary" onclick="openOnYouTube()">
+            <i class="fab fa-youtube"></i> Open on YouTube
+          </button>
+          <button class="btn btn-secondary" onclick="copyVideoLink()">
+            <i class="fas fa-link"></i> Copy Link
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- HERO -->
   <header class="page-hero" id="top">
@@ -1069,7 +1246,7 @@
         <div class="col-lg-8 mx-auto text-center">
           <h2 class="display-3 section-title animate-on-scroll">Work Examples</h2>
           <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
-            Real edits we delivered. Click to watch on YouTube.
+            Click any video to play directly on this page. No redirects.
           </p>
         </div>
       </div>
@@ -1090,7 +1267,7 @@
 
       <div class="video-grid animate-on-scroll" style="animation-delay: 0.15s;">
         <!-- Short 1 -->
-        <div class="video-card">
+        <div class="video-card" data-video-id="blE_bkxkk4U" data-video-type="short" data-video-title="The 2026 Passive Income Machine" data-video-description="Hook-first pacing, captions, and motion polish for maximum retention.">
           <div class="video-media short">
             <img src="https://i.ytimg.com/vi/blE_bkxkk4U/hqdefault.jpg" alt="The 2026 Passive Income Machine thumbnail" loading="lazy">
             <div class="video-overlay">
@@ -1102,9 +1279,9 @@
                 <p class="video-title">The 2026 Passive Income Machine</p>
                 <p class="video-sub">Hook-first pacing, captions, and motion polish.</p>
                 <div class="video-actions">
-                  <a class="video-btn" href="https://youtube.com/shorts/blE_bkxkk4U?si=LS7aIdbLbZB0ztVT" target="_blank" rel="noopener">
-                    <i class="fas fa-arrow-up-right-from-square"></i> Watch
-                  </a>
+                  <button class="video-btn watch-video-btn" data-video-id="blE_bkxkk4U" data-video-type="short">
+                    <i class="fas fa-play"></i> Play Video
+                  </button>
                 </div>
               </div>
             </div>
@@ -1112,7 +1289,7 @@
         </div>
 
         <!-- Short 2 -->
-        <div class="video-card">
+        <div class="video-card" data-video-id="zlqX7vghHSs" data-video-type="short" data-video-title="90% of People Never Learn How to Invest Properly" data-video-description="Rhythm edits, emphasis captions, and clean finish for investment education content.">
           <div class="video-media short">
             <img src="https://i.ytimg.com/vi/zlqX7vghHSs/hqdefault.jpg" alt="90% of People Never Learn How to Invest Properly thumbnail" loading="lazy">
             <div class="video-overlay">
@@ -1124,9 +1301,9 @@
                 <p class="video-title">90% of People Never Learn How to Invest Properly</p>
                 <p class="video-sub">Rhythm edits, emphasis captions, clean finish.</p>
                 <div class="video-actions">
-                  <a class="video-btn" href="https://youtube.com/shorts/zlqX7vghHSs?si=gl3oJGciGBtcjbR0" target="_blank" rel="noopener">
-                    <i class="fas fa-arrow-up-right-from-square"></i> Watch
-                  </a>
+                  <button class="video-btn watch-video-btn" data-video-id="zlqX7vghHSs" data-video-type="short">
+                    <i class="fas fa-play"></i> Play Video
+                  </button>
                 </div>
               </div>
             </div>
@@ -1134,7 +1311,7 @@
         </div>
 
         <!-- Short 3 -->
-        <div class="video-card">
+        <div class="video-card" data-video-id="dofgnvs2zc8" data-video-type="short" data-video-title="Smart Business to Start in 2026" data-video-description="Fast cuts, clear message flow, and visual punch for business startup content.">
           <div class="video-media short">
             <img src="https://i.ytimg.com/vi/dofgnvs2zc8/hqdefault.jpg" alt="One of the smartest businesses to start 2026 thumbnail" loading="lazy">
             <div class="video-overlay">
@@ -1146,9 +1323,9 @@
                 <p class="video-title">Smart Business to Start in 2026</p>
                 <p class="video-sub">Fast cuts, clear message flow, visual punch.</p>
                 <div class="video-actions">
-                  <a class="video-btn" href="https://youtube.com/shorts/dofgnvs2zc8?si=SjdtV9Rfrgz1seso" target="_blank" rel="noopener">
-                    <i class="fas fa-arrow-up-right-from-square"></i> Watch
-                  </a>
+                  <button class="video-btn watch-video-btn" data-video-id="dofgnvs2zc8" data-video-type="short">
+                    <i class="fas fa-play"></i> Play Video
+                  </button>
                 </div>
               </div>
             </div>
@@ -1156,7 +1333,7 @@
         </div>
 
         <!-- Short 4 -->
-        <div class="video-card">
+        <div class="video-card" data-video-id="K8PcNsQyEMs" data-video-type="short" data-video-title="Make 10K in 30 Days, Starting from Scratch" data-video-description="Captions, motion accents, and clean delivery for income-focused content.">
           <div class="video-media short">
             <img src="https://i.ytimg.com/vi/K8PcNsQyEMs/hqdefault.jpg" alt="Make 10K in 30 Days thumbnail" loading="lazy">
             <div class="video-overlay">
@@ -1168,9 +1345,9 @@
                 <p class="video-title">Make 10K in 30 Days, Starting from Scratch</p>
                 <p class="video-sub">Captions, motion accents, and clean delivery.</p>
                 <div class="video-actions">
-                  <a class="video-btn" href="https://youtube.com/shorts/K8PcNsQyEMs?si=CzDnOnJvCtwkZZMd" target="_blank" rel="noopener">
-                    <i class="fas fa-arrow-up-right-from-square"></i> Watch
-                  </a>
+                  <button class="video-btn watch-video-btn" data-video-id="K8PcNsQyEMs" data-video-type="short">
+                    <i class="fas fa-play"></i> Play Video
+                  </button>
                 </div>
               </div>
             </div>
@@ -1194,7 +1371,7 @@
 
       <div class="video-grid animate-on-scroll" style="animation-delay: 0.15s;">
         <!-- Video 1 -->
-        <div class="video-card">
+        <div class="video-card" data-video-id="G_SHJOM22h0" data-video-type="long" data-video-title="The Quiet Prison Most Adults Never Escape" data-video-description="Story pacing, sound polish, and retention-focused rhythm for long-form content.">
           <div class="video-media">
             <img src="https://i.ytimg.com/vi/G_SHJOM22h0/hqdefault.jpg" alt="The Quiet Prison Most Adults Never Escape thumbnail" loading="lazy">
             <div class="video-overlay">
@@ -1206,9 +1383,9 @@
                 <p class="video-title">The Quiet Prison Most Adults Never Escape</p>
                 <p class="video-sub">Story pacing, sound polish, and retention-focused rhythm.</p>
                 <div class="video-actions">
-                  <a class="video-btn" href="https://youtu.be/G_SHJOM22h0?si=SJ8X4PMf5LHev6eh" target="_blank" rel="noopener">
-                    <i class="fas fa-arrow-up-right-from-square"></i> Watch
-                  </a>
+                  <button class="video-btn watch-video-btn" data-video-id="G_SHJOM22h0" data-video-type="long">
+                    <i class="fas fa-play"></i> Play Video
+                  </button>
                 </div>
               </div>
             </div>
@@ -1216,7 +1393,7 @@
         </div>
 
         <!-- Video 2 -->
-        <div class="video-card">
+        <div class="video-card" data-video-id="gnsqduKLuqg" data-video-type="long" data-video-title="Motivation Won't Save You | Discipline Always Wins" data-video-description="Clarity edits, punch cuts, and clean on-screen emphasis for motivational content.">
           <div class="video-media">
             <img src="https://i.ytimg.com/vi/gnsqduKLuqg/hqdefault.jpg" alt="Motivation Won't Save You thumbnail" loading="lazy">
             <div class="video-overlay">
@@ -1228,9 +1405,9 @@
                 <p class="video-title">Motivation Won't Save You | Discipline Always Wins</p>
                 <p class="video-sub">Clarity edits, punch cuts, and clean on-screen emphasis.</p>
                 <div class="video-actions">
-                  <a class="video-btn" href="https://youtu.be/gnsqduKLuqg?si=9FmTQzq4YXyx3HZo" target="_blank" rel="noopener">
-                    <i class="fas fa-arrow-up-right-from-square"></i> Watch
-                  </a>
+                  <button class="video-btn watch-video-btn" data-video-id="gnsqduKLuqg" data-video-type="long">
+                    <i class="fas fa-play"></i> Play Video
+                  </button>
                 </div>
               </div>
             </div>
@@ -1238,7 +1415,7 @@
         </div>
 
         <!-- Video 3 -->
-        <div class="video-card">
+        <div class="video-card" data-video-id="xiPgAnLmdjw" data-video-type="long" data-video-title="5 Daily Habits of Successful Builders" data-video-description="Tempo control, engaging visuals, and export-ready finish for educational content.">
           <div class="video-media">
             <img src="https://i.ytimg.com/vi/xiPgAnLmdjw/hqdefault.jpg" alt="5 Daily Habits of SUCCESSFUL Builders thumbnail" loading="lazy">
             <div class="video-overlay">
@@ -1250,9 +1427,9 @@
                 <p class="video-title">5 Daily Habits of Successful Builders</p>
                 <p class="video-sub">Tempo control, engaging visuals, and export-ready finish.</p>
                 <div class="video-actions">
-                  <a class="video-btn" href="https://youtu.be/xiPgAnLmdjw?si=O1PQIO7SqF_pqiNg" target="_blank" rel="noopener">
-                    <i class="fas fa-arrow-up-right-from-square"></i> Watch
-                  </a>
+                  <button class="video-btn watch-video-btn" data-video-id="xiPgAnLmdjw" data-video-type="long">
+                    <i class="fas fa-play"></i> Play Video
+                  </button>
                 </div>
               </div>
             </div>
@@ -1463,6 +1640,108 @@
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
+    });
+
+    // VIDEO MODAL SYSTEM
+    const videoModal = document.getElementById('videoModal');
+    const youtubePlayer = document.getElementById('youtubePlayer');
+    const closeModal = document.getElementById('closeModal');
+    const modalVideoTitle = document.getElementById('modalVideoTitle');
+    const modalVideoDescription = document.getElementById('modalVideoDescription');
+    let currentVideoId = '';
+    let currentVideoType = '';
+
+    // Function to open video modal
+    function openVideoModal(videoId, videoType, videoTitle, videoDescription) {
+      currentVideoId = videoId;
+      currentVideoType = videoType;
+      
+      // Update modal content
+      modalVideoTitle.textContent = videoTitle;
+      modalVideoDescription.textContent = videoDescription;
+      
+      // Set iframe source
+      const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
+      youtubePlayer.src = embedUrl;
+      
+      // Set aspect ratio class
+      youtubePlayer.className = videoType === 'short' ? 'video-player short' : 'video-player';
+      
+      // Show modal
+      videoModal.classList.add('active');
+      document.body.style.overflow = 'hidden'; // Prevent scrolling
+    }
+
+    // Function to close video modal
+    function closeVideoModal() {
+      videoModal.classList.remove('active');
+      youtubePlayer.src = ''; // Stop video playback
+      document.body.style.overflow = ''; // Re-enable scrolling
+    }
+
+    // Function to open video on YouTube
+    function openOnYouTube() {
+      if (currentVideoType === 'short') {
+        window.open(`https://youtube.com/shorts/${currentVideoId}`, '_blank');
+      } else {
+        window.open(`https://youtu.be/${currentVideoId}`, '_blank');
+      }
+    }
+
+    // Function to copy video link
+    function copyVideoLink() {
+      const url = currentVideoType === 'short' 
+        ? `https://youtube.com/shorts/${currentVideoId}`
+        : `https://youtu.be/${currentVideoId}`;
+      
+      navigator.clipboard.writeText(url).then(() => {
+        // Show feedback (you could add a toast notification here)
+        alert('Video link copied to clipboard!');
+      });
+    }
+
+    // Add click events to video cards
+    document.querySelectorAll('.video-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        // Don't trigger if clicking on the watch button (it has its own handler)
+        if (!e.target.closest('.watch-video-btn')) {
+          const videoId = card.dataset.videoId;
+          const videoType = card.dataset.videoType;
+          const videoTitle = card.dataset.videoTitle;
+          const videoDescription = card.dataset.videoDescription;
+          openVideoModal(videoId, videoType, videoTitle, videoDescription);
+        }
+      });
+    });
+
+    // Add click events to watch buttons
+    document.querySelectorAll('.watch-video-btn').forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.stopPropagation(); // Prevent card click event
+        const videoId = button.dataset.videoId;
+        const videoType = button.dataset.videoType;
+        const card = button.closest('.video-card');
+        const videoTitle = card.dataset.videoTitle;
+        const videoDescription = card.dataset.videoDescription;
+        openVideoModal(videoId, videoType, videoTitle, videoDescription);
+      });
+    });
+
+    // Close modal when clicking X button
+    closeModal.addEventListener('click', closeVideoModal);
+
+    // Close modal when clicking outside content
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) {
+        closeVideoModal();
+      }
+    });
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && videoModal.classList.contains('active')) {
+        closeVideoModal();
+      }
     });
   </script>
 </body>

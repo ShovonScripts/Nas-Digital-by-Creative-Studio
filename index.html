@@ -1508,38 +1508,35 @@
     Statistics section with animated counters.
     Uses JavaScript to count up from 0 to target values.
   -->
+  <!-- Stats -->
   <section class="stats-section">
     <div class="container">
       <div class="row">
-        <!-- Stat 1 -->
         <div class="col-md-3 col-6 animate-on-scroll">
           <div class="stat-card">
-            <div class="stat-number" data-count="250">0</div>
+            <div class="stat-number" data-count="50">0</div>
             <div class="stat-label">Projects Delivered</div>
           </div>
         </div>
 
-        <!-- Stat 2 -->
         <div class="col-md-3 col-6 animate-on-scroll" style="animation-delay: 0.1s;">
           <div class="stat-card">
-            <div class="stat-number" data-count="98">0</div>
+            <div class="stat-number" data-count="100" data-suffix="%">0</div>
             <div class="stat-label">Client Satisfaction</div>
           </div>
         </div>
 
-        <!-- Stat 3 -->
         <div class="col-md-3 col-6 animate-on-scroll" style="animation-delay: 0.2s;">
           <div class="stat-card">
-            <div class="stat-number" data-count="5000">0</div>
+            <div class="stat-number" data-count="2000">0</div>
             <div class="stat-label">Hours of Expertise</div>
           </div>
         </div>
 
-        <!-- Stat 4 -->
         <div class="col-md-3 col-6 animate-on-scroll" style="animation-delay: 0.3s;">
           <div class="stat-card">
-            <div class="stat-number" data-count="24">0</div>
-            <div class="stat-label">Support Availability</div>
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Support</div>
           </div>
         </div>
       </div>
@@ -2203,7 +2200,7 @@
   -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <script>
+<script>
     // 
     // CUSTOM JAVASCRIPT FUNCTIONS
     // 
@@ -2316,10 +2313,10 @@
       else navbar.classList.remove('scrolled');
     });
 
-    // Animated counter for statistics
+    // Animated counter for statistics - FIXED VERSION
     // 
     // Animates numbers from 0 to target values in stats section.
-    const counters = document.querySelectorAll('.stat-number');
+    const counters = document.querySelectorAll('.stat-number[data-count]');
     let counterStarted = false; // Flag to prevent restarting animation
 
     // Counter animation function using requestAnimationFrame for smoothness
@@ -2328,20 +2325,22 @@
 
       counters.forEach(counter => {
         const target = Number(counter.getAttribute('data-count') || 0);
-        const current = Number(counter.innerText || 0);
+        const suffix = counter.getAttribute('data-suffix') || '';
+        const current = parseFloat(counter.innerText.replace(suffix, '')) || 0;
         const increment = target / speed;
 
         if (current < target) {
-          counter.innerText = String(Math.ceil(current + increment));
+          counter.innerText = String(Math.ceil(current + increment)) + suffix;
         } else {
-          counter.innerText = String(target);
+          counter.innerText = String(target) + suffix;
         }
       });
 
       // Check if any counters are still animating
       const stillCounting = [...counters].some(c => {
         const t = Number(c.getAttribute('data-count') || 0);
-        const v = Number(c.innerText || 0);
+        const suffix = c.getAttribute('data-suffix') || '';
+        const v = parseFloat(c.innerText.replace(suffix, '')) || 0;
         return v < t;
       });
 
