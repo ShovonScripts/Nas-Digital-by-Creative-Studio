@@ -8,6 +8,7 @@
   - Click any video to open modal with embedded player
   - Responsive video player
   - Mobile-friendly controls
+  - Marquee-style video showcases for better UX
 -->
 <html lang="en" data-theme="light">
 <head>
@@ -573,16 +574,111 @@
     }
     [data-theme="light"] .pill{ background: rgba(15,23,42,0.03); }
 
-    /* Video Showcase Cards */
-    .video-grid{
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.1rem;
+    /* VIDEO MARQUEE SECTION */
+    .marquee-section {
+      position: relative;
+      padding: 1rem 0 2rem;
+      overflow: hidden;
     }
-    @media (max-width: 992px) { .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 576px) { .video-grid { grid-template-columns: 1fr; } }
 
-    .video-card{
+    .marquee-container {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      padding: 0.5rem 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 1.5rem;
+      padding: 0.5rem 1rem;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+
+    .marquee-item {
+      flex: 0 0 auto;
+      width: 320px;
+      scroll-snap-align: start;
+    }
+
+    /* Responsive adjustments for marquee */
+    @media (max-width: 1200px) {
+      .marquee-item {
+        width: 300px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .marquee-item {
+        width: 280px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .marquee-item {
+        width: 260px;
+      }
+      .marquee-track {
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .marquee-item {
+        width: 85vw;
+        min-width: 85vw;
+      }
+      .marquee-track {
+        gap: 0.8rem;
+        padding: 0.5rem;
+      }
+    }
+
+    /* Marquee navigation buttons */
+    .marquee-nav {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .marquee-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-fast);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .marquee-btn:hover {
+      background: var(--primary-600);
+      color: white;
+      border-color: var(--primary-600);
+      transform: translateY(-2px);
+    }
+
+    .marquee-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: var(--bg-secondary);
+    }
+
+    .marquee-btn:disabled:hover {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border-color: var(--border-color);
+      transform: none;
+    }
+
+    /* Video card adjustments for marquee */
+    .video-card {
       position: relative;
       border-radius: var(--radius-xl);
       overflow: hidden;
@@ -591,18 +687,28 @@
       box-shadow: var(--shadow-2xl);
       transform: translateZ(0);
       cursor: pointer;
+      height: 100%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .video-media{
+    .video-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-2xl), 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .video-media {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       overflow: hidden;
       background: #0b1220;
     }
-    .video-media.short{ aspect-ratio: 9 / 16; }
 
-    .video-media img{
+    .video-media.short {
+      aspect-ratio: 9 / 16;
+    }
+
+    .video-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -614,7 +720,7 @@
       opacity: 0.95;
     }
 
-    .video-overlay{
+    .video-overlay {
       position: absolute;
       inset: 0;
       padding: 1rem;
@@ -624,14 +730,14 @@
       background: linear-gradient(to top, rgba(8, 12, 28, 0.92) 0%, rgba(8, 12, 28, 0.55) 45%, rgba(8, 12, 28, 0.12) 75%);
     }
 
-    .video-top{
+    .video-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
     }
 
-    .video-tag{
+    .video-tag {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
@@ -645,7 +751,7 @@
       backdrop-filter: blur(10px);
     }
 
-    .play-chip{
+    .play-chip {
       width: 44px;
       height: 44px;
       border-radius: 14px;
@@ -660,13 +766,13 @@
       pointer-events: none;
     }
 
-    .video-bottom{
+    .video-bottom {
       display: flex;
       flex-direction: column;
       gap: 0.55rem;
     }
 
-    .video-title{
+    .video-title {
       color: #fff;
       font-weight: 900;
       line-height: 1.25;
@@ -675,21 +781,21 @@
       margin: 0;
     }
 
-    .video-sub{
+    .video-sub {
       color: rgba(255,255,255,0.72);
       margin: 0;
       font-size: 0.9rem;
       line-height: 1.45;
     }
 
-    .video-actions{
+    .video-actions {
       display: flex;
       gap: 0.6rem;
       flex-wrap: wrap;
       margin-top: 0.25rem;
     }
 
-    .video-btn{
+    .video-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -705,15 +811,52 @@
       border: 1px solid rgba(255,255,255,0.35);
       cursor: pointer;
     }
-    .video-btn:hover{ transform: translateY(-2px); opacity: 0.95; color: #0b1220; }
 
-    .video-card:hover .video-media img { transform: scale(1.08); }
-    .video-card:hover .play-chip { transform: translateY(-2px); }
+    .video-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+      color: #0b1220;
+    }
+
+    .video-card:hover .video-media img {
+      transform: scale(1.08);
+    }
+
+    .video-card:hover .play-chip {
+      transform: translateY(-2px);
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      .video-media img, .play-chip { transition: none; }
-      .video-card:hover .video-media img { transform: none; }
-      .video-card:hover .play-chip { transform: none; }
+      .video-media img, .play-chip, .video-card {
+        transition: none;
+      }
+      .video-card:hover .video-media img {
+        transform: none;
+      }
+      .video-card:hover .play-chip {
+        transform: none;
+      }
+    }
+
+    /* Mobile swipe hint */
+    .mobile-swipe-hint {
+      display: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: center;
+      margin-top: 0.5rem;
+      animation: fadeInOut 2s infinite;
+    }
+
+    @keyframes fadeInOut {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-swipe-hint {
+        display: block;
+      }
     }
 
     /* VIDEO MODAL */
@@ -1239,211 +1382,447 @@
     </div>
   </section>
 
-  <!-- WORK EXAMPLES -->
-  <section class="page-section" id="work" style="background: var(--bg-secondary);">
-    <div class="container">
-      <div class="row mb-5">
-        <div class="col-lg-8 mx-auto text-center">
-          <h2 class="display-3 section-title animate-on-scroll">Work Examples</h2>
-          <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
-            Click any video to play directly on this page. No redirects.
-          </p>
-        </div>
+<!-- WORK EXAMPLES WITH MARQUEE -->
+<section class="page-section" id="work" style="background: var(--bg-secondary);">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-8 mx-auto text-center">
+        <h2 class="display-3 section-title animate-on-scroll">Work Examples</h2>
+        <p class="section-subtitle animate-on-scroll" style="animation-delay: 0.1s;">
+          Scroll horizontally or drag to view examples. Click any video to play directly on this page.
+        </p>
       </div>
+    </div>
 
-      <!-- Reels / Shorts -->
-      <div class="row mb-4">
-        <div class="col-lg-12">
-          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 animate-on-scroll" id="reels">
-            <h3 class="mb-0" style="font-size: 1.35rem; font-weight: 900;">
-              Reels and Shorts
-            </h3>
+    <!-- Reels / Shorts Marquee -->
+    <div class="row mb-4">
+      <div class="col-lg-12">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 animate-on-scroll" id="reels">
+          <h3 class="mb-0" style="font-size: 1.35rem; font-weight: 900;">
+            <i class="fas fa-bolt me-2" style="color: var(--primary-500);"></i>
+            Reels and Shorts
+          </h3>
+          <div class="d-flex align-items-center gap-2">
+            <div class="marquee-nav">
+              <button class="marquee-btn marquee-prev" data-marquee="reels">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <button class="marquee-btn marquee-next" data-marquee="reels">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
             <a href="portfolio.html" class="btn btn-soft" style="padding: 0.75rem 1.1rem;">
-              <i class="fas fa-briefcase"></i> View Portfolio Page
+              <i class="fas fa-briefcase"></i> View Portfolio
             </a>
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="video-grid animate-on-scroll" style="animation-delay: 0.15s;">
-        <!-- Short 1 -->
-        <div class="video-card" data-video-id="blE_bkxkk4U" data-video-type="short" data-video-title="The 2026 Passive Income Machine" data-video-description="Hook-first pacing, captions, and motion polish for maximum retention.">
-          <div class="video-media short">
-            <img src="https://i.ytimg.com/vi/blE_bkxkk4U/hqdefault.jpg" alt="The 2026 Passive Income Machine thumbnail" loading="lazy">
-            <div class="video-overlay">
-              <div class="video-top">
-                <span class="video-tag"><i class="fas fa-bolt"></i> Short</span>
-                <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
-              </div>
-              <div class="video-bottom">
-                <p class="video-title">The 2026 Passive Income Machine</p>
-                <p class="video-sub">Hook-first pacing, captions, and motion polish.</p>
-                <div class="video-actions">
-                  <button class="video-btn watch-video-btn" data-video-id="blE_bkxkk4U" data-video-type="short">
-                    <i class="fas fa-play"></i> Play Video
-                  </button>
+    <!-- Shorts Marquee Container -->
+    <div class="marquee-section animate-on-scroll" style="animation-delay: 0.15s;">
+      <div class="marquee-container" id="reelsMarquee">
+        <div class="marquee-track" id="reelsTrack">
+          <!-- Short 1 -->
+          <div class="marquee-item video-card" data-video-id="blE_bkxkk4U" data-video-type="short" data-video-title="The 2026 Passive Income Machine" data-video-description="Hook-first pacing, captions, and motion polish for maximum retention.">
+            <div class="video-media short">
+              <img src="https://i.ytimg.com/vi/blE_bkxkk4U/hqdefault.jpg" alt="The 2026 Passive Income Machine thumbnail" loading="lazy">
+              <div class="video-overlay">
+                <div class="video-top">
+                  <span class="video-tag"><i class="fas fa-bolt"></i> Short</span>
+                  <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="video-bottom">
+                  <p class="video-title">The 2026 Passive Income Machine</p>
+                  <p class="video-sub">Hook-first pacing, captions, and motion polish.</p>
+                  <div class="video-actions">
+                    <button class="video-btn watch-video-btn" data-video-id="blE_bkxkk4U" data-video-type="short">
+                      <i class="fas fa-play"></i> Play Video
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Short 2 -->
-        <div class="video-card" data-video-id="zlqX7vghHSs" data-video-type="short" data-video-title="90% of People Never Learn How to Invest Properly" data-video-description="Rhythm edits, emphasis captions, and clean finish for investment education content.">
-          <div class="video-media short">
-            <img src="https://i.ytimg.com/vi/zlqX7vghHSs/hqdefault.jpg" alt="90% of People Never Learn How to Invest Properly thumbnail" loading="lazy">
-            <div class="video-overlay">
-              <div class="video-top">
-                <span class="video-tag"><i class="fas fa-bolt"></i> Short</span>
-                <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
-              </div>
-              <div class="video-bottom">
-                <p class="video-title">90% of People Never Learn How to Invest Properly</p>
-                <p class="video-sub">Rhythm edits, emphasis captions, clean finish.</p>
-                <div class="video-actions">
-                  <button class="video-btn watch-video-btn" data-video-id="zlqX7vghHSs" data-video-type="short">
-                    <i class="fas fa-play"></i> Play Video
-                  </button>
+          <!-- Short 2 -->
+          <div class="marquee-item video-card" data-video-id="zlqX7vghHSs" data-video-type="short" data-video-title="90% of People Never Learn How to Invest Properly" data-video-description="Rhythm edits, emphasis captions, and clean finish for investment education content.">
+            <div class="video-media short">
+              <img src="https://i.ytimg.com/vi/zlqX7vghHSs/hqdefault.jpg" alt="90% of People Never Learn How to Invest Properly thumbnail" loading="lazy">
+              <div class="video-overlay">
+                <div class="video-top">
+                  <span class="video-tag"><i class="fas fa-bolt"></i> Short</span>
+                  <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="video-bottom">
+                  <p class="video-title">90% of People Never Learn How to Invest</p>
+                  <p class="video-sub">Rhythm edits, emphasis captions, clean finish.</p>
+                  <div class="video-actions">
+                    <button class="video-btn watch-video-btn" data-video-id="zlqX7vghHSs" data-video-type="short">
+                      <i class="fas fa-play"></i> Play Video
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Short 3 -->
-        <div class="video-card" data-video-id="dofgnvs2zc8" data-video-type="short" data-video-title="Smart Business to Start in 2026" data-video-description="Fast cuts, clear message flow, and visual punch for business startup content.">
-          <div class="video-media short">
-            <img src="https://i.ytimg.com/vi/dofgnvs2zc8/hqdefault.jpg" alt="One of the smartest businesses to start 2026 thumbnail" loading="lazy">
-            <div class="video-overlay">
-              <div class="video-top">
-                <span class="video-tag"><i class="fas fa-bolt"></i> Short</span>
-                <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
-              </div>
-              <div class="video-bottom">
-                <p class="video-title">Smart Business to Start in 2026</p>
-                <p class="video-sub">Fast cuts, clear message flow, visual punch.</p>
-                <div class="video-actions">
-                  <button class="video-btn watch-video-btn" data-video-id="dofgnvs2zc8" data-video-type="short">
-                    <i class="fas fa-play"></i> Play Video
-                  </button>
+          <!-- Short 3 -->
+          <div class="marquee-item video-card" data-video-id="dofgnvs2zc8" data-video-type="short" data-video-title="Smart Business to Start in 2026" data-video-description="Fast cuts, clear message flow, and visual punch for business startup content.">
+            <div class="video-media short">
+              <img src="https://i.ytimg.com/vi/dofgnvs2zc8/hqdefault.jpg" alt="One of the smartest businesses to start 2026 thumbnail" loading="lazy">
+              <div class="video-overlay">
+                <div class="video-top">
+                  <span class="video-tag"><i class="fas fa-bolt"></i> Short</span>
+                  <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="video-bottom">
+                  <p class="video-title">Smart Business to Start in 2026</p>
+                  <p class="video-sub">Fast cuts, clear message flow, visual punch.</p>
+                  <div class="video-actions">
+                    <button class="video-btn watch-video-btn" data-video-id="dofgnvs2zc8" data-video-type="short">
+                      <i class="fas fa-play"></i> Play Video
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Short 4 -->
-        <div class="video-card" data-video-id="K8PcNsQyEMs" data-video-type="short" data-video-title="Make 10K in 30 Days, Starting from Scratch" data-video-description="Captions, motion accents, and clean delivery for income-focused content.">
-          <div class="video-media short">
-            <img src="https://i.ytimg.com/vi/K8PcNsQyEMs/hqdefault.jpg" alt="Make 10K in 30 Days thumbnail" loading="lazy">
-            <div class="video-overlay">
-              <div class="video-top">
-                <span class="video-tag"><i class="fas fa-bolt"></i> Short</span>
-                <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
+          <!-- Short 4 -->
+          <div class="marquee-item video-card" data-video-id="K8PcNsQyEMs" data-video-type="short" data-video-title="Make 10K in 30 Days, Starting from Scratch" data-video-description="Captions, motion accents, and clean delivery for income-focused content.">
+            <div class="video-media short">
+              <img src="https://i.ytimg.com/vi/K8PcNsQyEMs/hqdefault.jpg" alt="Make 10K in 30 Days thumbnail" loading="lazy">
+              <div class="video-overlay">
+                <div class="video-top">
+                  <span class="video-tag"><i class="fas fa-bolt"></i> Short</span>
+                  <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="video-bottom">
+                  <p class="video-title">Make 10K in 30 Days from Scratch</p>
+                  <p class="video-sub">Captions, motion accents, clean delivery.</p>
+                  <div class="video-actions">
+                    <button class="video-btn watch-video-btn" data-video-id="K8PcNsQyEMs" data-video-type="short">
+                      <i class="fas fa-play"></i> Play Video
+                    </button>
+                  </div>
+                </div>
               </div>
-              <div class="video-bottom">
-                <p class="video-title">Make 10K in 30 Days, Starting from Scratch</p>
-                <p class="video-sub">Captions, motion accents, and clean delivery.</p>
-                <div class="video-actions">
-                  <button class="video-btn watch-video-btn" data-video-id="K8PcNsQyEMs" data-video-type="short">
-                    <i class="fas fa-play"></i> Play Video
-                  </button>
+            </div>
+          </div>
+
+          <!-- Short 5 -->
+          <div class="marquee-item video-card" data-video-id="Hm3f3vGMiWY" data-video-type="short" data-video-title="5 Money Principles Every Young Person Must Know" data-video-description="Clean pacing, emphasis on key points, and engaging visuals for financial education.">
+            <div class="video-media short">
+              <img src="https://i.ytimg.com/vi/Hm3f3vGMiWY/hqdefault.jpg" alt="5 Money Principles Every Young Person Must Know thumbnail" loading="lazy">
+              <div class="video-overlay">
+                <div class="video-top">
+                  <span class="video-tag"><i class="fas fa-bolt"></i> Short</span>
+                  <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="video-bottom">
+                  <p class="video-title">5 Money Principles Every Young Person Must Know</p>
+                  <p class="video-sub">Financial education with clean pacing and visuals.</p>
+                  <div class="video-actions">
+                    <button class="video-btn watch-video-btn" data-video-id="Hm3f3vGMiWY" data-video-type="short">
+                      <i class="fas fa-play"></i> Play Video
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Short 6 -->
+          <div class="marquee-item video-card" data-video-id="HoR_bbTepkw" data-video-type="short" data-video-title="Making $1M Is Easier Than $100K, Here's Why" data-video-description="Dynamic editing with emphasis on key insights and clean message delivery.">
+            <div class="video-media short">
+              <img src="https://i.ytimg.com/vi/HoR_bbTepkw/hqdefault.jpg" alt="Making $1M Is Easier Than $100K, Here's Why thumbnail" loading="lazy">
+              <div class="video-overlay">
+                <div class="video-top">
+                  <span class="video-tag"><i class="fas fa-bolt"></i> Short</span>
+                  <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="video-bottom">
+                  <p class="video-title">Making $1M Is Easier Than $100K, Here's Why</p>
+                  <p class="video-sub">Dynamic editing with emphasis on key insights.</p>
+                  <div class="video-actions">
+                    <button class="video-btn watch-video-btn" data-video-id="HoR_bbTepkw" data-video-type="short">
+                      <i class="fas fa-play"></i> Play Video
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Short 7 -->
+          <div class="marquee-item video-card" data-video-id="40YV2BXGmR0" data-video-type="short" data-video-title="Additional Short Example" data-video-description="Showcasing our editing capabilities for short-form content.">
+            <div class="video-media short">
+              <img src="https://i.ytimg.com/vi/40YV2BXGmR0/hqdefault.jpg" alt="Additional short example thumbnail" loading="lazy">
+              <div class="video-overlay">
+                <div class="video-top">
+                  <span class="video-tag"><i class="fas fa-bolt"></i> Short</span>
+                  <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="video-bottom">
+                  <p class="video-title">Additional Short Example</p>
+                  <p class="video-sub">Showcasing our editing capabilities.</p>
+                  <div class="video-actions">
+                    <button class="video-btn watch-video-btn" data-video-id="40YV2BXGmR0" data-video-type="short">
+                      <i class="fas fa-play"></i> Play Video
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+      <div class="mobile-swipe-hint">
+        <i class="fas fa-arrows-left-right me-1"></i> Swipe to see more
+      </div>
+    </div>
 
-      <!-- Long-form -->
-      <div class="row mt-5 mb-4">
-        <div class="col-lg-12">
-          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 animate-on-scroll" id="longform">
-            <h3 class="mb-0" style="font-size: 1.35rem; font-weight: 900;">
-              Long-form YouTube Edits
-            </h3>
+    <!-- Long-form Marquee -->
+    <div class="row mt-5 mb-4">
+      <div class="col-lg-12">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 animate-on-scroll" id="longform">
+          <h3 class="mb-0" style="font-size: 1.35rem; font-weight: 900;">
+            <i class="fas fa-film me-2" style="color: var(--primary-500);"></i>
+            Long-form YouTube Edits
+          </h3>
+          <div class="d-flex align-items-center gap-2">
+            <div class="marquee-nav">
+              <button class="marquee-btn marquee-prev" data-marquee="longform">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <button class="marquee-btn marquee-next" data-marquee="longform">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
             <a href="contact.html" class="btn btn-primary" style="padding: 0.75rem 1.1rem;">
               <i class="fas fa-paper-plane"></i> Request a Quote
             </a>
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="video-grid animate-on-scroll" style="animation-delay: 0.15s;">
-        <!-- Video 1 -->
-        <div class="video-card" data-video-id="G_SHJOM22h0" data-video-type="long" data-video-title="The Quiet Prison Most Adults Never Escape" data-video-description="Story pacing, sound polish, and retention-focused rhythm for long-form content.">
-          <div class="video-media">
-            <img src="https://i.ytimg.com/vi/G_SHJOM22h0/hqdefault.jpg" alt="The Quiet Prison Most Adults Never Escape thumbnail" loading="lazy">
-            <div class="video-overlay">
-              <div class="video-top">
-                <span class="video-tag"><i class="fas fa-film"></i> Long-form</span>
-                <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
-              </div>
-              <div class="video-bottom">
-                <p class="video-title">The Quiet Prison Most Adults Never Escape</p>
-                <p class="video-sub">Story pacing, sound polish, and retention-focused rhythm.</p>
-                <div class="video-actions">
-                  <button class="video-btn watch-video-btn" data-video-id="G_SHJOM22h0" data-video-type="long">
-                    <i class="fas fa-play"></i> Play Video
-                  </button>
+    <!-- Long-form Marquee Container -->
+    <div class="marquee-section animate-on-scroll" style="animation-delay: 0.15s;">
+      <div class="marquee-container" id="longformMarquee">
+        <div class="marquee-track" id="longformTrack">
+          <!-- Video 1 -->
+          <div class="marquee-item video-card" data-video-id="G_SHJOM22h0" data-video-type="long" data-video-title="The Quiet Prison Most Adults Never Escape" data-video-description="Story pacing, sound polish, and retention-focused rhythm for long-form content.">
+            <div class="video-media">
+              <img src="https://i.ytimg.com/vi/G_SHJOM22h0/hqdefault.jpg" alt="The Quiet Prison Most Adults Never Escape thumbnail" loading="lazy">
+              <div class="video-overlay">
+                <div class="video-top">
+                  <span class="video-tag"><i class="fas fa-film"></i> Long-form</span>
+                  <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="video-bottom">
+                  <p class="video-title">The Quiet Prison Most Adults Never Escape</p>
+                  <p class="video-sub">Story pacing, sound polish, and retention-focused rhythm.</p>
+                  <div class="video-actions">
+                    <button class="video-btn watch-video-btn" data-video-id="G_SHJOM22h0" data-video-type="long">
+                      <i class="fas fa-play"></i> Play Video
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Video 2 -->
-        <div class="video-card" data-video-id="gnsqduKLuqg" data-video-type="long" data-video-title="Motivation Won't Save You | Discipline Always Wins" data-video-description="Clarity edits, punch cuts, and clean on-screen emphasis for motivational content.">
-          <div class="video-media">
-            <img src="https://i.ytimg.com/vi/gnsqduKLuqg/hqdefault.jpg" alt="Motivation Won't Save You thumbnail" loading="lazy">
-            <div class="video-overlay">
-              <div class="video-top">
-                <span class="video-tag"><i class="fas fa-film"></i> Long-form</span>
-                <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
-              </div>
-              <div class="video-bottom">
-                <p class="video-title">Motivation Won't Save You | Discipline Always Wins</p>
-                <p class="video-sub">Clarity edits, punch cuts, and clean on-screen emphasis.</p>
-                <div class="video-actions">
-                  <button class="video-btn watch-video-btn" data-video-id="gnsqduKLuqg" data-video-type="long">
-                    <i class="fas fa-play"></i> Play Video
-                  </button>
+          <!-- Video 2 -->
+          <div class="marquee-item video-card" data-video-id="gnsqduKLuqg" data-video-type="long" data-video-title="Motivation Won't Save You | Discipline Always Wins" data-video-description="Clarity edits, punch cuts, and clean on-screen emphasis for motivational content.">
+            <div class="video-media">
+              <img src="https://i.ytimg.com/vi/gnsqduKLuqg/hqdefault.jpg" alt="Motivation Won't Save You thumbnail" loading="lazy">
+              <div class="video-overlay">
+                <div class="video-top">
+                  <span class="video-tag"><i class="fas fa-film"></i> Long-form</span>
+                  <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="video-bottom">
+                  <p class="video-title">Motivation Won't Save You | Discipline Always Wins</p>
+                  <p class="video-sub">Clarity edits, punch cuts, and clean on-screen emphasis.</p>
+                  <div class="video-actions">
+                    <button class="video-btn watch-video-btn" data-video-id="gnsqduKLuqg" data-video-type="long">
+                      <i class="fas fa-play"></i> Play Video
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Video 3 -->
-        <div class="video-card" data-video-id="xiPgAnLmdjw" data-video-type="long" data-video-title="5 Daily Habits of Successful Builders" data-video-description="Tempo control, engaging visuals, and export-ready finish for educational content.">
-          <div class="video-media">
-            <img src="https://i.ytimg.com/vi/xiPgAnLmdjw/hqdefault.jpg" alt="5 Daily Habits of SUCCESSFUL Builders thumbnail" loading="lazy">
-            <div class="video-overlay">
-              <div class="video-top">
-                <span class="video-tag"><i class="fas fa-film"></i> Long-form</span>
-                <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
+          <!-- Video 3 -->
+          <div class="marquee-item video-card" data-video-id="xiPgAnLmdjw" data-video-type="long" data-video-title="5 Daily Habits of Successful Builders" data-video-description="Tempo control, engaging visuals, and export-ready finish for educational content.">
+            <div class="video-media">
+              <img src="https://i.ytimg.com/vi/xiPgAnLmdjw/hqdefault.jpg" alt="5 Daily Habits of SUCCESSFUL Builders thumbnail" loading="lazy">
+              <div class="video-overlay">
+                <div class="video-top">
+                  <span class="video-tag"><i class="fas fa-film"></i> Long-form</span>
+                  <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="video-bottom">
+                  <p class="video-title">5 Daily Habits of Successful Builders</p>
+                  <p class="video-sub">Tempo control, engaging visuals, and export-ready finish.</p>
+                  <div class="video-actions">
+                    <button class="video-btn watch-video-btn" data-video-id="xiPgAnLmdjw" data-video-type="long">
+                      <i class="fas fa-play"></i> Play Video
+                    </button>
+                  </div>
+                </div>
               </div>
-              <div class="video-bottom">
-                <p class="video-title">5 Daily Habits of Successful Builders</p>
-                <p class="video-sub">Tempo control, engaging visuals, and export-ready finish.</p>
-                <div class="video-actions">
-                  <button class="video-btn watch-video-btn" data-video-id="xiPgAnLmdjw" data-video-type="long">
-                    <i class="fas fa-play"></i> Play Video
-                  </button>
+            </div>
+          </div>
+
+          <!-- Video 4 -->
+          <div class="marquee-item video-card" data-video-id="fzj-3msmRvs" data-video-type="long" data-video-title="Life Is Hard, but That's Good" data-video-description="Narrative editing with emotional pacing and visual storytelling for motivational content.">
+            <div class="video-media">
+              <img src="https://i.ytimg.com/vi/fzj-3msmRvs/hqdefault.jpg" alt="Life Is Hard, but That's Good thumbnail" loading="lazy">
+              <div class="video-overlay">
+                <div class="video-top">
+                  <span class="video-tag"><i class="fas fa-film"></i> Long-form</span>
+                  <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="video-bottom">
+                  <p class="video-title">Life Is Hard, but That's Good</p>
+                  <p class="video-sub">Narrative editing with emotional pacing and visual storytelling.</p>
+                  <div class="video-actions">
+                    <button class="video-btn watch-video-btn" data-video-id="fzj-3msmRvs" data-video-type="long">
+                      <i class="fas fa-play"></i> Play Video
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video 5 -->
+          <div class="marquee-item video-card" data-video-id="Z_tVgG4eJkU" data-video-type="long" data-video-title="Money Changes People" data-video-description="Clean editing with emphasis on message clarity and visual support for financial psychology content.">
+            <div class="video-media">
+              <img src="https://i.ytimg.com/vi/Z_tVgG4eJkU/hqdefault.jpg" alt="Money Changes People thumbnail" loading="lazy">
+              <div class="video-overlay">
+                <div class="video-top">
+                  <span class="video-tag"><i class="fas fa-film"></i> Long-form</span>
+                  <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="video-bottom">
+                  <p class="video-title">Money Changes People</p>
+                  <p class="video-sub">Clean editing with emphasis on message clarity and visual support.</p>
+                  <div class="video-actions">
+                    <button class="video-btn watch-video-btn" data-video-id="Z_tVgG4eJkU" data-video-type="long">
+                      <i class="fas fa-play"></i> Play Video
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video 6 -->
+          <div class="marquee-item video-card" data-video-id="tNV5PZNxdgI" data-video-type="long" data-video-title="How to Be Disciplined for Life" data-video-description="Structured editing with clear progression and emphasis on key takeaways for personal development content.">
+            <div class="video-media">
+              <img src="https://i.ytimg.com/vi/tNV5PZNxdgI/hqdefault.jpg" alt="How to Be Disciplined for Life thumbnail" loading="lazy">
+              <div class="video-overlay">
+                <div class="video-top">
+                  <span class="video-tag"><i class="fas fa-film"></i> Long-form</span>
+                  <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="video-bottom">
+                  <p class="video-title">How to Be Disciplined for Life</p>
+                  <p class="video-sub">Structured editing with clear progression and emphasis on key takeaways.</p>
+                  <div class="video-actions">
+                    <button class="video-btn watch-video-btn" data-video-id="tNV5PZNxdgI" data-video-type="long">
+                      <i class="fas fa-play"></i> Play Video
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video 7 -->
+          <div class="marquee-item video-card" data-video-id="Spu-ACbHUuE" data-video-type="long" data-video-title="Brokenness Isn't Bad" data-video-description="Emotional storytelling with balanced pacing and visual metaphors for inspirational content.">
+            <div class="video-media">
+              <img src="https://i.ytimg.com/vi/Spu-ACbHUuE/hqdefault.jpg" alt="Brokenness Isn't Bad thumbnail" loading="lazy">
+              <div class="video-overlay">
+                <div class="video-top">
+                  <span class="video-tag"><i class="fas fa-film"></i> Long-form</span>
+                  <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="video-bottom">
+                  <p class="video-title">Brokenness Isn't Bad</p>
+                  <p class="video-sub">Emotional storytelling with balanced pacing and visual metaphors.</p>
+                  <div class="video-actions">
+                    <button class="video-btn watch-video-btn" data-video-id="Spu-ACbHUuE" data-video-type="long">
+                      <i class="fas fa-play"></i> Play Video
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video 8 -->
+          <div class="marquee-item video-card" data-video-id="SSxX4wouwM4" data-video-type="long" data-video-title="The Art of Suffering" data-video-description="Deep narrative editing with symbolic visuals and careful audio balancing for philosophical content.">
+            <div class="video-media">
+              <img src="https://i.ytimg.com/vi/SSxX4wouwM4/hqdefault.jpg" alt="The Art of Suffering thumbnail" loading="lazy">
+              <div class="video-overlay">
+                <div class="video-top">
+                  <span class="video-tag"><i class="fas fa-film"></i> Long-form</span>
+                  <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="video-bottom">
+                  <p class="video-title">The Art of Suffering</p>
+                  <p class="video-sub">Deep narrative editing with symbolic visuals and careful audio balancing.</p>
+                  <div class="video-actions">
+                    <button class="video-btn watch-video-btn" data-video-id="SSxX4wouwM4" data-video-type="long">
+                      <i class="fas fa-play"></i> Play Video
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video 9 -->
+          <div class="marquee-item video-card" data-video-id="GGD_PbsdKvs" data-video-type="long" data-video-title="How to Be An Unstoppable Person" data-video-description="Dynamic editing with motivational pacing, impactful visuals, and clean message delivery for empowerment content.">
+            <div class="video-media">
+              <img src="https://i.ytimg.com/vi/GGD_PbsdKvs/hqdefault.jpg" alt="How to Be An Unstoppable Person thumbnail" loading="lazy">
+              <div class="video-overlay">
+                <div class="video-top">
+                  <span class="video-tag"><i class="fas fa-film"></i> Long-form</span>
+                  <span class="play-chip" aria-hidden="true"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="video-bottom">
+                  <p class="video-title">How to Be An Unstoppable Person</p>
+                  <p class="video-sub">Dynamic editing with motivational pacing, impactful visuals, and clean message delivery.</p>
+                  <div class="video-actions">
+                    <button class="video-btn watch-video-btn" data-video-id="GGD_PbsdKvs" data-video-type="long">
+                      <i class="fas fa-play"></i> Play Video
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      <div class="text-center mt-5 animate-on-scroll" style="animation-delay: 0.25s;">
-        <a href="contact.html" class="btn btn-primary px-5 py-3">
-          <i class="fas fa-paper-plane me-2"></i> Start Your Video Project
-        </a>
+      <div class="mobile-swipe-hint">
+        <i class="fas fa-arrows-left-right me-1"></i> Swipe to see more
       </div>
     </div>
-  </section>
+
+    <div class="text-center mt-5 animate-on-scroll" style="animation-delay: 0.25s;">
+      <a href="contact.html" class="btn btn-primary px-5 py-3">
+        <i class="fas fa-paper-plane me-2"></i> Start Your Video Project
+      </a>
+    </div>
+  </div>
+</section>
 
   <!-- CTA -->
   <section class="page-section" style="background: linear-gradient(135deg, var(--primary-600), var(--primary-800)); color: #fff;">
@@ -1742,6 +2121,200 @@
       if (e.key === 'Escape' && videoModal.classList.contains('active')) {
         closeVideoModal();
       }
+    });
+
+    // MARQUEE SCROLLING SYSTEM
+    class MarqueeController {
+      constructor(marqueeId) {
+        this.container = document.getElementById(marqueeId);
+        this.track = this.container.querySelector('.marquee-track');
+        this.items = Array.from(this.track.querySelectorAll('.marquee-item'));
+        this.prevBtn = document.querySelector(`.marquee-prev[data-marquee="${marqueeId.replace('Marquee', '')}"]`);
+        this.nextBtn = document.querySelector(`.marquee-next[data-marquee="${marqueeId.replace('Marquee', '')}"]`);
+        
+        this.currentPosition = 0;
+        this.itemWidth = this.items[0] ? this.items[0].offsetWidth + 24 : 344; // Width + gap
+        this.maxScroll = -((this.items.length - 1) * this.itemWidth);
+        this.isDragging = false;
+        this.startX = 0;
+        this.scrollLeft = 0;
+        this.velocity = 0;
+        this.animationId = null;
+        
+        this.init();
+      }
+      
+      init() {
+        // Add event listeners for buttons
+        if (this.prevBtn) {
+          this.prevBtn.addEventListener('click', () => this.scroll(-1));
+        }
+        
+        if (this.nextBtn) {
+          this.nextBtn.addEventListener('click', () => this.scroll(1));
+        }
+        
+        // Add touch/mouse drag support
+        this.addDragSupport();
+        
+        // Update button states
+        this.updateButtonStates();
+      }
+      
+      scroll(direction) {
+        const scrollAmount = this.itemWidth * 2; // Scroll 2 items at a time
+        this.currentPosition += scrollAmount * direction;
+        
+        // Clamp position
+        this.currentPosition = Math.max(this.maxScroll, Math.min(0, this.currentPosition));
+        
+        // Apply transform
+        this.track.style.transform = `translateX(${this.currentPosition}px)`;
+        
+        // Update button states
+        this.updateButtonStates();
+      }
+      
+      updateButtonStates() {
+        if (this.prevBtn) {
+          this.prevBtn.disabled = this.currentPosition >= 0;
+        }
+        
+        if (this.nextBtn) {
+          this.nextBtn.disabled = this.currentPosition <= this.maxScroll;
+        }
+      }
+      
+      addDragSupport() {
+        // Mouse events
+        this.container.addEventListener('mousedown', this.startDrag.bind(this));
+        this.container.addEventListener('mousemove', this.drag.bind(this));
+        this.container.addEventListener('mouseup', this.stopDrag.bind(this));
+        this.container.addEventListener('mouseleave', this.stopDrag.bind(this));
+        
+        // Touch events
+        this.container.addEventListener('touchstart', this.startDrag.bind(this));
+        this.container.addEventListener('touchmove', this.drag.bind(this));
+        this.container.addEventListener('touchend', this.stopDrag.bind(this));
+        
+        // Prevent image drag
+        this.container.addEventListener('dragstart', (e) => e.preventDefault());
+      }
+      
+      startDrag(e) {
+        this.isDragging = true;
+        this.container.style.cursor = 'grabbing';
+        this.container.style.userSelect = 'none';
+        
+        const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+        this.startX = clientX - this.container.getBoundingClientRect().left;
+        this.scrollLeft = this.currentPosition;
+        this.velocity = 0;
+        
+        if (this.animationId) {
+          cancelAnimationFrame(this.animationId);
+          this.animationId = null;
+        }
+      }
+      
+      drag(e) {
+        if (!this.isDragging) return;
+        e.preventDefault();
+        
+        const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+        const x = clientX - this.container.getBoundingClientRect().left;
+        const walk = (x - this.startX) * 2; // Scroll speed multiplier
+        this.velocity = walk;
+        
+        this.currentPosition = this.scrollLeft + walk;
+        this.track.style.transform = `translateX(${this.currentPosition}px)`;
+        
+        this.updateButtonStates();
+      }
+      
+      stopDrag() {
+        if (!this.isDragging) return;
+        
+        this.isDragging = false;
+        this.container.style.cursor = 'grab';
+        this.container.style.userSelect = 'auto';
+        
+        // Apply momentum
+        if (Math.abs(this.velocity) > 5) {
+          this.applyMomentum();
+        } else {
+          this.snapToNearest();
+        }
+      }
+      
+      applyMomentum() {
+        this.velocity *= 0.95; // Friction
+        
+        this.currentPosition += this.velocity;
+        
+        // Apply boundaries with bounce
+        if (this.currentPosition > 0) {
+          this.currentPosition = 0;
+          this.velocity = 0;
+        } else if (this.currentPosition < this.maxScroll) {
+          this.currentPosition = this.maxScroll;
+          this.velocity = 0;
+        }
+        
+        this.track.style.transform = `translateX(${this.currentPosition}px)`;
+        
+        this.updateButtonStates();
+        
+        if (Math.abs(this.velocity) > 0.5) {
+          this.animationId = requestAnimationFrame(this.applyMomentum.bind(this));
+        } else {
+          this.snapToNearest();
+        }
+      }
+      
+      snapToNearest() {
+        const itemIndex = Math.round(-this.currentPosition / this.itemWidth);
+        this.currentPosition = -Math.min(itemIndex, this.items.length - 1) * this.itemWidth;
+        this.currentPosition = Math.max(this.maxScroll, Math.min(0, this.currentPosition));
+        
+        this.track.style.transition = 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+        this.track.style.transform = `translateX(${this.currentPosition}px)`;
+        
+        // Remove transition after animation
+        setTimeout(() => {
+          this.track.style.transition = '';
+        }, 300);
+        
+        this.updateButtonStates();
+      }
+    }
+
+    // Initialize marquees when DOM is loaded
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize marquees
+      const reelsMarquee = new MarqueeController('reelsMarquee');
+      const longformMarquee = new MarqueeController('longformMarquee');
+      
+      // Set cursor style for containers
+      document.querySelectorAll('.marquee-container').forEach(container => {
+        container.style.cursor = 'grab';
+      });
+      
+      // Update marquee on window resize
+      let resizeTimeout;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+          // Recalculate item width and max scroll for both marquees
+          reelsMarquee.itemWidth = reelsMarquee.items[0] ? reelsMarquee.items[0].offsetWidth + 24 : 344;
+          reelsMarquee.maxScroll = -((reelsMarquee.items.length - 1) * reelsMarquee.itemWidth);
+          reelsMarquee.updateButtonStates();
+          
+          longformMarquee.itemWidth = longformMarquee.items[0] ? longformMarquee.items[0].offsetWidth + 24 : 344;
+          longformMarquee.maxScroll = -((longformMarquee.items.length - 1) * longformMarquee.itemWidth);
+          longformMarquee.updateButtonStates();
+        }, 250);
+      });
     });
   </script>
 </body>
