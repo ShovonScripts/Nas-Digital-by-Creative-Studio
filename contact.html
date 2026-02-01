@@ -8,6 +8,10 @@
   - Navbar matches your other pages (Home, Services, Portfolio, Process, About, Testimonials)
   - "Get Started" button still goes to contact.html
 
+  Backend:
+  - POST to contact-process.php (PHPMailer)
+  - Redirect to thanks.html on success
+
   Images required in project root:
   fav.png
   logo.png
@@ -220,7 +224,6 @@
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
-
     @keyframes btn-shine {
       0% { opacity: 1; }
       100% { opacity: 0; }
@@ -702,8 +705,8 @@
     }
     .back-top.show { opacity: 1; transform: translateY(0); }
 
-    /* Accessibility and Link Focus */
-    .back-to-top:focus-visible {
+    /* Accessibility */
+    .back-top:focus-visible {
       outline: 2px solid var(--ring, var(--primary-500));
       outline-offset: 2px;
     }
@@ -714,17 +717,10 @@
       border-radius: 2px;
     }
 
-    /* Helper classes */
-    .muted {
-      opacity: 0.6;
-    }
-
     .divider-soft {
       border-color: var(--border-color);
       opacity: 0.5;
     }
-
-
   </style>
 </head>
 
@@ -886,7 +882,8 @@
         <div class="col-lg-7 animate-on-scroll">
           <div class="card-soft">
             <div class="form-wrap">
-              <form id="contactForm" novalidate>
+              <!-- UPDATED: Backend form -->
+              <form id="contactForm" action="contact-process.php" method="post" novalidate>
                 <div class="row g-3">
                   <div class="col-md-6">
                     <label class="form-label" for="name">Full Name</label>
@@ -942,7 +939,7 @@
 
                   <div class="col-12 d-flex flex-wrap gap-3 mt-2">
                     <button class="btn btn-primary" type="submit">
-                      <i class="fas fa-paper-plane"></i> Send (opens your email)
+                      <i class="fas fa-paper-plane"></i> Send Message
                     </button>
                     <a class="btn btn-secondary" href="process.html">
                       <i class="fas fa-route"></i> View Our Process
@@ -951,8 +948,7 @@
 
                   <div class="col-12">
                     <div class="helper mb-0">
-                      This form is client-side only. On submit, it opens your email app with the message prefilled.
-                      If you want a real backend form, tell me your hosting (cPanel, WordPress, Netlify, etc.).
+                      This form sends your message securely to our inbox. If you prefer the fastest reply, WhatsApp is best.
                     </div>
                   </div>
                 </div>
@@ -1193,7 +1189,6 @@
     </div>
   </footer>
 
-
   <!-- Back to top -->
   <button class="back-top" id="backTop" type="button" aria-label="Back to top">
     <i class="fas fa-arrow-up"></i>
@@ -1278,43 +1273,19 @@
       });
     }
 
-    // Form submit: open mailto with prefilled message (client-side)
+    // Backend form validation (no mailto)
     const form = document.getElementById('contactForm');
     if (form) {
       form.addEventListener('submit', (e) => {
-        e.preventDefault();
-
         const name = document.getElementById('name').value.trim();
         const email = document.getElementById('email').value.trim();
-        const whatsapp = document.getElementById('whatsapp').value.trim();
         const service = document.getElementById('service').value;
-        const deadline = document.getElementById('deadline').value.trim();
-        const budget = document.getElementById('budget').value;
         const message = document.getElementById('message').value.trim();
 
         if (!name || !email || !service || !message) {
+          e.preventDefault();
           alert('Please fill in: Full Name, Email, Service, and Project Details.');
-          return;
         }
-
-        const subject = encodeURIComponent(`Project Inquiry - ${service}`);
-        const body = encodeURIComponent(
-`Hi Nas Digital,
-
-Name: ${name}
-Email: ${email}
-WhatsApp: ${whatsapp || 'Not provided'}
-Service: ${service}
-Deadline: ${deadline || 'Not specified'}
-Budget range: ${budget || 'Not specified'}
-
-Project details:
-${message}
-
-Thanks`
-        );
-
-        window.location.href = `mailto:support@nasdigital.uk?subject=${subject}&body=${body}`;
       });
     }
   </script>
