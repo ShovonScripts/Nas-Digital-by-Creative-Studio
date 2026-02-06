@@ -16,7 +16,7 @@
   fav.png
   logo.png
 -->
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-bs-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -114,6 +114,11 @@
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; overflow-x: hidden; font-size: 16px; }
+
+    /* IMPORTANT: helps native controls (select dropdown UI) respect dark mode */
+    html[data-theme="dark"] { color-scheme: dark; }
+    html[data-theme="light"] { color-scheme: light; }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-primary);
@@ -346,7 +351,9 @@
     .page-hero {
       padding-top: calc(var(--marquee-height) + var(--navbar-height) + 3rem);
       padding-bottom: 4rem;
-      background: radial-gradient(1200px 600px at 15% 10%, rgba(37,99,235,0.12), transparent 55%), radial-gradient(900px 450px at 85% 25%, rgba(96,165,250,0.10), transparent 60%), linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      background: radial-gradient(1200px 600px at 15% 10%, rgba(37,99,235,0.12), transparent 55%),
+                  radial-gradient(900px 450px at 85% 25%, rgba(96,165,250,0.10), transparent 60%),
+                  linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
       position: relative;
       overflow: hidden;
       border-bottom: 1px solid var(--border-color);
@@ -532,6 +539,7 @@
     /* Form */
     .form-wrap { padding: 2rem; }
     .form-label { font-weight: 900; color: var(--text-primary); }
+
     .form-control, .form-select, textarea.form-control {
       background: var(--bg-surface);
       color: var(--text-primary);
@@ -541,19 +549,37 @@
       box-shadow: none;
       transition: var(--transition-fast);
     }
+
     [data-theme="dark"] .form-control,
     [data-theme="dark"] .form-select {
       background: rgba(255,255,255,0.03);
+      color: rgba(226, 232, 240, 0.92);
+      border-color: rgba(148, 163, 184, 0.22);
     }
+
+    /* FIX: make placeholders readable in dark mode */
+    [data-theme="dark"] .form-control::placeholder,
+    [data-theme="dark"] textarea.form-control::placeholder {
+      color: rgba(226, 232, 240, 0.55);
+    }
+
+    /* FIX: force option list colors (some browsers ignore dark styling otherwise) */
+    [data-theme="dark"] select.form-select option {
+      background-color: #0b1220;
+      color: #e5e7eb;
+    }
+
     .form-control:focus, .form-select:focus {
       border-color: rgba(37,99,235,0.55);
       box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
       outline: none;
     }
+
     .helper { color: var(--text-tertiary); font-size: .92rem; line-height: 1.6; margin-top: .35rem; }
 
     /* Map */
     .map-wrap { border-top: 1px solid var(--border-color); background: var(--bg-secondary); }
+    [data-theme="dark"] .map-wrap { background: rgba(255,255,255,0.02); }
     .map-embed { width: 100%; height: 360px; border: 0; display: block; }
 
     /* FAQ */
@@ -882,7 +908,6 @@
         <div class="col-lg-7 animate-on-scroll">
           <div class="card-soft">
             <div class="form-wrap">
-              <!-- UPDATED: Backend form -->
               <form id="contactForm" action="contact-process.php" method="post" novalidate>
                 <div class="row g-3">
                   <div class="col-md-6">
@@ -1213,6 +1238,7 @@
 
     const applyTheme = (theme) => {
       html.setAttribute('data-theme', theme);
+      html.setAttribute('data-bs-theme', theme); // FIX: Bootstrap theme sync
       localStorage.setItem('theme', theme);
       setToggleIcon(theme);
     };
