@@ -64,7 +64,7 @@ $safeMessage  = nl2br(htmlspecialchars($message, ENT_QUOTES, 'UTF-8'));
 */
 $SMTP_HOST = 'mail.nasdigital.uk';
 $SMTP_USER = 'info@nasdigital.uk';
-$SMTP_PASS = 'info%nas%digital'; // change this in cPanel because it was exposed
+$SMTP_PASS = '-'; // 
 $TO_EMAIL  = 'info@nasdigital.uk';
 
 $mail = new PHPMailer(true);
